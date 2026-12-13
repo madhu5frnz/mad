@@ -166,7 +166,7 @@ label.wide{grid-template-columns:minmax(0,1fr)}
    <div class="phead"><div class="num" id="stepNum">1</div><div><small id="stepNo"></small><h2 id="stepH"></h2></div></div>
    <p id="stepP"></p>
    <div class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3L17 9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><small id="keyL"></small><b id="keyV"></b></div></div>
-   <div class="ptype" id="ptypeWrap"><span>Pump type</span><div class="seg" id="ptype" role="group" aria-label="Pump type"><button type="button" data-t="auto">Auto</button><button type="button" data-t="vt">Vertical turbine</button><button type="button" data-t="hsc">Horizontal</button><button type="button" data-t="sub">Submersible</button></div></div>
+   <div class="ptype" id="ptypeWrap"><span>Pump type</span><div class="seg" id="ptype" role="group" aria-label="Pump type"><button type="button" data-t="auto">Auto</button><button type="button" data-t="vt">Vertical turbine</button><button type="button" data-t="hsc">HCF (horizontal)</button><button type="button" data-t="mvp">Metallic volute</button><button type="button" data-t="sub">Submersible</button></div></div>
    <div id="formWrap"><form id="f" onsubmit="return false"></form><p class="note">The values shown are samples. Overwrite them with your scheme's data.</p></div>
    <div id="run" hidden>
     <h3>Pumps</h3><div class="pumps" id="pumps"></div>
@@ -207,7 +207,7 @@ tr.sel td{background:var(--yel)}
 <div class="sheet" id="out">
 <h2>Full design sheet</h2>
 <p>Every table and the complete calculation note for the current inputs.</p>
-<nav class="nav scroll"><a href="#s-hyd">Head</a><a href="#s-pump">Pump</a><a href="#s-elec">Motor & power</a><a href="#s-civ">Sump & pump house</a><a href="#s-pm">Pressure main</a><a href="#s-dc">Channel & cistern</a><a href="#s-note">Calculation note</a><a href="#s-basis">Design basis</a></nav>
+<nav class="nav scroll"><a href="#s-hyd">Head</a><a href="#s-pump">Pump</a><a href="#s-elec">Motor & power</a><a href="#s-civ">Sump & pump house</a><a href="#s-pm">Pressure main</a><a href="#s-valve">Valves</a><a href="#s-dc">Channel & cistern</a><a href="#s-note">Calculation note</a><a href="#s-basis">Design basis</a></nav>
 <section id="s-hyd"><h2>Head and hydraulics</h2><p>Total dynamic head is built up from the static lift at the minimum drawdown level, pressure main friction (Hazen-Williams), route minor losses, pump house losses and exit loss.</p><div class="scroll"><table class="stack" id="t-hyd"></table></div></section>
 
 <section id="s-pump"><h2>Pump selection</h2><p>Every standard speed is tried. Stages are chosen to keep the specific speed per stage in the mixed-flow bowl range, and a speed is accepted only if NPSH available is at least 1.2 times, and 1 m more than, NPSH required.</p>
@@ -223,6 +223,8 @@ tr.sel td{background:var(--yel)}
 <div class="scroll"><table id="t-eco"></table></div>
 <div class="two" style="margin-top:14px"><div class="scroll"><table class="stack" id="t-pm"></table></div><div class="scroll"><table class="stack" id="t-sg"></table></div></div></section>
 
+<section id="s-valve"><h2>Valves</h2><p>Valve type, size and pressure class for each pump set and the pressure main. Pressure class covers the larger of shut-off head and the air vessel peak.</p><div class="scroll"><table class="stack" id="t-valve"></table></div></section>
+
 <section id="s-dc"><h2>Approach channel, forebay and delivery cistern</h2><div class="scroll"><table class="stack" id="t-dc"></table></div></section>
 
 
@@ -237,7 +239,7 @@ tr.sel td{background:var(--yel)}
 <ul>
 <li>Friction: Hazen-Williams, h<sub>f</sub> = 10.67 L Q<sup>1.852</sup> / (C<sup>1.852</sup> D<sup>4.87</sup>). C = 130 suits epoxy-lined MS in service; use 120 for an aged main.</li>
 <li>Pump house losses: K = 4 on column velocity (bends, NRV, butterfly valve, manifold) plus exit loss at the cistern.</li>
-<li>Pump type: Auto picks horizontal split-casing pumps when the river varies ≤ 4 m, flow per pump ≤ 3 cumec and the pump can sit above max. water level within its allowed suction lift; otherwise vertical turbine. You can force vertical turbine, horizontal or submersible.</li><li>Specific speed per stage N<sub>s</sub> = N√Q / H<sup>0.75</sup> (rpm, m³/s, m), accepted range 35–80. NPSH required estimated from suction specific speed 200 (same units).</li>
+<li>Pump type: Auto picks horizontal split-casing pumps when the river varies ≤ 4 m, flow per pump ≤ 3 cumec and the pump can sit above max. water level within its allowed suction lift; otherwise vertical turbine. You can also choose vertical turbine, HCF horizontal, metallic volute (vertical single-stage pump in a dry pit with the motor on the top floor; Ns 40–120, impeller set below MDDL for NPSH) or submersible.</li><li>Specific speed per stage N<sub>s</sub> = N√Q / H<sup>0.75</sup> (rpm, m³/s, m), accepted range 35–80. NPSH required estimated from suction specific speed 200 (same units).</li>
 <li>Submergence and sump: ANSI/HI 9.8. Pump tests: IS 1710 / IS 5120. Motors: IS 325 / IS 4029 (induction), IEC 60034 (synchronous).</li>
 <li>MS pipe: IS 5822 / IS 3589, IS 2062 E250 steel, joint efficiency 0.9, corrosion allowance 2 mm. Working pressure at 0.5 f<sub>y</sub>; shut-off or surge at 0.75 f<sub>y</sub>; handling t ≥ (D + 508)/400 mm.</li>
 <li>Surge: Joukowsky ΔH = aΔV/g with wave speed from pipe elasticity, for sudden pump trip with no protection. Final protection needs a transient analysis by a specialist.</li>
@@ -306,8 +308,8 @@ function calc(p){
  let NPSHa=Pa-Pv+Sp+0.3*Db-0.3;
  const VAR=mwl-p.mddl,Ds=STD_D.find(d=>q/ar(d/1000)<=2.0)||3000,vs=q/ar(Ds/1000),hsl=1.5*vs*vs/(2*g);
  const PT=PTYPE!=='auto'?PTYPE:(()=>{if(VAR>4||q>3)return'vt';const He=Hst*1.15;for(const s0 of[1500,1000,750]){const N=s0*0.99,Nq=N*Math.sqrt(q/2),Nr=Math.pow(Nq/200,4/3),Zs=Pa-Pv-hsl-Math.max(1.2*Nr,Nr+1);let ok=false;for(let st=1;st<=4;st++){const Ns=Nq/Math.pow(He/st,.75);if(Ns>=12&&Ns<=45)ok=true}if(ok&&Zs>=VAR+0.5)return'hsc'}return'vt'})();
- const HSC=PT==='hsc',SUB=PT==='sub';
- const hPH=HSC?hsl+3*vc*vc/(2*g):4*vc*vc/(2*g);
+ const HSC=PT==='hsc',SUB=PT==='sub',MVP=PT==='mvp',hsM=1.0*vs*vs/(2*g);
+ const hPH=HSC?hsl+3*vc*vc/(2*g):MVP?hsM+4*vc*vc/(2*g):4*vc*vc/(2*g);
  const etaP=p.etaP>0?p.etaP/100:(q>=2?0.88:q>=0.5?0.86:q>=0.1?0.84:0.78);
  const Qr=Q/rows;
  const tdh=(D,hs=Hst)=>{const v=Qr/ar(D),hf=hw(Qr,D,p.L,p.C),hm=hf*p.minor/100,hx=v*v/(2*g);return{v,hf,hm,hx,H:hs+hf+hm+hPH+hx}};
@@ -319,16 +321,19 @@ function calc(p){
  const D=Dpm/1000,h=tdh(D),hMin=tdh(D,HstMin);
  const Hd=Math.ceil(h.H*2)/2;
  // speeds
- const opt=N=>{const Nq=N*Math.sqrt(HSC?q/2:q),NPSHr=Math.pow(Nq/200,4/3),lo=HSC?12:35,hi=HSC?45:80,tg=HSC?30:55;let b=null;for(let st=1;st<=8;st++){const Ns=Nq/Math.pow(Hd/st,0.75);if(Ns>=lo&&Ns<=hi&&(!b||Math.abs(Ns-tg)<Math.abs(b.Ns-tg)))b={st,Ns}}const Zs=HSC?Pa-Pv-hsl-Math.max(1.2*NPSHr,NPSHr+1):null;const nok=HSC?Zs>=-3:(NPSHa/NPSHr>=1.2&&NPSHa-NPSHr>=1);return{N,NPSHr,Zs,st:b?b.st:null,Ns:b?b.Ns:Nq/Math.pow(Hd,0.75),nsok:!!b,nok,ok:!!b&&nok}};
+ const opt=N=>{const Nq=N*Math.sqrt(HSC?q/2:q),NPSHr=Math.pow(Nq/200,4/3),lo=HSC?12:MVP?40:35,hi=HSC?45:MVP?120:80,tg=HSC?30:MVP?70:55;let b=null;for(let st=1;st<=(MVP?1:8);st++){const Ns=Nq/Math.pow(Hd/st,0.75);if(Ns>=lo&&Ns<=hi&&(!b||Math.abs(Ns-tg)<Math.abs(b.Ns-tg)))b={st,Ns}}const Zs=HSC?Pa-Pv-hsl-Math.max(1.2*NPSHr,NPSHr+1):MVP?Pa-Pv-hsM-Math.max(1.2*NPSHr,NPSHr+1):null;const nok=HSC?Zs>=-3:MVP?Zs>=-10:(NPSHa/NPSHr>=1.2&&NPSHa-NPSHr>=1);return{N,NPSHr,Zs,st:b?b.st:null,Ns:b?b.Ns:Nq/Math.pow(Hd,0.75),nsok:!!b,nok,ok:!!b&&nok}};
  const opts=SPEEDS.map(s=>({s,...opt(s>=1000?Math.round(s*0.99):s)}));
  let sel;
  if(p.speed>0){sel={s:p.speed,...opt(p.speed)};if(!sel.st){sel.st=Math.max(1,Math.round(Hd/(Math.pow(sel.N*Math.sqrt(q)/55,4/3))));W.push(`At ${p.speed} rpm no stage count gives a specific speed of 35–80; ${sel.st} stages assumed.`)}if(!sel.nok)W.push(`At ${p.speed} rpm NPSH margin is not enough (NPSHa ${f(NPSHa)} m vs NPSHr ${f(sel.NPSHr)} m).`)}
- else{sel=opts.find(o=>o.ok&&(!HSC||o.Zs>=VAR+0.5))||opts.find(o=>o.ok);if(!sel){sel=opts.filter(o=>o.st).sort((a,b)=>b.NPSHr?(NPSHa/a.NPSHr<NPSHa/b.NPSHr?1:-1):0)[0]||opts[opts.length-1];if(!sel.st)sel.st=1;W.push('No standard speed meets both the specific speed range and NPSH margin. Deepen the sump, use a booster stage or review discharge per pump.')}}
+ else{sel=opts.find(o=>o.ok&&(!HSC||o.Zs>=VAR+0.5)&&(!MVP||o.Zs>=-3))||opts.find(o=>o.ok);if(!sel){sel=opts.filter(o=>o.st).sort((a,b)=>b.NPSHr?(NPSHa/a.NPSHr<NPSHa/b.NPSHr?1:-1):0)[0]||opts[opts.length-1];if(!sel.st)sel.st=1;W.push('No standard speed meets both the specific speed range and NPSH margin. Deepen the sump, use a booster stage or review discharge per pump.')}}
  const sync0=sel.s;
  let Zc=null;if(HSC){Zc=p.pfl>0?p.pfl+0.8:p.mddl+Math.min(sel.Zs??0,VAR+1);NPSHa=Pa-Pv-hsl-(Zc-p.mddl);
   if(Zc<mwl)W.push(`Horizontal pumps sit below max. water level (centreline ${lv(Zc)}): needs a watertight dry well, or use VT pumps.`);
   if(NPSHa/sel.NPSHr<1.2)W.push('NPSH margin short at the chosen pump centreline: lower the pump or reduce speed.')}
- const ptn=HSC?`${sel.st>1?sel.st+'-stage ':''}horizontal split-casing`:SUB?`${sel.st}-stage submersible`:`${sel.st}-stage VT`;
+ if(MVP){Zc=p.mddl+Math.min(-1,sel.Zs??-1);NPSHa=Pa-Pv-hsM+(p.mddl-Zc);
+  if(!sel.nsok)W.push(`Head ${f(Hd,1)} m is outside the single-stage volute range at every speed: use VT or multistage pumps.`);
+  W.push(`✓ Metallic volute pumps in a dry pit: impeller centreline ${lv(Zc)} (${f(p.mddl-Zc)} m below MDDL), dry pit floor about ${lv(Zc-1.5)}. Provide watertight walls and dewatering pumps.`)}
+ const ptn=MVP?'metallic volute (vertical, single stage)':HSC?`${sel.st>1?sel.st+'-stage ':''}horizontal split-casing`:SUB?`${sel.st}-stage submersible`:`${sel.st}-stage VT`;
  const OPT=APPR==='opt',MG=OPT?1.10:1.15;
  const BKW=g*q*Hd/etaP;
  // run-out at max source level: pump curve H=H0-kp q^2, system H=HstMin+Ks q^2
@@ -338,12 +343,12 @@ function calc(p){
  const syn=!SUB&&mkW>=2000&&sync0<=750,LT=mkW<=160,V=LT?415:11000;
  const etaM=(syn?0.967:mkW<=30?0.90:mkW<=160?0.94:mkW<=500?0.925:mkW<=1000?0.94:mkW<=2000?0.95:0.96)-(SUB?0.025:0);
  const pf=syn?0.95:LT?0.86:0.85;
- const mtype=(SUB?'Submersible induction ':syn?'Synchronous ':'Squirrel cage induction ')+(HSC?'(horizontal) ':'')+(LT?'415 V':'11 kV');
+ const mtype=(SUB?'Submersible induction ':syn?'Synchronous ':'Squirrel cage induction ')+(HSC?'(horizontal) ':MVP?'(vertical) ':'')+(LT?'415 V':'11 kV');
  const Pin=BKW/etaM,FLC=mkW*1000/(Math.sqrt(3)*V*etaM*pf),poles=Math.round(6000/sync0);
  const shut=1.45*Hd,Qmax=q*1.25,Hro=hMin.H;
  const start=SUB?'Soft starter':LT?(mkW<=22?'Direct-on-line':'Soft starter'):syn?'FCMA / neutral-side soft starter':mkW>=1000?'FCMA / neutral-side soft starter':'Soft starter (HT)';
  const kvar=syn?0:Math.ceil(mkW/etaM*(Math.tan(Math.acos(pf))-Math.tan(Math.acos(0.97)))/25)*25;
- const mWt=0.081*Math.pow(mkW,0.71),pWt=1.1*mWt,eot=up(EOTS,1.25*(SUB?0.8*mWt+0.6*pWt:HSC?Math.max(0.9*mWt,0.7*pWt):mWt));
+ const mWt=0.081*Math.pow(mkW,0.71),pWt=1.1*mWt,eot=up(EOTS,1.25*(SUB?0.8*mWt+0.6*pWt:MVP?Math.max(mWt,0.6*pWt):HSC?Math.max(0.9*mWt,0.7*pWt):mWt));
  const aux=60+0.03*nW*Pin+1.2*eot,auxT=up(DTR,aux/0.8*1.25);
  const cmdKW=nW*Pin+aux,cmd=cmdKW/0.95,conn=nW*mkW/(etaM*pf)+aux/0.8;
  const supply=cmd<=1500?'11 kV (utility feeder)':cmd<=10000?'33 kV dedicated feeder':'132 kV (transmission)';
@@ -354,25 +359,39 @@ function calc(p){
  // civil
  const pfl=HSC?(p.pfl>0?p.pfl:Zc-0.8):(p.pfl>0?p.pfl:mwl+3),mfl=mkW>=1000&&!HSC&&!SUB?pfl+3:pfl;
  if(SUB&&mkW>2500)W.push('Submersible sets above about 2.5 MW are uncommon; consider VT pumps.');
- const susp=(HSC?Zc:pfl)-(sumpBot+Cl);
+ const susp=MVP?pfl-Zc:(HSC?Zc:pfl)-(sumpBot+Cl);
  const bay=Math.ceil(Math.max(2*Db+0.6,3+1.2*Math.sqrt(mkW/1000))*2)/2;
- const svc=Math.ceil(Math.max(8,1.5*bay)),PHL=nT*bay+svc+1.2,PHW=Math.ceil(Math.max(HSC?12:10,2.5*bay+(HSC?3+2*Math.sqrt(mkW/1000):0)));
+ const svc=Math.ceil(Math.max(8,1.5*bay)),PHL=nT*bay+svc+1.2,PHW=Math.ceil(Math.max(HSC||MVP?12:10,2.5*bay+(HSC?3+2*Math.sqrt(mkW/1000):MVP?4:0)));
  const fbW=nT*2*Db+(nT-1)*0.6,fbD=p.mddl-sumpBot,vfb=Q/(fbW*fbD);
  const trA=Q/0.75,trW=trA/fbD;
  const acb=p.acb>0?p.acb:Math.max(sumpBot+Cl,p.mddl-3),acd=p.mddl-acb,acbw=Math.max(2,Math.ceil((Q/(0.6*acd)-1.5*acd)*2)/2),acv=Q/((acbw+1.5*acd)*acd);
  // pm
  // air vessel (rigid column, polytropic gas n=1.2), per row
  const AV=(()=>{const A=ar(D),v0=Qr/A,Kf=(h.hf+h.hm+h.hx)/(v0*v0),Ha=10.33,Hg0=Ha+Hst+Kf*v0*v0,nn=1.2,crit=Math.max(5,p.avmin/100*Hst);
-  const sim=V0=>{let v=v0,Vg=V0,t=0,mn=1e9,mx=-1e9,neg=false,Vmax=V0,k=0;const C=Hg0*Math.pow(V0,nn);
+  const sim=V0=>{let v=v0,Vg=V0,t=0,mn=1e9,mx=-1e9,neg=false,Vmax=V0,k=0,tz=null;const C=Hg0*Math.pow(V0,nn);
    while(t<4000&&k<400000){k++;const Hg=C/Math.pow(Vg,nn),hg=Hg-Ha;if(hg<mn)mn=hg;if(hg>mx)mx=hg;if(Vg>Vmax)Vmax=Vg;
     const w=Math.sqrt(g*A*nn*Hg/(p.L*Vg)),dt=Math.min(0.5,0.05/w);
-    v+=g/p.L*(hg-Hst-Kf*v*Math.abs(v))*dt;Vg=Math.max(V0*0.01,Vg+A*v*dt);if(v<0)neg=true;if(neg&&v>=0)break;t+=dt}
-   return{mn,mx,Vmax,t}};
+    v+=g/p.L*(hg-Hst-Kf*v*Math.abs(v))*dt;Vg=Math.max(V0*0.01,Vg+A*v*dt);if(v<0){neg=true;if(tz===null)tz=t}if(neg&&v>=0)break;t+=dt}
+   return{mn,mx,Vmax,t,tz}};
   let lo=0.01,hi=50000;if(sim(hi).mn<crit)return{ok:false,crit};
   for(let i=0;i<40;i++){const m=Math.sqrt(lo*hi);if(sim(m).mn>=crit)hi=m;else lo=m}
   const rr=sim(hi),tot=rr.Vmax*1.25*rows,cnt=Math.max(rows,Math.ceil(tot/60)),each=tot/cnt;
   return{ok:true,V0:hi,crit,Hg0:Hg0-Ha,...rr,tot,cnt,each,Kf}})();
  const th=thick(Dpm,h.H,Math.max(shut,AV.ok?AV.mx:0)),E=2.1e11,K=2.07e9,a=1425/Math.sqrt(1+K*D/(E*th.t/1000)),dH=a*h.v/g;
+ // valves
+ const VL=(()=>{const Hmax=Math.max(shut,AV.ok?AV.mx:h.H*(1+p.surge/100)),PN=[6,10,16,25,40].find(x=>x*10.2>=Hmax)||40,big=Dc>=600,mid=Dc>=350,t2=2*p.L/a,tz=AV.ok&&AV.tz?AV.tz:t2,tF=Math.max(3,Math.min(15,0.8*tz)),tS=Math.max(20,Math.ceil(2*t2));
+  const rows_=[
+   ['Dismantling joint',`${Dc} mm`,'each pump, next to the valves, for removal'],
+   big?['HOPD (pump delivery valve)',`${nT} x ${Dc} mm, PN ${PN}`,'hydraulically operated butterfly valve with counterweight; closes on pump trip in two stages and works as the non-return valve']
+      :['NRV (non-return valve)',`${nT} x ${Dc} mm, PN ${PN}`,Dc>=250?'dual-plate (API 594) or tilting-disc with dashpot; zero-velocity type where surge is high':'swing or dual-plate check valve'],
+   big?['EOPD (isolation valve)',`${nT} x ${Dc} mm, PN ${PN}`,'electrically operated butterfly valve (IS 13095), motorised, interlocked with pump start/stop']
+      :mid?['Isolation valve',`${nT} x ${Dc} mm, PN ${PN}`,'butterfly or sluice valve, motorised']:['Sluice valve (isolation)',`${nT} x ${Dc} mm, PN ${PN}`,'gate valve with hand-wheel (IS 14846)'],
+   ['Air release valve',`${nT} x ${Dc>=600?100:50} mm`,'on each delivery pipe before the NRV / HOPD, to vent air on start'],
+   ['Pressure main isolation',`${rows} x ${Dpm} mm butterfly, PN ${PN}`,'at the start of each pressure main row, motorised'],
+   HSC?['Suction valve',`${nT} x ${Ds} mm sluice valve`,'on each suction pipe, kept full open in service']:MVP?['Suction valve',`${nT} x ${Ds} mm butterfly`,'in each suction inlet, for maintenance of the dry pit pump']:['Suction side','no valve','stop logs at each bay for dewatering'],
+   ['Air valves on main',`about ${Math.ceil(p.L/500)+1} x ${up([80,100,150,200,250,300],Dpm/8)} mm`,'double-orifice, at summits and every 500 m'],
+   ['Scour valves on main',`about ${Math.max(1,Math.ceil(p.L/1000))} x ${up([100,150,200,250,300,400],Dpm/6)} mm sluice`,'at low points']];
+  return{Hmax,PN,big,mid,t2,tz,tF,tS,rows:rows_}})();
  const tvac=Dpm*Math.cbrt(0.15*(1-0.09)/(2*2.1e5));
  const wt=PI*(D+th.t/1000)*(th.t/1000)*7.85*p.L*rows;
  const avs=up([80,100,150,200,250,300],Dpm/8),nav=Math.ceil(p.L/500)+1,nsc=Math.max(1,Math.ceil(p.L/1000));
@@ -389,7 +408,7 @@ function calc(p){
  if(nS===0)W.push('✓ No standby pump: all pumps run together. Enter 1 in Standby pumps if a spare set is wanted.');
  if(cmd>9000&&cmd<=10000)W.push(`Maximum demand ${f(cmd,0)} kVA is close to the 10,000 kVA limit for 33 kV supply; connected load is ${f(conn,0)} kVA.`);
  W.push(AV.ok?`✓ Surge protection: air vessel of ${f(AV.tot,0)} m³ total (${AV.cnt} x ${f(AV.each,0)} m³) keeps the head at the pump house between ${f(AV.mn,1)} m and ${f(AV.mx,1)} m (unprotected surge ${f(dH,0)} m). Confirm with a transient analysis on the actual L-section.`:`Unprotected pump-trip surge is ${f(dH,0)} m and an air vessel alone cannot hold the head above ${f(AV.crit,1)} m. Use one-way surge tanks at high points or lower the minimum-head criterion, and get a transient analysis done.`);
- return{PT,HSC,SUB,ptn,Ds,vs,hsl,Zc,VAR,AV,qro,xro,Hro2,etaro,Pro,Pmax,H0,kp,Ks,NPSHro,NPSHaro,OPT,RO,MG,p,nW,nS,nT,Q,q,rows,Hst,HstMin,mwl,Dc,vc,hPH,Db,Fd,S:Sp,Shi:S,Cl,sumpBot,Pa,Pv,NPSHa,etaP,eco,best,Dpm,h,hMin,Hd,opts,sel,BKW,mreq,mkW,syn,LT,V,etaM,pf,mtype,Pin,FLC,poles,shut,Qmax,Hro,start,kvar,mWt,pWt,eot,aux,auxT,cmdKW,cmd,conn,supply,ptr,Iinc,vcbI,vcbM,mcab,pfl,mfl,susp,bay,svc,PHL,PHW,fbW,fbD,vfb,trA,trW,acb,acd,acbw,acv,th,a,dH,tvac,wt,avs,nav,nsc,kwAll,eYr,dcInv,dcW,dcLen,dcBed,dcTop,W,pvf}
+ return{VL,PT,HSC,SUB,MVP,hsM,ptn,Ds,vs,hsl,Zc,VAR,AV,qro,xro,Hro2,etaro,Pro,Pmax,H0,kp,Ks,NPSHro,NPSHaro,OPT,RO,MG,p,nW,nS,nT,Q,q,rows,Hst,HstMin,mwl,Dc,vc,hPH,Db,Fd,S:Sp,Shi:S,Cl,sumpBot,Pa,Pv,NPSHa,etaP,eco,best,Dpm,h,hMin,Hd,opts,sel,BKW,mreq,mkW,syn,LT,V,etaM,pf,mtype,Pin,FLC,poles,shut,Qmax,Hro,start,kvar,mWt,pWt,eot,aux,auxT,cmdKW,cmd,conn,supply,ptr,Iinc,vcbI,vcbM,mcab,pfl,mfl,susp,bay,svc,PHL,PHW,fbW,fbD,vfb,trA,trW,acb,acd,acbw,acv,th,a,dH,tvac,wt,avs,nav,nsc,kwAll,eYr,dcInv,dcW,dcLen,dcBed,dcTop,W,pvf}
 }
 
 const tr=a=>a.map(([k,v,n])=>`<tr><td>${k}</td><td>${v}</td><td>${n||''}</td></tr>`).join('');
@@ -419,7 +438,8 @@ function render(r){
   ['Water power (all pumps)',f(g*r.Q*r.Hd,0)+' kW','ρgQH']
  ]);
  $('t-pump').innerHTML=th3+tr([
-  ['Pump type',r.HSC?'Horizontal split-casing':r.SUB?'Submersible':'Vertical turbine (VT)',r.HSC?'double suction, dry floor, suction pipe from sump':r.SUB?'pump and motor under water in the sump':'mixed-flow bowls, wet pit'],
+  ['Pump type',r.MVP?'Metallic volute (vertical)':r.HSC?'HCF, horizontal split-casing':r.SUB?'Submersible':'Vertical turbine (VT)',r.MVP?'single stage, dry pit below MDDL, motor on top floor':r.HSC?'double suction, dry floor, suction pipe from sump':r.SUB?'pump and motor under water in the sump':'mixed-flow bowls, wet pit'],
+  ...(r.MVP?[['Suction inlet',f(r.Ds,0)+' mm',`velocity ${f(r.vs)} m/s (≤ 2.0)`],['Impeller centreline',lv(r.Zc),`${f(p.mddl-r.Zc)} m below MDDL · flooded suction`],['Dry pit floor',lv(r.Zc-1.5),'watertight, with dewatering pumps']]:[]),
   ['Number',`${r.nW} working + ${r.nS} standby`,''],
   ['Duty',`${f(r.q,3)} cumec at ${f(r.Hd,1)} m`,`${f(r.q*3600,1)} m³/h`],
   ['Speed',`${f(s.N,0)} rpm`,`${r.poles}-pole motor`],
@@ -429,7 +449,7 @@ function render(r){
   ['Shut-off head',f(r.shut,0)+' m','≈ 1.45 x duty; confirm on curve'],
   ...(r.HSC?[['Suction pipe',f(r.Ds,0)+' mm',`velocity ${f(r.vs)} m/s (≤ 2.0)`],['Pump centreline',lv(r.Zc),r.Zc>p.mddl?`suction lift ${f(r.Zc-p.mddl)} m · vacuum priming`:'flooded suction · no priming']]:[]),
   [r.HSC?'Delivery pipe':'Column / delivery pipe',f(r.Dc,0)+' mm',`velocity ${f(r.vc)} m/s (≤ 3.5)`],
-  ...(r.HSC?[]:[['Bowl dia. (indicative)',f(Math.round(r.Dc*1.5/100)*100,0)+' mm','≈ 1.5 x column']]),
+  ...(r.HSC||r.MVP?[]:[['Bowl dia. (indicative)',f(Math.round(r.Dc*1.5/100)*100,0)+' mm','≈ 1.5 x column']]),
   ['Bell mouth dia.',f(r.Db*1000,0)+' mm','1.7 m/s at inlet'],
   ['NPSH available',f(r.NPSHa)+' m',`atm. ${f(r.Pa)} − vapour ${f(r.Pv)} + submergence`],
   ['NPSH required (est.)',f(s.NPSHr)+' m',`margin ${f(r.NPSHa/s.NPSHr)} times`],
@@ -470,7 +490,7 @@ function render(r){
   ['Pump floor level',lv(r.pfl),p.pfl>0?'given':'max. water level + 3 m'],
   ['Motor floor level',lv(r.mfl),r.mfl>r.pfl?'separate motor floor (≥ 1 MW)':'motor on pump head'],
   ['Sump depth from pump floor',f(r.pfl-r.sumpBot)+' m',''],
-  [r.HSC?'Suction pipe length':'Pump suspension length',f(r.susp)+' m',r.HSC?'pump centreline to bell mouth':'pump floor to bell mouth'],
+  [r.MVP?'Shaft length':r.HSC?'Suction pipe length':'Pump suspension length',f(r.susp)+' m',r.MVP?'motor floor to impeller':r.HSC?'pump centreline to bell mouth':'pump floor to bell mouth'],
   ['Bay width (hydraulic)',f(2*r.Db)+' m','2 D'],
   ['Pump centre spacing',f(r.bay,1)+' m','indicative'],
   ['Pump house size (indicative)',`${f(r.PHL,1)} x ${f(r.PHW,1)} m`,`${r.nT} bays + ${r.svc} m service bay`],
@@ -503,6 +523,7 @@ function render(r){
   ['Anchor blocks','at every bend','thrust on L-section'],
   ['Surge protection','air vessel / surge tank / zero-velocity valve','by transient study']
  ]);
+ $('t-valve').innerHTML='<thead><tr><th>Item</th><th>Size and rating</th><th>Type and duty</th></tr></thead>'+tr(r.VL.rows)+(r.VL.big?tr([['HOPD closing time',`fast to ~80% in ${f(r.VL.tF,0)} s, last 20% in ${r.VL.tS} s`,`set from flow reversal ${f(r.VL.tz,0)} s and 2L/a = ${f(r.VL.t2,1)} s; confirm by transient study`]]):'');
  $('t-dc').innerHTML=th3+tr([
   ['Approach channel bed',lv(r.acb),p.acb>0?'given':'MDDL − 3 m (not below sump)'],
   ['Approach channel bed width',f(r.acbw,1)+' m',`side slope 1.5:1, depth ${f(r.acd)} m, velocity ${f(r.acv)} m/s`],
@@ -610,12 +631,12 @@ function noteData(r){
  ]});
  const Nq=s.N*Math.sqrt(q);
  S.push({t:'Pump type, speed and stages',r:[
-  ['Pump type',PTYPE==='auto'?'Auto: horizontal split-casing if river varies ≤ 4 m, q ≤ 3 cumec and the pump can sit above max. WL within its suction lift; otherwise vertical turbine':'Chosen by user',`river variation ${f(r.VAR)} m`,r.ptn],
-  ['Specific speed per stage',r.HSC?'Ns = N √(q/2) / (H/z)^0.75, double suction; radial impeller range 12–45':'Ns = N √q / (H/z)^0.75 (rpm, m³/s, m); mixed-flow bowl range 35–80',`${f(s.N,0)} x √${f(r.HSC?q/2:q,4)} / (${f(r.Hd,1)}/${s.st})^0.75`,f(s.Ns,1)],
+  ['Pump type',PTYPE==='auto'?'Auto: HCF horizontal pump if river varies ≤ 4 m, q ≤ 3 cumec and the pump can sit above max. WL within its suction lift; otherwise vertical turbine. Metallic volute and submersible by choice':'Chosen by user',`river variation ${f(r.VAR)} m`,r.ptn],
+  ['Specific speed per stage',r.MVP?'Ns = N √q / H^0.75, single stage volute; range 40–120':r.HSC?'Ns = N √(q/2) / (H/z)^0.75, double suction; radial impeller range 12–45':'Ns = N √q / (H/z)^0.75 (rpm, m³/s, m); mixed-flow bowl range 35–80',`${f(s.N,0)} x √${f(r.HSC?q/2:q,4)} / (${f(r.Hd,1)}/${s.st})^0.75`,f(s.Ns,1)],
   ['NPSH required (estimate)','NPSHr = (N √q / S)^(4/3), suction specific speed S = 200',`(${f(Nq,1)} / 200)^1.333`,`${f(s.NPSHr)} m`],
   ['Atmospheric head at site','Ha = 10.33 (1 − 2.2558e-5 z)^5.256',`z = ${f(p.mddl,1)} m`,`${f(r.Pa)} m`],
   ['Vapour pressure head',`Hv at ${p.T} °C (Magnus)`,'',`${f(r.Pv)} m`],
-  ...(r.HSC?[['Suction loss','hs = 1.5 vs² / 2g (bell, bend, valve, pipe)',`1.5 x ${f(r.vs)}² / 19.62`,`${f(r.hsl)} m`],['Allowed suction lift','Zs = Ha − Hv − hs − max(1.2 NPSHr, NPSHr + 1)',`${f(r.Pa)} − ${f(r.Pv)} − ${f(r.hsl)} − ${f(Math.max(1.2*s.NPSHr,s.NPSHr+1))}`,`${f(s.Zs)} m`],['Pump centreline','MDDL + min(Zs, river variation + 1)','',lv(r.Zc)],['NPSH available','NPSHa = Ha − Hv − hs − (centreline − MDDL)',`${f(r.Pa)} − ${f(r.Pv)} − ${f(r.hsl)} − ${f(r.Zc-p.mddl)}`,`${f(r.NPSHa)} m`]]:[['NPSH available','NPSHa = Ha − Hv + submergence + 0.3 Db − 0.3 (suction loss)',`${f(r.Pa)} − ${f(r.Pv)} + ${f(r.S)} + ${f(0.3*r.Db)} − 0.30`,`${f(r.NPSHa)} m`]]),
+  ...(r.MVP?[['Suction loss','hs = 1.0 vs² / 2g (formed intake and elbow)',`${f(r.vs)}² / 19.62`,`${f(r.hsM)} m`],['Setting below MDDL','d = max(1.2 NPSHr, NPSHr + 1) + hs − (Ha − Hv), at least 1 m',`${f(Math.max(1.2*s.NPSHr,s.NPSHr+1))} + ${f(r.hsM)} − ${f(r.Pa-r.Pv)}`,`${f(p.mddl-r.Zc)} m`],['Impeller centreline','MDDL − d','',lv(r.Zc)],['NPSH available','NPSHa = Ha − Hv − hs + (MDDL − centreline)',`${f(r.Pa)} − ${f(r.Pv)} − ${f(r.hsM)} + ${f(p.mddl-r.Zc)}`,`${f(r.NPSHa)} m`]]:r.HSC?[['Suction loss','hs = 1.5 vs² / 2g (bell, bend, valve, pipe)',`1.5 x ${f(r.vs)}² / 19.62`,`${f(r.hsl)} m`],['Allowed suction lift','Zs = Ha − Hv − hs − max(1.2 NPSHr, NPSHr + 1)',`${f(r.Pa)} − ${f(r.Pv)} − ${f(r.hsl)} − ${f(Math.max(1.2*s.NPSHr,s.NPSHr+1))}`,`${f(s.Zs)} m`],['Pump centreline','MDDL + min(Zs, river variation + 1)','',lv(r.Zc)],['NPSH available','NPSHa = Ha − Hv − hs − (centreline − MDDL)',`${f(r.Pa)} − ${f(r.Pv)} − ${f(r.hsl)} − ${f(r.Zc-p.mddl)}`,`${f(r.NPSHa)} m`]]:[['NPSH available','NPSHa = Ha − Hv + submergence + 0.3 Db − 0.3 (suction loss)',`${f(r.Pa)} − ${f(r.Pv)} + ${f(r.S)} + ${f(0.3*r.Db)} − 0.30`,`${f(r.NPSHa)} m`]]),
   ['NPSH margin','NPSHa / NPSHr ≥ 1.2 and NPSHa − NPSHr ≥ 1.0 m',`${f(r.NPSHa)} / ${f(s.NPSHr)}`,`${f(r.NPSHa/s.NPSHr)} ${s.nok?'OK':'NOT OK'}`],
   ['Speed selected','Highest standard speed meeting both checks (speed table above)',p.speed>0?'given by user':'',`${f(s.N,0)} rpm`]
  ]});
@@ -714,6 +735,13 @@ function noteData(r){
   ['Head range after trip','Min. / max. gauge head at pump house','',`${f(A.mn,1)} / ${f(A.mx,1)} m`],
   ['Used in pipe thickness','Transient case = max(shut-off, vessel max. head, TDH + allowance)','',`${f(Math.max(r.shut,A.mx),1)} m`]
  ]:[['Result','Air vessel cannot hold the head above the criterion','',`not feasible`]]});
+ S.push({t:'Valves',r:[
+  ['Pressure class','PN ≥ max(shut-off, air vessel peak) head / 10.2',`max(${f(r.shut,1)}, ${r.AV.ok?f(r.AV.mx,1):'–'}) m = ${f(r.VL.Hmax,1)} m`,`PN ${r.VL.PN}`],
+  ['Valve size','Same as delivery pipe',`${r.Dc} mm`,`${r.Dc} mm`],
+  ['Delivery valve set',r.VL.big?'≥ 600 mm: HOPD (hydraulic, counterweight, two-stage closing) as NRV + EOPD (motorised butterfly) for isolation':r.VL.mid?'350–500 mm: dual-plate / tilting-disc NRV + motorised butterfly or sluice valve':'≤ 300 mm: NRV + hand-operated sluice valve','',r.VL.big?'HOPD + EOPD':r.VL.mid?'NRV + motorised valve':'NRV + sluice valve'],
+  ...(r.VL.big?[['HOPD closing','Fast stage ≈ 0.8 x time to flow reversal; slow stage ≥ 2 x 2L/a',`0.8 x ${f(r.VL.tz,0)} s; 2 x ${f(r.VL.t2,1)} s`,`${f(r.VL.tF,0)} s + ${r.VL.tS} s`]]:[]),
+  ['Codes','Butterfly IS 13095, sluice IS 14846, check valves IS 5312 / API 594','','']
+ ]});
  return S;
 }
 function noteHTML(r){return noteData(r).map((x,i)=>`<h3>${i+1}. ${x.t}</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Basis / formula</th><th>Values</th><th>Result</th></tr></thead>${x.r.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('')}</table></div>`).join('')}
@@ -736,7 +764,7 @@ function report(){
 }
 
 let STEP=0;
-const IC={data:'M5 6h14M5 12h14M5 18h9',head:'M12 20V5M7 10l5-5 5 5',pipe:'M3 16h5c5 0 4-9 9-9h4',loss:'M3 7c4 0 4 10 9 10s5-10 9-10',pump:'M9 3h6v6H9zM12 9v12M8 21h8',sump:'M4 5v14h16V5M4 12c3 2 5-2 8 0s5-2 8 0',motor:'M6 8h12v10H6zM9 8V5h6v3M10 13h4',power:'M13 2L6 13h5l-1 9 7-11h-5z',surge:'M2 12h4l3-7 4 14 3-7h6',house:'M4 20V10l8-6 8 6v10M10 20v-5h4v5',cis:'M3 9h18v9H3zM3 13c3 1.5 6-1.5 9 0s6-1.5 9 0',run:'M8 5v14l11-7z'};
+const IC={valve:'M4 8v8M20 8v8M4 12h16M12 7l-4 5 4 5 4-5z',data:'M5 6h14M5 12h14M5 18h9',head:'M12 20V5M7 10l5-5 5 5',pipe:'M3 16h5c5 0 4-9 9-9h4',loss:'M3 7c4 0 4 10 9 10s5-10 9-10',pump:'M9 3h6v6H9zM12 9v12M8 21h8',sump:'M4 5v14h16V5M4 12c3 2 5-2 8 0s5-2 8 0',motor:'M6 8h12v10H6zM9 8V5h6v3M10 13h4',power:'M13 2L6 13h5l-1 9 7-11h-5z',surge:'M2 12h4l3-7 4 14 3-7h6',house:'M4 20V10l8-6 8 6v10M10 20v-5h4v5',cis:'M3 9h18v9H3zM3 13c3 1.5 6-1.5 9 0s6-1.5 9 0',run:'M8 5v14l11-7z'};
 const STEPS=[
  {ic:'data',h:'Scheme data',name:'Data',p:'Pick the design approach at the top and type the scheme figures. Every later step is worked out from these.',n:[0,1],hl:'all',cam:'all',key:r=>['Design duty',`${f(r.Q,3)} cumec · ${r.nW} + ${r.nS} pumps`]},
  {ic:'head',h:'How high do we lift?',name:'Head',p:'Static head is the rise from the lowest river level to the water level in the delivery cistern.',n:[2],hl:'src cis',cam:'head',key:r=>['Static head',`${f(r.Hst,2)} m`]},
@@ -747,6 +775,7 @@ const STEPS=[
  {ic:'motor',h:'Select the motor',name:'Motor',p:'The motor covers the larger of duty and run-out power with a margin, rounded up to a standard rating.',n:[8],hl:'motor',cam:'house',key:r=>['Motor',`${f(r.mkW,0)} kW · ${r.mtype}`]},
  {ic:'power',h:'Bring in the power',name:'Power',p:'Maximum demand decides the supply voltage, the transformers and the switchgear.',n:[9],hl:'sub',cam:'sub',key:r=>['Supply',`${r.supply} · ${f(r.cmd,0)} kVA`]},
  {ic:'surge',h:'Thickness and surge',name:'Surge',p:'The steel must hold the working pressure, the shut-off head and the pressure wave when the pumps trip. Air vessels keep that wave in check.',n:[10,11,15],hl:'pipe vessel',cam:'vessel',key:r=>['Plate · air vessel',`${r.th.t} mm · ${r.AV.ok?f(r.AV.tot,0)+' m³':'n/a'}`]},
+ {ic:'valve',h:'Valves',name:'Valves',p:'Each pump needs a non-return valve and an isolation valve; large pumps use HOPD and EOPD butterfly valves. The pressure class covers shut-off and surge.',n:[16],hl:'valve',cam:'valve',key:r=>['Delivery valves',`${r.VL.big?'HOPD + EOPD':r.VL.mid?'NRV + motorised valve':'NRV + sluice valve'} · ${r.Dc} mm · PN ${r.VL.PN}`]},
  {ic:'house',h:'Lay out the pump house',name:'House',p:'Floors sit above flood level, spacing leaves room for each pump set, and the crane lifts the heaviest part.',n:[12],hl:'house',cam:'house',key:r=>['Pump house',`${f(r.PHL,1)} x ${f(r.PHW,1)} m · EOT ${r.eot} t`]},
  {ic:'cis',h:'Channel, forebay, cistern',name:'Cistern',p:'Water must reach the pumps slowly and evenly, and leave the cistern without turbulence.',n:[13],hl:'src cis sump',cam:'cis',key:r=>['Forebay velocity',`${f(r.vfb)} m/s · cistern ${f(r.dcLen,1)} x ${f(r.dcW,1)} m`]},
  {ic:'run',h:'Run it',name:'Run it',p:'Start and stop pumps, move the river level and watch the operating point move. Then trip the power to see the surge with the air vessels in place.',n:[],hl:'none',cam:'all',run:true,key:r=>['Operating point','see readings below']}
@@ -809,7 +838,7 @@ function build3D(r){
  if(!G3.ok)return;const{sc}=G3,p=r.p;
  if(G3.root){sc.remove(G3.root);G3.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.dispose)o.material.dispose()})}
  const root=new THREE.Group();G3.root=root;sc.add(root);
- const grp={};['ground','src','sump','house','motor','pipe','vessel','sub','cis'].forEach(k=>{grp[k]=new THREE.Group();root.add(grp[k])});G3.groups=grp;
+ const grp={};['ground','src','sump','house','motor','valve','pipe','vessel','sub','cis'].forEach(k=>{grp[k]=new THREE.Group();root.add(grp[k])});G3.groups=grp;
  const nT=Math.min(r.nT,8),W=Math.max(11,nT*4.8),cw=W/2+0.6,Hh=Math.max(10,Math.min(24,(p.dcl-r.pfl)*0.22+8));
  const span=Math.max(1,r.pfl-r.sumpBot),Y=l=>Math.max(-10.2,Math.min(-0.5,(l-r.pfl)*10/span));
  const hill=x=>x<25?0:x<65?(x-25)/40*Hh:Hh;
@@ -854,6 +883,13 @@ function build3D(r){
    add(grp.motor,new THREE.SphereGeometry(.85,20,14),MAT(NAVY,{metalness:.3}),3.6,by,z);
    pipeBetween(grp.motor,new THREE.Vector3(3.6,by-.6,z),new THREE.Vector3(3.6,colY,z),.42,pip);
    add(grp.motor,CY(.5,1,.7),MAT(0x2c3850,{metalness:.4}),3.6,colY-.3,z);x0=4.2}
+  else if(r.MVP){const cy=Y(r.Zc);add(grp.motor,BX(1.9,1,1.9),MAT(NAVY),1.5,.5,z);
+   add(grp.motor,CY(mr,mr,2.6),mcol,1.5,2.3,z);add(grp.motor,CY(mr*.75,mr*.75,.35),MAT(0x2a3142),1.5,3.75,z);
+   for(let k=0;k<6;k++){const a=k/6*Math.PI*2;add(grp.motor,BX(.12,2.2,.35),MAT(work?0xe0ac2a:0xaab3c0),1.5+Math.cos(a)*mr,2.3,z+Math.sin(a)*mr).rotation.y=-a}
+   add(grp.motor,CY(.15,.15,-cy),MAT(0x2a3142,{metalness:.5}),1.5,cy/2,z);
+   const vo=add(grp.motor,new THREE.TorusGeometry(1.05,.55,14,28),MAT(NAVY,{metalness:.35}),1.5,cy,z);vo.rotation.x=Math.PI/2;
+   pipeBetween(grp.motor,new THREE.Vector3(1.5,cy,z),new THREE.Vector3(-4.5,cy,z),.6,pip);
+   pipeBetween(grp.motor,new THREE.Vector3(2.4,cy,z),new THREE.Vector3(3.8,cy,z),.45,pip);pipeBetween(grp.motor,new THREE.Vector3(3.8,cy,z),new THREE.Vector3(3.8,.6,z),.45,pip);x0=3.8}
   else if(r.SUB){add(grp.motor,BX(1.2,.8,1.2),MAT(NAVY),1.5,.4,z);
    pipeBetween(grp.motor,new THREE.Vector3(1.5,0,z),new THREE.Vector3(1.5,colY+2.6,z),.32,pip);
    add(grp.motor,CY(.55,.55,1.1),MAT(0x2c3850,{metalness:.4}),1.5,colY+2,z);
@@ -865,8 +901,8 @@ function build3D(r){
    const cl=-0.6-colY;add(grp.motor,CY(.38,.38,cl),pip,1.5,(-0.6+colY)/2,z);
    add(grp.motor,CY(.45,.95,.8),MAT(0x2c3850,{metalness:.4}),1.5,colY-.3,z)}
   pipeBetween(grp.motor,new THREE.Vector3(x0,.6,z),new THREE.Vector3(9.8,.6,z),.32,MAT(STEEL,{metalness:.35,roughness:.5}));
-  add(grp.motor,CY(.55,.55,.3),MAT(0xc0392b),5.5,.6,z).rotation.z=Math.PI/2;
-  add(grp.motor,CY(.5,.5,.3),MAT(NAVY),7.5,.6,z).rotation.z=Math.PI/2}
+  add(grp.valve,CY(.62,.62,.45),MAT(0xc0392b),5.6,.6,z).rotation.z=Math.PI/2;if(r.VL.big){add(grp.valve,BX(.25,1.2,.25),MAT(0x55606f),5.6,1.3,z);add(grp.valve,new THREE.SphereGeometry(.28,12,10),MAT(0x2a3142),5.6,1.95,z)}
+  add(grp.valve,CY(.58,.58,.4),MAT(NAVY),7.6,.6,z).rotation.z=Math.PI/2;add(grp.valve,BX(.5,.5,.5),MAT(0xf6c445),7.6,1.25,z)}
  pipeBetween(grp.pipe,new THREE.Vector3(9.8,.6,-cw),new THREE.Vector3(9.8,.6,cw),.6,MAT(STEEL,{metalness:.35,roughness:.5}));
  // pressure main
  const pts=[new THREE.Vector3(9.8,.6,0),new THREE.Vector3(14,.6,0),new THREE.Vector3(20,.8,0)];for(let x=26;x<=66;x+=5)pts.push(new THREE.Vector3(x,hill(x)+1,0));pts.push(new THREE.Vector3(69.5,Hh+1.7,0));
@@ -896,6 +932,7 @@ function build3D(r){
  add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,2.2);add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,-2.2);add(grp.cis,BX(16,.1,4),MAT(0x3f8fd6,{transparent:true,opacity:.85}),84.5,yb+1.2,0,false);
  // labels
  const L=$('labels');const LB=[['src',[-44,Y(p.mddl)+1,16],`River MDDL ${lv(p.mddl)}`],['sump',[-6,-10,cw-1],`Sump ${lv(r.sumpBot)}`],['house',[2.5,10.6,-cw+1],`Pump floor ${lv(r.pfl)}`],['motor',[r.HSC?1.5:1.5,r.SUB?1.6:r.HSC?2.4:4.4,z0s[0]],`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`],['pipe',[45,hill(45)+2.6,0],`${r.rows} x ${f(r.Dpm,0)} mm · ${r.th.t} mm`],['sub',[17.5,4.6,cw+13],`${r.supply.split(' (')[0]} · ${f(r.cmd,0)} kVA`],['cis',[72,Hh+4.4,0],`DC ${lv(p.dcl)}`]];
+ LB.push(['valve',[6.6,2.2,z0s[z0s.length-1]],`${r.VL.big?'HOPD + EOPD':'NRV + valve'} ${r.Dc} mm`]);
  if(r.AV.ok)LB.push(['vessel',[12,8.5,-cw-5],`Air vessel ${f(r.AV.tot,0)} m³`]);
  L.innerHTML=LB.map(q=>`<span data-k="${q[0]}">${q[2]}</span>`).join('');
  G3.labels=LB.map((q,i)=>({k:q[0],v:new THREE.Vector3(...q[1]),el:L.children[i]}));
@@ -907,7 +944,7 @@ function applyHL(){if(!G3.ok)return;const hl=STEPS[STEP].hl;
  (G3.labels||[]).forEach(l=>l.el.classList.toggle('hot',hl!=='all'&&hl!=='none'&&hl.split(' ').includes(l.k)))}
 function placeLabels(){if(!G3.ok||!G3.labels)return;const{cam}=G3,cv=$('gl'),w=cv.clientWidth,h=cv.clientHeight,v=new THREE.Vector3();
  G3.labels.forEach(l=>{v.copy(l.v).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h-10)+'px'}})}
-function camPreset(k){const cw=G3.cw||6,Hh=G3.Hh||18;return({all:[[-22,46,72],[22,2,0]],head:[[28,48,100],[22,2,0]],pipe:[[44,40,66],[44,8,0]],house:[[22,15,30],[2,1,0]],sump:[[-28,9,30],[-6,-6,0]],sub:[[36,22,cw+44],[18,2,cw+12]],vessel:[[34,18,-cw-32],[14,2,-cw-4]],cis:[[104,Hh+26,44],[74,Hh,0]],top:[[20,170,.1],[20,0,0]]})[k]}
+function camPreset(k){const cw=G3.cw||6,Hh=G3.Hh||18;return({all:[[-22,46,72],[22,2,0]],head:[[28,48,100],[22,2,0]],pipe:[[44,40,66],[44,8,0]],house:[[22,15,30],[2,1,0]],sump:[[-28,9,30],[-6,-6,0]],sub:[[36,22,cw+44],[18,2,cw+12]],vessel:[[34,18,-cw-32],[14,2,-cw-4]],valve:[[16,9,cw+16],[6.5,.6,0]],cis:[[104,Hh+26,44],[74,Hh,0]],top:[[20,170,.1],[20,0,0]]})[k]}
 function flyTo(k,pos,tgt){if(!G3.ok)return;if(k){const c=camPreset(k);if(!c)return;pos=new THREE.Vector3(...c[0]);tgt=new THREE.Vector3(...c[1])}
  const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;G3.camTo={p0:G3.cam.position.clone(),t0:G3.ctl.target.clone(),p1:pos,t1:tgt,k:rm?1:0}}
 function tick(dt){
