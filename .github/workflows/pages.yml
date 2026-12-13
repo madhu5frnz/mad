@@ -39,6 +39,8 @@ jobs:
           cp -r lis/* _site/lis/
           mkdir -p _site/transformer
           cp -r transformer/* _site/transformer/
+          mkdir -p _site/lis-design
+          cp -r lis-design/* _site/lis-design/
           touch _site/.nojekyll
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

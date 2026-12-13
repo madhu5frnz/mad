@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LIS Design Lab</title>
+<meta name="claude:search" content="An interactive lift irrigation scheme design lab. A 3D isometric drawing of the source, sump, pump house, substation, pressure main and delivery cistern sits beside a step-by-step panel that walks through head, pipe size, pump, sump, motor, power supply, pipe thickness and cistern, each with its formula and worked values. Styled like a hand-drawn interactive primer on warm paper, with presets for real schemes and a full design sheet below.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe8dc,#16140f);--card:light-dark(#f8f3ea,#211e18);--ink:light-dark(#23201c,#efe7da);--mut:light-dark(#6e665b,#a59b8c);--line:light-dark(#d8cdbb,#3a342b);--pane:light-dark(#f1e9dc,#2a261f);--grn:light-dark(#cfe6b5,#3b5130);--yel:light-dark(#f6dfa5,#5a4a1f);--lil:light-dark(#ddd5f5,#40385c);--red:light-dark(#f3c9c0,#5c302a);--blu:light-dark(#cfe3f6,#23405a);--acc:#e8743b;--sh:light-dark(#23201c,#000)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top}th{font-weight:700;color:var(--mut);font-size:12px}
+td:nth-child(2){font-weight:700;white-space:nowrap}
+button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--sh);transition:transform .12s,box-shadow .12s}
+button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--sh)}
+button:active{transform:translate(1px,1px);box-shadow:0 0 0 var(--sh)}
+button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:12.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;max-width:1360px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo svg{width:38px;height:38px}
+.logo mark{background:var(--grn);color:inherit;padding:0 3px;border-radius:3px}
+.pre{display:flex;gap:6px;flex-wrap:wrap}
+.pre button{min-height:40px;font-size:13px}
+.pre button.on{background:var(--grn)}
+.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:2px 2px 0 var(--sh)}.seg button{border:0;border-radius:0;box-shadow:none;min-height:40px;font-size:13px}.seg button+button{border-left:2px solid var(--ink)}.seg button.on{background:var(--lil)}
+#copy{background:var(--yel)}
+.tools{display:flex;gap:4px;flex-wrap:wrap}.tools a{color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px}.tools a:hover{background:var(--pane)}
+</style>
+<header class="bar">
+ <div class="logo"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="9" fill="#f6dfa5" stroke="#23201c" stroke-width="2"/><path d="M9 28h20M12 28V17h5v11" stroke="#23201c" stroke-width="2.2" fill="#9cc8ee"/><path d="M17 19c6 0 6-8 12-8" stroke="#23201c" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M17 19c6 0 6-8 12-8" stroke="#6fa8dc" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="11" y="12" width="7" height="5" rx="1" fill="#f6cf5a" stroke="#23201c" stroke-width="1.6"/></svg>LIS Design <mark>Lab</mark></div>
+ <nav class="tools"><a href="https://madhu5frnz.github.io/mad/">Canal crossings</a><a href="https://madhu5frnz.github.io/mad/lis/">LIS monitoring</a><a href="https://madhu5frnz.github.io/mad/transformer/">Transformer estimate</a></nav>
+ <div class="pre"><div class="seg" id="appr" role="group" aria-label="Design approach"><button type="button" data-a="opt">Optimised</button><button type="button" data-a="con">Conservative</button></div><span id="presets" class="pre"></span></div>
+ <button type="button" id="copy">Copy report</button>
+</header>
+
+<style>
+.lab{max-width:1360px;margin:auto;padding:0 16px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}}
+.stage{padding:20px 20px 14px}
+.crumb{color:var(--mut);font-size:13px}
+.head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 4px}
+#title{font-size:clamp(20px,2.4vw,28px)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.c1{background:var(--yel)}.c2{background:var(--grn)}.c3{background:var(--lil)}
+.sub{color:var(--mut);margin:0 0 14px;font-size:13.5px}
+.view{border:1.5px solid var(--line);border-radius:16px;padding:10px;background:var(--pane);background-image:linear-gradient(30deg,transparent 48.5%,color-mix(in srgb,var(--line) 55%,transparent) 50%,transparent 51.5%),linear-gradient(150deg,transparent 48.5%,color-mix(in srgb,var(--line) 55%,transparent) 50%,transparent 51.5%);background-size:34px 20px;position:relative}
+.kf{display:flex;gap:8px;flex-wrap:wrap}
+.kf div{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;flex:1 1 140px}
+.kf div.y{border-color:var(--ink);box-shadow:2px 2px 0 var(--sh);background:var(--yel)}
+.kf small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.kf div.y small{color:inherit;opacity:.75}
+.kf b{display:block;font-size:15.5px;line-height:1.25}
+.kf i{font-style:normal;font-size:11.5px;opacity:.75}
+#sch{width:100%;height:clamp(320px,52vw,500px);display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:0 4px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--ink)}
+.l1::before{background:#6fa8dc}.l2::before{background:#f6cf5a}.l3::before{background:var(--acc)}
+.flow{animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}
+.steps{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
+.steps .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:8px}
+#stepper{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:4px 2px 2px}
+#stepper button{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;font-size:13px;box-shadow:none;border-width:1.5px}
+#stepper button.on{background:var(--grn);border-width:2px;box-shadow:2px 2px 0 var(--sh)}
+#stepper button.done{background:var(--pane)}
+#stepper i{flex:1 0 14px;height:1.5px;background:var(--line);margin-top:17px}
+#stepName{font-size:12.5px;font-weight:700;margin-top:6px}
+aside{display:grid;gap:16px}
+@media(min-width:981px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+.panel{padding:18px}
+.ptop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:10px}
+.tag{border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:11.5px}
+.panel h2{font-size:20px;margin-bottom:8px}
+.panel>p{margin:0 0 12px;color:var(--mut)}
+.key{display:flex;gap:10px;background:var(--lil);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.key svg{flex:none;width:26px;height:26px}
+.key small{display:block;font-size:11px;font-weight:700;opacity:.75}
+.key b{font-size:16px;line-height:1.3}
+.rows{display:grid;gap:8px;margin-bottom:14px}
+.row{border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
+.row .h{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13px}
+.row .h span{white-space:nowrap;background:var(--grn);border-radius:6px;padding:0 6px}
+.row code{font:inherit;font-size:12px;color:var(--mut)}
+.row small{font-size:12px;overflow-wrap:anywhere}
+.navb{display:grid;grid-template-columns:auto 1fr;gap:10px}
+#next{background:var(--grn)}
+.kbd{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:center}
+fieldset{border:0;margin:0 0 12px;padding:0 0 10px;border-bottom:1.5px dashed var(--line)}
+legend{font-weight:800;font-size:13px;margin-bottom:6px;background:var(--yel);padding:0 6px;border-radius:5px}
+label{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:12.5px;padding:2px 0;color:var(--mut)}
+label span b{color:var(--ink);font-weight:700;font-size:11px}
+input{font:inherit;font-size:16px;font-weight:700;width:100%;min-height:40px;padding:2px 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);text-align:right}
+input:focus{outline:none;box-shadow:2px 2px 0 var(--acc)}
+input[type=text]{text-align:left;font-size:15px}
+label.wide{grid-template-columns:minmax(0,1fr)}
+.help{background:var(--pane);border-radius:10px;padding:10px;margin-top:8px;font-size:12.5px}
+.help button{min-height:38px;font-size:13px;margin-top:6px;width:100%;background:var(--yel)}
+.note{font-size:11.5px;color:var(--mut);margin:4px 0 12px}
+.warnc{padding:16px 18px}
+.warnc h3{font-size:14px;margin-bottom:8px}
+.warn{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.warn li{font-size:12.5px;padding:6px 10px 6px 30px;border-radius:8px;background:var(--red);position:relative}
+.warn li::before{content:"!";position:absolute;left:9px;top:6px;font-weight:800}.warn li.g{background:var(--grn)}.warn li.g::before{content:"✓"}
+</style>
+<main class="lab">
+ <div class="stage card">
+  <div class="crumb" id="crumb">Lift irrigation scheme / Design</div>
+  <div class="head"><h1 id="title"></h1><div class="chips" id="chips"></div></div>
+  <p class="sub">Step through the design. Each step lights up the part of the scheme it sizes.</p>
+  <div class="view">
+   <div class="kf" id="kf"></div>
+   <svg id="sch" role="img" aria-label="Isometric drawing of source, sump, pump house, substation, pressure main and delivery cistern"></svg>
+   <div class="legend"><span class="l1">water</span><span class="l2">pump sets</span><span class="l3">this step</span></div>
+  </div>
+  <div class="steps"><div class="t"><span>Design steps</span><span id="stepOf"></span></div><div id="stepper"></div><div id="stepName"></div></div>
+ </div>
+ <aside>
+  <div class="panel card">
+   <div class="ptop"><span id="stepNo"></span><span class="tag" id="stepTag"></span></div>
+   <h2 id="stepH"></h2>
+   <p id="stepP"></p>
+   <div class="key"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 6v4M13 16v4M6 13h4M16 13h4M8.5 8.5l2.5 2.5M15 15l2.5 2.5M17.5 8.5L15 11M11 15l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><small id="keyL"></small><b id="keyV"></b></div></div>
+   <div id="formWrap"><form id="f" onsubmit="return false"></form><p class="note">The values shown are samples. Overwrite them with your scheme's data.</p></div>
+   <div class="rows" id="calc"></div>
+   <div class="navb"><button type="button" id="back">← Back</button><button type="button" id="next">Next →</button></div>
+   <div class="kbd">← → to step</div>
+  </div>
+  <div class="warnc card"><h3>Checks to watch</h3><ul class="warn" id="warn"></ul></div>
+ </aside>
+</main>
+
+<style>
+.sheet{max-width:1360px;margin:auto;padding:8px 16px 60px}
+.sheet>h2{font-size:24px;margin:10px 0 4px}
+.sheet>p{color:var(--mut);margin:0 0 12px}
+.nav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px}
+.nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:13px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--ink);background:var(--card)}
+.nav a:hover{background:var(--grn)}
+section{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px;margin-bottom:14px}
+section h2{font-size:19px;margin-bottom:6px}
+section>p{margin:0 0 12px;color:var(--mut);font-size:13.5px;max-width:85ch}
+tr.sel td{background:var(--yel)}
+.okc{color:light-dark(#2f7a2f,#9be09b);font-weight:800}.badc{color:light-dark(#b3361e,#ff9a85);font-weight:800}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px 26px}
+#s-pump .two{grid-template-columns:minmax(0,1fr)}
+#copynote{background:var(--yel);margin-bottom:6px}
+#note h3{font-size:15px;margin:18px 0 6px}#note td:nth-child(2),#note td:nth-child(3){font-weight:400;white-space:normal}#note td:nth-child(4){font-weight:700;white-space:nowrap}
+#s-basis ul{margin:0;padding-left:20px;font-size:13.5px;max-width:90ch}#s-basis li{margin:4px 0}
+</style>
+<div class="sheet" id="out">
+<h2>Full design sheet</h2>
+<p>Every table and the complete calculation note for the current inputs.</p>
+<nav class="nav scroll"><a href="#s-hyd">Head</a><a href="#s-pump">Pump</a><a href="#s-elec">Motor & power</a><a href="#s-civ">Sump & pump house</a><a href="#s-pm">Pressure main</a><a href="#s-dc">Channel & cistern</a><a href="#s-note">Calculation note</a><a href="#s-basis">Design basis</a></nav>
+<section id="s-hyd"><h2>Head and hydraulics</h2><p>Total dynamic head is built up from the static lift at the minimum drawdown level, pressure main friction (Hazen-Williams), route minor losses, pump house losses and exit loss.</p><div class="scroll"><table class="stack" id="t-hyd"></table></div></section>
+
+<section id="s-pump"><h2>Pump selection</h2><p>Every standard speed is tried. Stages are chosen to keep the specific speed per stage in the mixed-flow bowl range, and a speed is accepted only if NPSH available is at least 1.2 times, and 1 m more than, NPSH required.</p>
+<div class="two"><div class="scroll"><table class="stack" id="t-pump"></table></div>
+<div class="scroll"><table class="stack" id="t-spd"></table></div></div></section>
+
+<section id="s-elec"><h2>Motor, power supply and electrical</h2><p>Motor rating covers pump input at run-out (+5%) with a 15% margin, then the next standard rating. Supply voltage follows the scheme's maximum demand.</p>
+<div class="two"><div class="scroll"><table class="stack" id="t-mot"></table></div><div class="scroll"><table class="stack" id="t-sup"></table></div></div></section>
+
+<section id="s-civ"><h2>Sump and pump house</h2><p>Sump geometry follows ANSI/HI 9.8 (bell velocity 1.7 m/s, submergence S = D(1 + 2.3 Fd), floor clearance 0.4 D, bay width 2 D). Pump house plan sizes are indicative for layout only.</p><div class="scroll"><table class="stack" id="t-civ"></table></div></section>
+
+<section id="s-pm"><h2>Pressure main</h2><p>Life-cycle cost is compared for each standard size: pipe cost plus present value of energy over the design life. The lowest total is adopted unless you fix the diameter.</p>
+<div class="scroll"><table id="t-eco"></table></div>
+<div class="two" style="margin-top:14px"><div class="scroll"><table class="stack" id="t-pm"></table></div><div class="scroll"><table class="stack" id="t-sg"></table></div></div></section>
+
+<section id="s-dc"><h2>Approach channel, forebay and delivery cistern</h2><div class="scroll"><table class="stack" id="t-dc"></table></div></section>
+
+
+
+<section id="s-note"><h2>Design calculation note</h2><p>Every adopted figure with its basis, formula, values put in and result, so the design can be checked and submitted. It updates with the inputs.</p>
+<style>#note h3{font-size:17px;margin:22px 0 6px}#note td:nth-child(2),#note td:nth-child(3){font-weight:400;white-space:normal}#note td:nth-child(4){font-weight:700;white-space:nowrap}#note th:first-child{width:4em}.cb{margin:8px 0 0}</style>
+<button type="button" id="copynote" class="cb">Copy calculation note</button>
+<div id="note"></div></section>
+
+<section id="s-basis"><h2>Design basis</h2>
+
+<ul>
+<li>Friction: Hazen-Williams, h<sub>f</sub> = 10.67 L Q<sup>1.852</sup> / (C<sup>1.852</sup> D<sup>4.87</sup>). C = 130 suits epoxy-lined MS in service; use 120 for an aged main.</li>
+<li>Pump house losses: K = 4 on column velocity (bends, NRV, butterfly valve, manifold) plus exit loss at the cistern.</li>
+<li>Specific speed per stage N<sub>s</sub> = N√Q / H<sup>0.75</sup> (rpm, m³/s, m), accepted range 35–80. NPSH required estimated from suction specific speed 200 (same units).</li>
+<li>Submergence and sump: ANSI/HI 9.8. Pump tests: IS 1710 / IS 5120. Motors: IS 325 / IS 4029 (induction), IEC 60034 (synchronous).</li>
+<li>MS pipe: IS 5822 / IS 3589, IS 2062 E250 steel, joint efficiency 0.9, corrosion allowance 2 mm. Working pressure at 0.5 f<sub>y</sub>; shut-off or surge at 0.75 f<sub>y</sub>; handling t ≥ (D + 508)/400 mm.</li>
+<li>Surge: Joukowsky ΔH = aΔV/g with wave speed from pipe elasticity, for sudden pump trip with no protection. Final protection needs a transient analysis by a specialist.</li>
+<li>Design approach. Optimised (default): motor = pump input x 1.03 (run-out) x 1.10, transformers sized on maximum demand. Conservative: motor = pump input x 1.05 x 1.15, transformers sized on connected load.</li><li>Supply level (indicative): up to 1,500 kVA at 11 kV; up to 10,000 kVA at 33 kV dedicated feeder; above that 132 kV. Confirm with the power utility.</li>
+<li>Motor and pump weights are estimated from typical vertical pump sets of 400 kW to 5.6 MW. Use them for crane sizing only until vendor data comes in.</li>
+<li>All outputs are preliminary design. The detailed design, drawings and approvals of CE CDO and Advisor (LIS) govern.</li>
+</ul></section>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const g=9.81,PI=Math.PI;
+const STD_D=[80,100,150,200,250,300,350,400,450,500,600,700,800,900,1000,1100,1200,1400,1500,1600,1800,1900,2000,2200,2400,2600,2800,3000];
+const KW=[7.5,11,15,18.5,22,30,37,45,55,75,90,110,132,160,200,250,315,355,400,450,500,560,630,710,800,900,1000,1120,1250,1400,1600,1800,2000,2250,2500,2800,3150,3550,4000,4500,5000,5600,6300,7100,8000,9000,10000,11200,12500,14000,16000];
+const PLATE=[6,8,10,12,14,16,18,20,22,25,28,32,36,40];
+const MVA=[1,1.6,2,2.5,3.15,4,5,6.3,8,10,12.5,16,20,25,31.5,40,50,63,80,100];
+const DTR=[63,100,160,200,250,315,400,500,630,800,1000,1250,1600,2000,2500,3150];
+const EOTS=[3,5,7.5,10,15,20,25,30,40,50,63,75,100,125];
+const VCB=[630,1250,1600,2000,2500,3150];
+const HTC=[[95,220],[120,250],[150,280],[185,320],[240,375],[300,425],[400,490]];
+const LTC=[[25,110],[35,135],[50,160],[70,200],[95,245],[120,285],[150,330],[185,380],[240,450],[300,520]];
+const SPEEDS=[1500,1000,750,600,500,428,375,333,300];
+const up=(a,x)=>{for(const v of a)if(v>=x-1e-9)return v;return a[a.length-1]};
+const ar=d=>PI*d*d/4;
+const hw=(Q,D,L,C)=>10.67*L*Math.pow(Q,1.852)/(Math.pow(C,1.852)*Math.pow(D,4.87));
+const f=(x,d=2)=>isFinite(x)?Number(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const lv=x=>(x>=0?'+':'')+f(x,2);
+const cr=x=>'Rs '+f(x/1e7,2)+' Cr';
+
+const FIELDS=[
+['Scheme',[['name','Scheme name','','text'],['Qtot','Total design discharge','cumec'],['nW','Working pumps','nos'],['nS','Standby pumps','nos']]],
+['Levels',[['mddl','Min. drawdown level at source','m'],['fsl','Max. water level at source','m'],['dcl','Water level at delivery cistern','m'],['pfl','Pump floor level (enter 0 to let the site choose)','m'],['acb','Approach channel bed (enter 0 to let the site choose)','m']]],
+['Pressure main',[['L','Length','m'],['rows','Number of rows','nos'],['Dpm','Inside dia. (enter 0 to let the site choose the cheapest size)','mm'],['C','Hazen-Williams C',''],['minor','Route minor losses','% of hf'],['surge','Min. surge allowance','% of head'],['avmin','Min. head after pump trip','% of static']]],
+['Pump (enter 0 in any box to let the site choose)',[['etaP','Pump efficiency','%'],['speed','Pump speed','rpm'],['T','Water temperature','°C']]],
+['Running and cost',[['hrs','Pumping hours a day (design 24)','h'],['days','Pumping days a year','days'],['tariff','Energy tariff','Rs/kWh'],['steel','MS pipe, laid','Rs/t'],['rate','Interest rate','%'],['life','Design life','years']]]
+];
+const COMMON={C:130,minor:10,surge:30,avmin:50,etaP:0,speed:0,T:30,hrs:24,days:150,tariff:6.3,steel:130000,rate:10,life:30,acb:0};
+const PRESETS={
+ nw:{lab:'Reset sample values',p:{name:'New lift scheme',Qtot:1.50,nW:2,nS:1,mddl:100.0,fsl:104.0,dcl:158.0,pfl:0,L:3000,rows:1,Dpm:0},ap:null}
+};
+const AP_ROWS=[['TDH','Total dynamic head','m',r=>r.Hd,1],['speed','Pump speed','rpm',r=>r.sel.N,0],['stages','Stages','nos',r=>r.sel.st,0],['col','Column / delivery pipe','mm',r=>r.Dc,0],['bkw','Pump input power','kW',r=>r.BKW,1],['mkw','Motor rating','kW',r=>r.mkW,0],['type','Motor type','',r=>r.mtype,null],['npshr','NPSH required','m',r=>r.sel.NPSHr,2],['npsha','NPSH available','m',r=>r.NPSHa,2],['sub','Min. submergence','m',r=>r.S,2],['sump','Sump bottom level','m',r=>r.sumpBot,2],['shut','Shut-off head','m',r=>r.shut,1],['pm','Pressure main dia.','mm',r=>r.Dpm,0],['eot','EOT crane','t',r=>r.eot,1],['etaP','Pump efficiency','%',r=>r.etaP*100,1]];
+
+// build form
+const form=$('f');
+form.innerHTML=FIELDS.map(([lg,fs])=>`<fieldset><legend>${lg}</legend>${fs.map(([id,l,u,t])=>t==='text'?`<label class="wide"><span>${l}</span><input type="text" id="${id}"></label>`:`<label for="${id}"><span>${l}${u?' <b>'+u+'</b>':''}</span><input type="number" step="any" inputmode="decimal" id="${id}"></label>`).join('')}${lg==='Scheme'?`<div class="help"><b>Discharge from ayacut</b><label for="ay"><span>Ayacut <b>acres</b></span><input type="number" step="any" id="ay" value="10000"></label><label for="duty"><span>Duty <b>acres/cusec</b></span><input type="number" step="any" id="duty" value="50"></label><button type="button" id="useq">Use as design discharge</button><div class="note" id="qhint"></div></div>`:''}</fieldset>`).join('');
+const ids=FIELDS.flatMap(x=>x[1].map(y=>y[0]));
+let cur='nw',APPR='opt';try{APPR=localStorage.getItem('lisAppr')||'opt'}catch(e){}
+$('presets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-k="${k}">${v.lab}</button>`).join('');
+function load(k){cur=k;const v={...COMMON,...PRESETS[k].p};ids.forEach(i=>$(i).value=v[i]);mark();run()}
+function mark(){document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.k===cur))}
+function read(){const p={};ids.forEach(i=>p[i]=i==='name'?$(i).value:parseFloat($(i).value)||0);return p}
+
+function calc(p){
+ const W=[];
+ const nW=Math.max(1,Math.round(p.nW)),nS=Math.max(0,Math.round(p.nS)),nT=nW+nS;
+ const Q=Math.max(p.Qtot,0.005),q=Q/nW,rows=Math.max(1,Math.round(p.rows));
+ const Hst=p.dcl-p.mddl,mwl=Math.max(p.fsl,p.mddl),HstMin=p.dcl-mwl;
+ const Dc=STD_D.find(d=>q/ar(d/1000)<=3.5)||3000,vc=q/ar(Dc/1000),hPH=4*vc*vc/(2*g);
+ const vb=1.7,Db=Math.sqrt(4*q/(PI*vb)),Fd=vb/Math.sqrt(g*Db),S=Db*(1+2.3*Fd),Cl=0.4*Db,Sp=Math.ceil(S*20)/20;
+ const sumpBot=p.mddl-Sp-Cl;
+ const Pa=10.33*Math.pow(1-2.25577e-5*p.mddl,5.256),es=0.6108*Math.exp(17.27*p.T/(p.T+237.3)),Pv=es/9.78;
+ const NPSHa=Pa-Pv+Sp+0.3*Db-0.3;
+ const etaP=p.etaP>0?p.etaP/100:(q>=2?0.88:q>=0.5?0.86:q>=0.1?0.84:0.78);
+ const Qr=Q/rows;
+ const tdh=(D,hs=Hst)=>{const v=Qr/ar(D),hf=hw(Qr,D,p.L,p.C),hm=hf*p.minor/100,hx=v*v/(2*g);return{v,hf,hm,hx,H:hs+hf+hm+hPH+hx}};
+ const thick=(Dmm,H,Hsh)=>{const fy=250,ej=0.9,ca=2,P1=H*0.00981,t1=P1*Dmm/(2*0.5*fy*ej),Ptr=Math.max(Hsh,H*(1+p.surge/100))*0.00981,t2=Ptr*Dmm/(2*0.75*fy*ej),th=(Dmm+508)/400,req=Math.max(t1+ca,t2+ca,th,6);return{t1:t1+ca,t2:t2+ca,th,req,t:up(PLATE,req),P1,Ptr}};
+ const rr=p.rate/100,n=Math.max(1,p.life),pvf=rr>0?(Math.pow(1+rr,n)-1)/(rr*Math.pow(1+rr,n)):n;
+ const eco=STD_D.filter(d=>d>=150).map(d=>{const D=d/1000,h=tdh(D);if(h.v<0.8||h.v>3.0)return null;const th=thick(d,h.H,1.45*h.H),wt=PI*(D+th.t/1000)*(th.t/1000)*7.85*p.L*rows,kw=g*Q*h.H/(etaP*0.95),e=kw*p.hrs*p.days,ec=e*p.tariff,cap=wt*p.steel;return{d,...h,t:th.t,wt,kw,e,ec,cap,tot:cap+ec*pvf}}).filter(Boolean);
+ let best=eco.reduce((a,b)=>!a||b.tot<a.tot?b:a,null);
+ let Dpm=p.Dpm>0?p.Dpm:(best?best.d:STD_D.reduce((a,d)=>Math.abs(Qr/ar(d/1000)-1.5)<Math.abs(Qr/ar(a/1000)-1.5)?d:a,STD_D[0]));
+ const D=Dpm/1000,h=tdh(D),hMin=tdh(D,HstMin);
+ const Hd=Math.ceil(h.H*2)/2;
+ // speeds
+ const opt=N=>{const Nq=N*Math.sqrt(q),NPSHr=Math.pow(Nq/200,4/3);let b=null;for(let st=1;st<=8;st++){const Ns=Nq/Math.pow(Hd/st,0.75);if(Ns>=35&&Ns<=80&&(!b||Math.abs(Ns-55)<Math.abs(b.Ns-55)))b={st,Ns}}const nok=NPSHa/NPSHr>=1.2&&NPSHa-NPSHr>=1;return{N,NPSHr,st:b?b.st:null,Ns:b?b.Ns:Nq/Math.pow(Hd,0.75),nsok:!!b,nok,ok:!!b&&nok}};
+ const opts=SPEEDS.map(s=>({s,...opt(s>=1000?Math.round(s*0.99):s)}));
+ let sel;
+ if(p.speed>0){sel={s:p.speed,...opt(p.speed)};if(!sel.st){sel.st=Math.max(1,Math.round(Hd/(Math.pow(sel.N*Math.sqrt(q)/55,4/3))));W.push(`At ${p.speed} rpm no stage count gives a specific speed of 35–80; ${sel.st} stages assumed.`)}if(!sel.nok)W.push(`At ${p.speed} rpm NPSH margin is not enough (NPSHa ${f(NPSHa)} m vs NPSHr ${f(sel.NPSHr)} m).`)}
+ else{sel=opts.find(o=>o.ok);if(!sel){sel=opts.filter(o=>o.st).sort((a,b)=>b.NPSHr?(NPSHa/a.NPSHr<NPSHa/b.NPSHr?1:-1):0)[0]||opts[opts.length-1];if(!sel.st)sel.st=1;W.push('No standard speed meets both the specific speed range and NPSH margin. Deepen the sump, use a booster stage or review discharge per pump.')}}
+ const sync0=sel.s;
+ const OPT=APPR==='opt',MG=OPT?1.10:1.15;
+ const BKW=g*q*Hd/etaP;
+ // run-out at max source level: pump curve H=H0-kp q^2, system H=HstMin+Ks q^2
+ const H0=1.45*Hd,kp=(H0-Hd)/(q*q),Ks=Math.max(Hd-Hst,0.01)/(q*q);
+ const qro=Math.sqrt(Math.max(H0-HstMin,0.01)/(kp+Ks)),xro=qro/q,Hro2=H0-kp*qro*qro,etaro=etaP*Math.max(0.5,2*xro-xro*xro),Pro=g*qro*Hro2/etaro;
+ const Pmax=Math.max(BKW,Pro),RO=Pmax/BKW,mreq=Pmax*MG,mkW=up(KW,mreq);
+ const syn=mkW>=2000&&sync0<=750,LT=mkW<=160,V=LT?415:11000;
+ const etaM=syn?0.967:mkW<=30?0.90:mkW<=160?0.94:mkW<=500?0.925:mkW<=1000?0.94:mkW<=2000?0.95:0.96;
+ const pf=syn?0.95:LT?0.86:0.85;
+ const mtype=(syn?'Synchronous ':'Squirrel cage induction ')+(LT?'415 V':'11 kV');
+ const Pin=BKW/etaM,FLC=mkW*1000/(Math.sqrt(3)*V*etaM*pf),poles=Math.round(6000/sync0);
+ const shut=1.45*Hd,Qmax=q*1.25,Hro=hMin.H;
+ const start=LT?(mkW<=22?'Direct-on-line':'Soft starter'):syn?'FCMA / neutral-side soft starter':mkW>=1000?'FCMA / neutral-side soft starter':'Soft starter (HT)';
+ const kvar=syn?0:Math.ceil(mkW/etaM*(Math.tan(Math.acos(pf))-Math.tan(Math.acos(0.97)))/25)*25;
+ const mWt=0.081*Math.pow(mkW,0.71),pWt=1.1*mWt,eot=up(EOTS,1.25*mWt);
+ const aux=60+0.03*nW*Pin+1.2*eot,auxT=up(DTR,aux/0.8*1.25);
+ const cmdKW=nW*Pin+aux,cmd=cmdKW/0.95,conn=nW*mkW/(etaM*pf)+aux/0.8;
+ const supply=cmd<=1500?'11 kV (utility feeder)':cmd<=10000?'33 kV dedicated feeder':'132 kV (transmission)';
+ const ptr=cmd<=1500?(LT?`2 x ${up(DTR,conn)} kVA, 11/0.433 kV`:'Not needed (HT motors on 11 kV supply)'):`2 x ${f(up(MVA,(OPT?cmd:conn)/1000),2).replace(/\.00$/,'')} MVA, ${cmd<=10000?'33':'132'}/11 kV (one standby)`;
+ const Iinc=conn/(Math.sqrt(3)*(LT?0.415:11)),vcbI=up(VCB,Iinc),vcbM=up(VCB,FLC);
+ const cab=(I,tb)=>{const req=I/0.8;const big=tb[tb.length-1];if(req<=big[1]){const c=tb.find(x=>x[1]>=req);return `1 run of ${LT?'3.5':'3'}C x ${c[0]} sq mm Al XLPE`}const r=Math.ceil(req/big[1]);return `${r} runs of ${LT?'3.5':'3'}C x ${big[0]} sq mm Al XLPE`};
+ const mcab=cab(FLC,LT?LTC:HTC);
+ // civil
+ const pfl=p.pfl>0?p.pfl:mwl+3,mfl=mkW>=1000?pfl+3:pfl;
+ const susp=pfl-(sumpBot+Cl);
+ const bay=Math.ceil(Math.max(2*Db+0.6,3+1.2*Math.sqrt(mkW/1000))*2)/2;
+ const svc=Math.ceil(Math.max(8,1.5*bay)),PHL=nT*bay+svc+1.2,PHW=Math.ceil(Math.max(10,2.5*bay));
+ const fbW=nT*2*Db+(nT-1)*0.6,fbD=p.mddl-sumpBot,vfb=Q/(fbW*fbD);
+ const trA=Q/0.75,trW=trA/fbD;
+ const acb=p.acb>0?p.acb:Math.max(sumpBot+Cl,p.mddl-3),acd=p.mddl-acb,acbw=Math.max(2,Math.ceil((Q/(0.6*acd)-1.5*acd)*2)/2),acv=Q/((acbw+1.5*acd)*acd);
+ // pm
+ // air vessel (rigid column, polytropic gas n=1.2), per row
+ const AV=(()=>{const A=ar(D),v0=Qr/A,Kf=(h.hf+h.hm+h.hx)/(v0*v0),Ha=10.33,Hg0=Ha+Hst+Kf*v0*v0,nn=1.2,crit=Math.max(5,p.avmin/100*Hst);
+  const sim=V0=>{let v=v0,Vg=V0,t=0,mn=1e9,mx=-1e9,neg=false,Vmax=V0,k=0;const C=Hg0*Math.pow(V0,nn);
+   while(t<4000&&k<400000){k++;const Hg=C/Math.pow(Vg,nn),hg=Hg-Ha;if(hg<mn)mn=hg;if(hg>mx)mx=hg;if(Vg>Vmax)Vmax=Vg;
+    const w=Math.sqrt(g*A*nn*Hg/(p.L*Vg)),dt=Math.min(0.5,0.05/w);
+    v+=g/p.L*(hg-Hst-Kf*v*Math.abs(v))*dt;Vg=Math.max(V0*0.01,Vg+A*v*dt);if(v<0)neg=true;if(neg&&v>=0)break;t+=dt}
+   return{mn,mx,Vmax,t}};
+  let lo=0.01,hi=50000;if(sim(hi).mn<crit)return{ok:false,crit};
+  for(let i=0;i<40;i++){const m=Math.sqrt(lo*hi);if(sim(m).mn>=crit)hi=m;else lo=m}
+  const rr=sim(hi),tot=rr.Vmax*1.25*rows,cnt=Math.max(rows,Math.ceil(tot/60)),each=tot/cnt;
+  return{ok:true,V0:hi,crit,Hg0:Hg0-Ha,...rr,tot,cnt,each,Kf}})();
+ const th=thick(Dpm,h.H,Math.max(shut,AV.ok?AV.mx:0)),E=2.1e11,K=2.07e9,a=1425/Math.sqrt(1+K*D/(E*th.t/1000)),dH=a*h.v/g;
+ const tvac=Dpm*Math.cbrt(0.15*(1-0.09)/(2*2.1e5));
+ const wt=PI*(D+th.t/1000)*(th.t/1000)*7.85*p.L*rows;
+ const avs=up([80,100,150,200,250,300],Dpm/8),nav=Math.ceil(p.L/500)+1,nsc=Math.max(1,Math.ceil(p.L/1000));
+ const kwAll=nW*Pin,eYr=kwAll*p.hrs*p.days;
+ // dc
+ const dcInv=p.dcl-D-0.3,dcW=rows*(D+1.5),dcLen=Math.max(3,4*D+1),dcBed=dcInv-0.5,dcTop=p.dcl+0.6;
+ // warnings
+ if(h.v>2.5)W.push(`Pressure main velocity ${f(h.v)} m/s is high; check surge and energy cost.`);
+ if(h.v<0.8)W.push(`Pressure main velocity ${f(h.v)} m/s is low; silting and cost risk.`);
+ if(vfb>0.5)W.push(`Forebay approach velocity ${f(vfb)} m/s exceeds 0.5 m/s; widen the forebay or lower its floor.`);
+ const NPSHro=sel.NPSHr*Math.pow(xro,4/3),NPSHaro=NPSHa+(mwl-p.mddl);
+ if(xro>1.02){if(xro>1.25||NPSHaro/NPSHro<1.2)W.push(`At max. source level the pump runs at ${f(xro*100,0)}% of duty flow (${f(qro,3)} cumec at ${f(Hro2,1)} m). That is too far right of the best point${NPSHaro/NPSHro<1.2?' and NPSH margin is short':''}: provide a VFD or a flow control valve on the delivery, or split the duty between more pumps.`);
+  else W.push(`✓ Run-out checked: at max. source level each pump gives ${f(qro,3)} cumec at ${f(Hro2,1)} m and needs ${f(Pro,0)} kW; motor is sized on this. NPSH margin at run-out ${f(NPSHaro/NPSHro)} times.`)}
+ if(nS===0)W.push('✓ No standby pump: all pumps run together. Enter 1 in Standby pumps if a spare set is wanted.');
+ if(cmd>9000&&cmd<=10000)W.push(`Maximum demand ${f(cmd,0)} kVA is close to the 10,000 kVA limit for 33 kV supply; connected load is ${f(conn,0)} kVA.`);
+ W.push(AV.ok?`✓ Surge protection: air vessel of ${f(AV.tot,0)} m³ total (${AV.cnt} x ${f(AV.each,0)} m³) keeps the head at the pump house between ${f(AV.mn,1)} m and ${f(AV.mx,1)} m (unprotected surge ${f(dH,0)} m). Confirm with a transient analysis on the actual L-section.`:`Unprotected pump-trip surge is ${f(dH,0)} m and an air vessel alone cannot hold the head above ${f(AV.crit,1)} m. Use one-way surge tanks at high points or lower the minimum-head criterion, and get a transient analysis done.`);
+ return{AV,qro,xro,Hro2,etaro,Pro,Pmax,H0,kp,Ks,NPSHro,NPSHaro,OPT,RO,MG,p,nW,nS,nT,Q,q,rows,Hst,HstMin,mwl,Dc,vc,hPH,Db,Fd,S:Sp,Shi:S,Cl,sumpBot,Pa,Pv,NPSHa,etaP,eco,best,Dpm,h,hMin,Hd,opts,sel,BKW,mreq,mkW,syn,LT,V,etaM,pf,mtype,Pin,FLC,poles,shut,Qmax,Hro,start,kvar,mWt,pWt,eot,aux,auxT,cmdKW,cmd,conn,supply,ptr,Iinc,vcbI,vcbM,mcab,pfl,mfl,susp,bay,svc,PHL,PHW,fbW,fbD,vfb,trA,trW,acb,acd,acbw,acv,th,a,dH,tvac,wt,avs,nav,nsc,kwAll,eYr,dcInv,dcW,dcLen,dcBed,dcTop,W,pvf}
+}
+
+const tr=a=>a.map(([k,v,n])=>`<tr><td>${k}</td><td>${v}</td><td>${n||''}</td></tr>`).join('');
+const th3='<thead><tr><th>Item</th><th>Value</th><th>Note</th></tr></thead>';
+let R=null;
+function render(r){
+ R=r;const p=r.p,s=r.sel;
+ $('title').textContent=p.name||'Lift scheme';
+ $('kf').innerHTML=[
+  ['y','Pump sets',`${r.nW}${r.nS?' + '+r.nS:''} x ${f(r.mkW,0)} kW`,`${s.st}-stage VT, ${f(s.N,0)} rpm`],
+  ['','Duty per pump',`${f(r.q,3)} cumec`,`${f(r.q*3600,0)} m³/h at ${f(r.Hd,1)} m`],
+  ['','Pressure main',`${f(r.Dpm,0)} mm x ${r.th.t} mm`,`${r.rows} row, ${f(r.p.L,0)} m, ${f(r.h.v)} m/s`],
+  ['','Power supply',r.supply.split(' (')[0],`max. demand ${f(r.cmd,0)} kVA`],
+  ['','Sump bottom',lv(r.sumpBot),`submergence ${f(r.S)} m`]
+ ].map(([c,a,b,i])=>`<div class="${c}"><small>${a}</small><b>${b}</b><i>${i}</i></div>`).join('');
+ $('warn').innerHTML=r.W.map(w=>w.startsWith('✓')?`<li class="g">${w.slice(2)}</li>`:`<li>${w}</li>`).join('');
+ const t1=p.minor;
+ $('t-hyd').innerHTML=th3+tr([
+  ['Static head at MDDL',f(r.Hst)+' m',`${lv(p.dcl)} − ${lv(p.mddl)}`],
+  ['Static head at max. water level',f(r.HstMin)+' m',`${lv(p.dcl)} − ${lv(r.mwl)}`],
+  ['Pressure main friction',f(r.h.hf)+' m',`${r.rows} x ${f(r.Dpm,0)} mm, ${f(p.L,0)} m, C ${p.C}, ${f(r.Q/r.rows,3)} cumec per row`],
+  ['Route minor losses',f(r.h.hm)+' m',`${t1}% of friction (bends, air valves, scours)`],
+  ['Pump house losses',f(r.hPH)+' m',`K 4 at column velocity ${f(r.vc)} m/s`],
+  ['Exit loss',f(r.h.hx)+' m','v²/2g at cistern'],
+  ['Total dynamic head',f(r.h.H)+' m','adopted '+f(r.Hd,1)+' m'],
+  ['Head at max. source level',f(r.Hro)+' m','run-out side of duty'],
+  ['Water power (all pumps)',f(g*r.Q*r.Hd,0)+' kW','ρgQH']
+ ]);
+ $('t-pump').innerHTML=th3+tr([
+  ['Pump type','Vertical turbine (VT)','mixed-flow bowls, wet pit'],
+  ['Number',`${r.nW} working + ${r.nS} standby`,''],
+  ['Duty',`${f(r.q,3)} cumec at ${f(r.Hd,1)} m`,`${f(r.q*3600,1)} m³/h`],
+  ['Speed',`${f(s.N,0)} rpm`,`${r.poles}-pole motor`],
+  ['Stages',s.st,`specific speed ${f(s.Ns,1)} per stage`],
+  ['Pump efficiency',f(r.etaP*100,1)+' %',p.etaP>0?'given':'auto by size'],
+  ['Pump input at duty',f(r.BKW,1)+' kW','ρgQH / η'],
+  ['Shut-off head',f(r.shut,0)+' m','≈ 1.45 x duty; confirm on curve'],
+  ['Column / delivery pipe',f(r.Dc,0)+' mm',`velocity ${f(r.vc)} m/s (≤ 3.5)`],
+  ['Bowl dia. (indicative)',f(Math.round(r.Dc*1.5/100)*100,0)+' mm','≈ 1.5 x column'],
+  ['Bell mouth dia.',f(r.Db*1000,0)+' mm','1.7 m/s at inlet'],
+  ['NPSH available',f(r.NPSHa)+' m',`atm. ${f(r.Pa)} − vapour ${f(r.Pv)} + submergence`],
+  ['NPSH required (est.)',f(s.NPSHr)+' m',`margin ${f(r.NPSHa/s.NPSHr)} times`],
+  ['Delivery valves',`${f(r.Dc,0)} mm butterfly + dual-plate NRV`,'per pump'],
+  ['Pump weight (est.)',f(r.pWt,1)+' t','for crane only']
+ ]);
+ $('t-spd').innerHTML='<thead><tr><th>Speed</th><th>Stages</th><th>Ns</th><th>NPSHr</th><th>Result</th></tr></thead>'+r.opts.map(o=>`<tr class="${o.s===s.s&&!(p.speed>0)?'sel':''}"><td>${f(o.N,0)} rpm</td><td>${o.st??'–'}</td><td>${f(o.Ns,0)}</td><td>${f(o.NPSHr,1)} m</td><td class="${o.ok?'okc':'badc'}">${o.ok?'OK':!o.nsok?'Ns out of range':'NPSH short'}</td></tr>`).join('');
+ $('t-mot').innerHTML=th3+tr([
+  ['Motor rating',f(r.mkW,0)+' kW',`needed ${f(r.mreq,0)} kW (max. of duty / run-out power x ${r.MG})`],
+  ['Type',r.mtype,r.syn?'large low-speed drive':''],
+  ['Speed / poles',`${f(s.s,0)} rpm sync, ${r.poles} poles`,'50 Hz'],
+  ['Efficiency / power factor',`${f(r.etaM*100,1)} % / ${f(r.pf,2)}`,'full load'],
+  ['Full load current',f(r.FLC,0)+' A',`at ${r.LT?'415 V':'11 kV'}`],
+  ['Electrical input per pump',f(r.Pin,0)+' kW','at duty'],
+  ['Starting',r.start,''],
+  ['Capacitor per motor',r.kvar?r.kvar+' kVAR':'Not needed','to 0.97 PF'],
+  ['Motor cable',r.mcab,'derating 0.8, in air'],
+  ['Motor weight (est.)',f(r.mWt,1)+' t','typical sets']
+ ]);
+ $('t-sup').innerHTML=th3+tr([
+  ['Running load',f(r.nW*r.Pin,0)+' kW',`${r.nW} pumps at duty`],
+  ['Auxiliary load',f(r.aux,0)+' kW','crane, lighting, drainage, cooling'],
+  ['Maximum demand',f(r.cmd,0)+' kVA','at 0.95 PF'],
+  ['Connected load',f(r.conn,0)+' kVA','motor ratings + aux'],
+  ['Supply',r.supply,'confirm with the utility'],
+  ['Power transformers',r.ptr,''],
+  ['Auxiliary transformer',`${r.auxT} kVA, 11/0.433 kV`,''],
+  ['HT incomer breaker',`${r.vcbI} A VCB`,`load current ${f(r.Iinc,0)} A`],
+  ['Motor feeder breakers',`${r.nT} x ${r.vcbM} A VCB`,''],
+  ['HT switchboard',`${r.nT+4} panels`,'incomer, PT, motor feeders, aux, capacitor/spare'],
+  ['Energy a year',f(r.eYr/1e6,2)+' million kWh',`${p.hrs} h x ${p.days} days`],
+  ['Energy cost a year',cr(r.eYr*p.tariff),`at Rs ${p.tariff}/kWh`]
+ ]);
+ $('t-civ').innerHTML=th3+tr([
+  ['Minimum submergence (HI)',f(r.Shi)+' m',`Fd ${f(r.Fd,3)}; adopted ${f(r.S)} m`],
+  ['Bell to floor clearance',f(r.Cl)+' m','0.4 D'],
+  ['Sump bottom level',lv(r.sumpBot),'MDDL − submergence − clearance'],
+  ['Pump floor level',lv(r.pfl),p.pfl>0?'given':'max. water level + 3 m'],
+  ['Motor floor level',lv(r.mfl),r.mfl>r.pfl?'separate motor floor (≥ 1 MW)':'motor on pump head'],
+  ['Sump depth from pump floor',f(r.pfl-r.sumpBot)+' m',''],
+  ['Pump suspension length',f(r.susp)+' m','pump floor to bell mouth'],
+  ['Bay width (hydraulic)',f(2*r.Db)+' m','2 D'],
+  ['Pump centre spacing',f(r.bay,1)+' m','indicative'],
+  ['Pump house size (indicative)',`${f(r.PHL,1)} x ${f(r.PHW,1)} m`,`${r.nT} bays + ${r.svc} m service bay`],
+  ['Approach from bell to forebay',f(5*r.Db,1)+' m min.','5 D'],
+  ['Back wall to pump centre',f(0.75*r.Db)+' m','0.75 D'],
+  ['EOT crane',`${r.eot} t`,'1.25 x heaviest lift (motor)'],
+  ['Trash rack area',f(r.trA,1)+' m²',`≈ ${f(r.trW,1)} m wide at MDDL, 0.75 m/s`],
+  ['Stop logs','1 set per bay','for dewatering each bay']
+ ]);
+ $('t-eco').innerHTML='<thead><tr><th>Dia. mm</th><th>Velocity</th><th>Friction</th><th>TDH</th><th>Plate</th><th>Steel t</th><th>Pipe cost</th><th>Energy a year</th><th>Life cost</th></tr></thead>'+r.eco.map(e=>`<tr class="${e.d===r.Dpm?'sel':''}"><td>${e.d}</td><td>${f(e.v)} m/s</td><td>${f(e.hf,1)} m</td><td>${f(e.H,1)} m</td><td>${e.t} mm</td><td>${f(e.wt,0)}</td><td>${cr(e.cap)}</td><td>${cr(e.ec)}</td><td><b>${cr(e.tot)}</b></td></tr>`).join('')+(r.eco.length?'':'<tr><td colspan="9">No standard size in the 0.8–3.0 m/s range.</td></tr>');
+ $('t-pm').innerHTML=th3+tr([
+  ['Diameter',f(r.Dpm,0)+' mm',p.Dpm>0?'fixed by you':(r.best?'lowest life cost':'nearest 1.5 m/s')],
+  ['Velocity',f(r.h.v)+' m/s','1.0–2.5 preferred'],
+  ['Working pressure',f(r.th.P1,2)+' MPa',`${f(r.h.H,1)} m`],
+  ['Shut-off / surge pressure',f(r.th.Ptr,2)+' MPa',`max(shut-off, air vessel max., +${p.surge}%)`],
+  ['Thickness: working',f(r.th.t1,1)+' mm','0.5 fy, incl. 2 mm'],
+  ['Thickness: shut-off / surge',f(r.th.t2,1)+' mm','0.75 fy, incl. 2 mm'],
+  ['Thickness: handling',f(r.th.th,1)+' mm','(D + 508)/400'],
+  ['Adopted plate',r.th.t+' mm','IS 2062 E250'],
+  ['Steel weight',f(r.wt,0)+' t',`${r.rows} row`]
+ ]);
+ $('t-sg').innerHTML=th3+tr([
+  ['Air vessel (preliminary)',r.AV.ok?`${r.AV.cnt} x ${f(r.AV.each,0)} m³`:'not feasible',r.AV.ok?`total ${f(r.AV.tot,0)} m³, initial air ${f(r.AV.V0*r.rows,0)} m³`:'see warning'],
+  ['Head at pump house after trip',r.AV.ok?`${f(r.AV.mn,1)} to ${f(r.AV.mx,1)} m`:'–',`min. allowed ${f(r.AV.crit,1)} m`],
+  ['Wave speed',f(r.a,0)+' m/s','elastic MS pipe'],
+  ['Pump-trip surge (no protection)',f(r.dH,0)+' m','Joukowsky aV/g'],
+  ['Thickness for full vacuum',f(r.tvac,1)+' mm','no stiffeners; else ring stiffeners'],
+  ['Air valves',`about ${r.nav} nos, ${r.avs} mm`,'every 500 m, summits, grade changes'],
+  ['Scour valves',`about ${r.nsc} nos`,'at low points'],
+  ['Anchor blocks','at every bend','thrust on L-section'],
+  ['Surge protection','air vessel / surge tank / zero-velocity valve','by transient study']
+ ]);
+ $('t-dc').innerHTML=th3+tr([
+  ['Approach channel bed',lv(r.acb),p.acb>0?'given':'MDDL − 3 m (not below sump)'],
+  ['Approach channel bed width',f(r.acbw,1)+' m',`side slope 1.5:1, depth ${f(r.acd)} m, velocity ${f(r.acv)} m/s`],
+  ['Forebay width',f(r.fbW,1)+' m',`${r.nT} bays of 2 D + walls`],
+  ['Forebay velocity at MDDL',f(r.vfb)+' m/s','≤ 0.5 m/s'],
+  ['Cistern water level',lv(p.dcl),''],
+  ['Outlet pipe invert',lv(r.dcInv),'crown 0.3 m below water'],
+  ['Cistern bed level',lv(r.dcBed),''],
+  ['Cistern size (inside)',`${f(r.dcLen,1)} x ${f(r.dcW,1)} m`,'length x width'],
+  ['Cistern top',lv(r.dcTop),'0.6 m freeboard']
+ ]);
+ $('note').innerHTML=noteHTML(r);
+ renderStep();
+}
+
+function drawOld(){
+ const svg=$('sch');if(!R)return;const r=R,p=r.p;
+ const w=svg.clientWidth||700,hgt=svg.clientHeight||360;
+ const top=Math.max(p.dcl+3,r.mfl+8),bot=r.sumpBot-3;
+ const Y=v=>16+(top-v)/(top-bot)*(hgt-40);
+ const x0=w*0.04,xs=w*0.16,xp=w*0.26,xe=w*0.36,xd=w*0.84,xd2=w*0.96;
+ const pc='var(--ink)',wc='var(--w)';
+ const T=(x,y,t,a='start',c='var(--ink)',wt=600)=>`<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-size="${w<500?10:12}" font-weight="${wt}" font-family="Manrope">${t}</text>`;
+ let s='';
+ // source & sump water
+ s+=`<rect x="${x0}" y="${Y(r.mwl)}" width="${xe-x0}" height="${Y(p.mddl)-Y(r.mwl)}" fill="var(--wl)" opacity=".6"/>`;
+ s+=`<rect x="${x0}" y="${Y(p.mddl)}" width="${xe-x0}" height="${Y(r.sumpBot)-Y(p.mddl)}" fill="var(--wl)"/>`;
+ // sump walls & floor
+ s+=`<path d="M${xs} ${Y(r.mfl+6)} V${Y(r.sumpBot)} H${xe} V${Y(r.mfl+6)}" fill="none" stroke="${pc}" stroke-width="2.5"/>`;
+ s+=`<line x1="${xs}" y1="${Y(r.pfl)}" x2="${xe}" y2="${Y(r.pfl)}" stroke="${pc}" stroke-width="3"/>`;
+ if(r.mfl>r.pfl)s+=`<line x1="${xs}" y1="${Y(r.mfl)}" x2="${xe}" y2="${Y(r.mfl)}" stroke="${pc}" stroke-width="2" stroke-dasharray="6 4"/>`;
+ // roof
+ s+=`<path d="M${xs-6} ${Y(r.mfl+6)} L${(xs+xe)/2} ${Y(r.mfl+8)} L${xe+6} ${Y(r.mfl+6)}" fill="none" stroke="${pc}" stroke-width="2"/>`;
+ // pump
+ const bm=r.sumpBot+r.Cl;
+ s+=`<rect x="${xp-4}" y="${Y(r.pfl)}" width="8" height="${Y(bm)-Y(r.pfl)}" fill="${pc}"/>`;
+ s+=`<path d="M${xp-14} ${Y(bm)} L${xp-5} ${Y(bm)-12} L${xp+5} ${Y(bm)-12} L${xp+14} ${Y(bm)} Z" fill="${pc}"/>`;
+ s+=`<rect x="${xp-16}" y="${Y(r.mfl)-34}" width="32" height="34" rx="3" fill="var(--y)" stroke="#101418" stroke-width="1.5"/>`;
+ // pressure main
+ const yo=Y(r.pfl+1);
+ s+=`<path d="M${xp} ${yo} H${xe+10} L${xe+40} ${Y(r.pfl+2)} L${w*0.55} ${Y((r.pfl+p.dcl)/2-2)} L${w*0.7} ${Y((r.pfl+p.dcl)/2+4)} L${xd} ${Y(p.dcl-1)}" fill="none" stroke="${wc}" stroke-width="5" stroke-linejoin="round"/>`;
+ // DC
+ s+=`<rect x="${xd}" y="${Y(p.dcl)}" width="${xd2-xd}" height="${Y(p.dcl-3)-Y(p.dcl)}" fill="var(--wl)"/>`;
+ s+=`<path d="M${xd} ${Y(p.dcl+1.5)} V${Y(p.dcl-3)} H${xd2} V${Y(p.dcl+1.5)}" fill="none" stroke="${pc}" stroke-width="2.5"/>`;
+ // level labels
+ const L=(v,t,x,a,dy)=>`<line x1="${x0}" x2="${xe}" y1="${Y(v)}" y2="${Y(v)}" stroke="${wc}" stroke-width="1" stroke-dasharray="3 3"/>`+T(x,Y(v)+dy,t,a,wc);
+ s+=L(r.mwl,'Max. WL '+lv(r.mwl),x0+2,'start',-4);
+ s+=L(p.mddl,'MDDL '+lv(p.mddl),x0+2,'start',14);
+ s+=T(xe+6,Y(r.sumpBot)-3,'Sump bottom '+lv(r.sumpBot));
+ s+=T(xe+6,Y(r.pfl)+14,'Pump floor '+lv(r.pfl));
+ if(r.mfl>r.pfl)s+=T(xe+6,Y(r.mfl)-4,'Motor floor '+lv(r.mfl));
+ s+=T(xp,Y(r.mfl)-40,`${r.nW}${r.nS?'+'+r.nS:''} x ${f(r.mkW,0)} kW`,'middle');
+ s+=T(xd2,Y(p.dcl+1.5)-6,'Cistern '+lv(p.dcl),'end');
+ s+=T(w*0.6,Y((r.pfl+p.dcl)/2)-12,`${r.rows} x ${f(r.Dpm,0)} mm MS, ${f(p.L/1000,2)} km`,'middle',wc,700);
+ // static head arrow
+ const xa=w*0.78;
+ s+=`<line x1="${xa}" x2="${xa}" y1="${Y(p.dcl)}" y2="${Y(p.mddl)}" stroke="${pc}" stroke-width="1.5" marker-start="url(#ar)" marker-end="url(#ar)"/>`;
+ s+=`<line x1="${xe}" x2="${xa+6}" y1="${Y(p.mddl)}" y2="${Y(p.mddl)}" stroke="${pc}" stroke-width="1" stroke-dasharray="2 4"/>`;
+ s+=T(xa-6,(Y(p.dcl)+Y(p.mddl))/2,`Static ${f(r.Hst,1)} m`,'end')+T(xa-6,(Y(p.dcl)+Y(p.mddl))/2+16,`TDH ${f(r.Hd,1)} m`,'end','var(--ink)',800);
+ svg.setAttribute('viewBox',`0 0 ${w} ${hgt}`);
+ svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs><g style="color:var(--ink)">${s}</g>`;
+}
+
+
+function noteData(r){
+ const p=r.p,s=r.sel,q=r.q,D=r.Dpm/1000,Qr=r.Q/r.rows,C=p.C;
+ const qa_=parseFloat($('ay').value)||0,du=parseFloat($('duty').value)||1;
+ const S=[];
+ S.push({t:'Design data',r:[
+  ['Scheme','Given',p.name,''],
+  ['Total design discharge, Q','Given',`${f(r.Q,3)} cumec`,`${f(r.Q*35.315,1)} cusec`],
+  ['Pumping period','Pumps designed for continuous running','24 h a day',`${p.hrs} h used`],
+  ['Pumps','Working + standby',`${r.nW} + ${r.nS}`,`${r.nT} sets`],
+  ['Levels','MDDL / max. WL / cistern WL',`${lv(p.mddl)} / ${lv(r.mwl)} / ${lv(p.dcl)}`,''],
+  ['Pressure main','Length x rows',`${f(p.L,0)} m x ${r.rows}`,''],
+  ['Discharge check from ayacut','Q = (A / duty) x 0.02832 x 24 / hours',`(${f(qa_,0)} / ${f(du,0)}) x 0.02832 x 24 / ${p.hrs}`,`${f(qa_/du*0.028317*24/(p.hrs||24),3)} cumec`]
+ ]});
+ S.push({t:'Discharge per pump',r:[
+  ['Discharge per pump, q','q = Q / working pumps',`${f(r.Q,3)} / ${r.nW}`,`${f(q,4)} cumec`],
+  ['','x 3600',`${f(q,4)} x 3600`,`${f(q*3600,1)} m³/h`]
+ ]});
+ S.push({t:'Static head',r:[
+  ['Max. static head (design)','Hs = cistern WL − MDDL',`${f(p.dcl)} − ${f(p.mddl)}`,`${f(r.Hst)} m`],
+  ['Min. static head (run-out check)','Hs min = cistern WL − max. WL',`${f(p.dcl)} − ${f(r.mwl)}`,`${f(r.HstMin)} m`]
+ ]});
+ const e=r.eco.find(x=>x.d===r.Dpm);
+ S.push({t:'Pressure main diameter',r:[
+  ['Criterion','Lowest life-cycle cost among standard sizes with velocity 0.8–3.0 m/s',`${r.eco.length} sizes compared (table above)`,p.Dpm>0?'fixed by user':'economic'],
+  ['Life-cycle cost','LCC = pipe cost + annual energy cost x PV factor','',''],
+  ['PV factor','((1+i)^n − 1) / (i(1+i)^n)',`i = ${p.rate}%, n = ${p.life} yrs`,f(r.pvf,3)],
+  ['Annual energy','E = P x hours x days',`P x ${p.hrs} x ${p.days}`,e?`${f(e.e/1e6,2)} million kWh`:'–'],
+  ['Pipe cost','Steel weight x rate',e?`${f(e.wt,0)} t x Rs ${f(p.steel,0)}`:'',e?cr(e.cap):'–'],
+  ['Life-cycle cost of adopted size','',e?`${cr(e.cap)} + ${cr(e.ec)} x ${f(r.pvf,3)}`:'',e?cr(e.tot):'–'],
+  ['Adopted inside diameter','',`${r.rows} row(s)`,`${f(r.Dpm,0)} mm`],
+  ['Velocity','V = Q / (π D² / 4)',`${f(Qr,3)} / (π x ${f(D,3)}² / 4)`,`${f(r.h.v)} m/s`]
+ ]});
+ S.push({t:'Losses and total dynamic head',r:[
+  ['Friction (Hazen-Williams)','hf = 10.67 L Q^1.852 / (C^1.852 D^4.87)',`10.67 x ${f(p.L,0)} x ${f(Qr,3)}^1.852 / (${C}^1.852 x ${f(D,3)}^4.87)`,`${f(r.h.hf)} m`],
+  ['Route minor losses',`${p.minor}% of hf (bends, valves, air valves)`,`${p.minor}% x ${f(r.h.hf)}`,`${f(r.h.hm)} m`],
+  ['Pump house losses','hp = K Vc² / 2g, K = 4 (bell, column, bends, NRV, butterfly valve)',`4 x ${f(r.vc)}² / 19.62`,`${f(r.hPH)} m`],
+  ['Exit loss','he = V² / 2g',`${f(r.h.v)}² / 19.62`,`${f(r.h.hx)} m`],
+  ['Total dynamic head','TDH = Hs + hf + hm + hp + he',`${f(r.Hst)} + ${f(r.h.hf)} + ${f(r.h.hm)} + ${f(r.hPH)} + ${f(r.h.hx)}`,`${f(r.h.H)} m`],
+  ['Adopted duty head','Rounded up to 0.5 m','',`${f(r.Hd,1)} m`],
+  ['Head at max. water level','Same losses with Hs min','',`${f(r.Hro)} m`]
+ ]});
+ const Nq=s.N*Math.sqrt(q);
+ S.push({t:'Pump type, speed and stages',r:[
+  ['Pump type','Wet pit, large level variation at source, submerged suction: vertical turbine','',`VT, ${s.st} stage`],
+  ['Specific speed per stage','Ns = N √q / (H/z)^0.75 (rpm, m³/s, m); mixed-flow bowl range 35–80',`${f(s.N,0)} x √${f(q,4)} / (${f(r.Hd,1)}/${s.st})^0.75`,f(s.Ns,1)],
+  ['NPSH required (estimate)','NPSHr = (N √q / S)^(4/3), suction specific speed S = 200',`(${f(Nq,1)} / 200)^1.333`,`${f(s.NPSHr)} m`],
+  ['Atmospheric head at site','Ha = 10.33 (1 − 2.2558e-5 z)^5.256',`z = ${f(p.mddl,1)} m`,`${f(r.Pa)} m`],
+  ['Vapour pressure head',`Hv at ${p.T} °C (Magnus)`,'',`${f(r.Pv)} m`],
+  ['NPSH available','NPSHa = Ha − Hv + submergence + 0.3 Db − 0.3 (suction loss)',`${f(r.Pa)} − ${f(r.Pv)} + ${f(r.S)} + ${f(0.3*r.Db)} − 0.30`,`${f(r.NPSHa)} m`],
+  ['NPSH margin','NPSHa / NPSHr ≥ 1.2 and NPSHa − NPSHr ≥ 1.0 m',`${f(r.NPSHa)} / ${f(s.NPSHr)}`,`${f(r.NPSHa/s.NPSHr)} ${s.nok?'OK':'NOT OK'}`],
+  ['Speed selected','Highest standard speed meeting both checks (speed table above)',p.speed>0?'given by user':'',`${f(s.N,0)} rpm`]
+ ]});
+ S.push({t:'Pump power and column pipe',r:[
+  ['Pump efficiency','By size: ≥2 cumec 88%, ≥0.5 cumec 86%, ≥0.1 cumec 84%',p.etaP>0?'given':'auto',`${f(r.etaP*100,1)} %`],
+  ['Pump input power','P = 9.81 q H / ηp',`9.81 x ${f(q,4)} x ${f(r.Hd,1)} / ${f(r.etaP,3)}`,`${f(r.BKW,1)} kW`],
+  ['Shut-off head (estimate)','≈ 1.45 x duty head; confirm on pump curve',`1.45 x ${f(r.Hd,1)}`,`${f(r.shut,1)} m`],
+  ['Column / delivery pipe','Smallest standard size with Vc ≤ 3.5 m/s',`${f(q,4)} / (π x ${f(r.Dc/1000,3)}² / 4)`,`${r.Dc} mm, ${f(r.vc)} m/s`]
+ ]});
+ S.push({t:'Submergence and sump (ANSI/HI 9.8)',r:[
+  ['Bell mouth diameter','Db = √(4q / (π Vb)), Vb = 1.7 m/s',`√(4 x ${f(q,4)} / (π x 1.7))`,`${f(r.Db,3)} m`],
+  ['Froude number','Fd = Vb / √(g Db)',`1.7 / √(9.81 x ${f(r.Db,3)})`,f(r.Fd,3)],
+  ['Min. submergence','S = Db (1 + 2.3 Fd)',`${f(r.Db,3)} x (1 + 2.3 x ${f(r.Fd,3)})`,`${f(r.Shi)} m → ${f(r.S)} m`],
+  ['Floor clearance','C = 0.4 Db (HI 0.3–0.5 D)',`0.4 x ${f(r.Db,3)}`,`${f(r.Cl)} m`],
+  ['Sump bottom level','MDDL − S − C',`${f(p.mddl)} − ${f(r.S)} − ${f(r.Cl)}`,lv(r.sumpBot)],
+  ['Bay width','≥ 2 Db',`2 x ${f(r.Db,3)}`,`${f(2*r.Db)} m`],
+  ['Back wall clearance','0.75 Db','',`${f(0.75*r.Db)} m`],
+  ['Straight approach','≥ 5 Db','',`${f(5*r.Db,1)} m`]
+ ]});
+ S.push({t:'Motor selection',r:[
+  ['Required rating',`Pm = max(P duty, P run-out) x ${r.MG} margin, ${r.OPT?'optimised':'conservative'} approach (run-out from section 15)`,`max(${f(r.BKW,1)}, ${f(r.Pro,1)}) x ${r.MG}`,`${f(r.mreq,0)} kW`],
+  ['Adopted rating','Next standard rating (IS 325 / IEC series)','',`${f(r.mkW,0)} kW`],
+  ['Motor type','≥ 2000 kW at ≤ 750 rpm: synchronous (better PF and efficiency); else squirrel cage induction','',r.mtype],
+  ['Voltage','≤ 160 kW: 415 V; above: 11 kV','',r.LT?'415 V':'11 kV'],
+  ['Poles','p = 120 f / Ns = 6000 / Ns',`6000 / ${s.s}`,r.poles],
+  ['Efficiency, power factor','Typical full-load values for this size and type','',`${f(r.etaM*100,1)} %, ${f(r.pf,2)}`],
+  ['Full load current','I = P / (√3 V η pf)',`${f(r.mkW,0)}x1000 / (1.732 x ${r.V} x ${f(r.etaM,3)} x ${f(r.pf,2)})`,`${f(r.FLC,0)} A`],
+  ['Starting','LT ≤ 22 kW DOL; HT large: FCMA / neutral-side soft starter to limit voltage dip','',r.start],
+  ['Capacitor','kVAR = (Pm/η)(tan φ1 − tan φ2), to 0.97 PF',r.syn?'synchronous motor: not needed':`(${f(r.mkW,0)}/${f(r.etaM,3)}) x (${f(Math.tan(Math.acos(r.pf)),3)} − 0.251)`,r.kvar?`${r.kvar} kVAR`:'nil']
+ ]});
+ S.push({t:'Power supply and electrical equipment',r:[
+  ['Running load','nW x P / ηm',`${r.nW} x ${f(r.BKW,1)} / ${f(r.etaM,3)}`,`${f(r.nW*r.Pin,0)} kW`],
+  ['Auxiliary load','60 kW + 3% of running load + 1.2 kW per tonne of crane','',`${f(r.aux,0)} kW`],
+  ['Maximum demand','(running + aux) / 0.95',`${f(r.cmdKW,0)} / 0.95`,`${f(r.cmd,0)} kVA`],
+  ['Connected load','nW x Pm / (ηm pf) + aux / 0.8','',`${f(r.conn,0)} kVA`],
+  ['Supply voltage','≤ 1,500 kVA: 11 kV; ≤ 10,000 kVA: 33 kV; above: 132 kV (indicative; confirm with utility)','',r.supply],
+  ['Power transformers',r.OPT?'Each ≥ maximum demand (one standby)':'Each ≥ connected load (one standby)',r.OPT?`${f(r.cmd,0)} kVA`:`${f(r.conn,0)} kVA`,r.ptr],
+  ['Auxiliary transformer','Aux load / 0.8 x 1.25 margin',`${f(r.aux,0)} / 0.8 x 1.25`,`${r.auxT} kVA`],
+  ['Incomer breaker','I = kVA / (√3 kV), next standard VCB',`${f(r.conn,0)} / (1.732 x ${r.LT?0.415:11})`,`${r.vcbI} A`],
+  ['Motor feeder breaker','≥ FLC, next standard VCB',`${f(r.FLC,0)} A`,`${r.vcbM} A`],
+  ['Motor cable','Ampacity ≥ FLC / 0.8 (group and ambient derating)',`${f(r.FLC,0)} / 0.8 = ${f(r.FLC/0.8,0)} A`,r.mcab]
+ ]});
+ const fy=250,sw=125,st=187.5;
+ S.push({t:'Pressure main thickness (IS 5822, IS 3589, IS 2062 E250)',r:[
+  ['Working pressure','p = 9.81 x TDH / 1000',`9.81 x ${f(r.h.H,1)} / 1000`,`${f(r.th.P1,3)} MPa`],
+  ['Thickness for working pressure','t = pD / (2 σ η) + c, σ = 0.5 fy = 125 MPa, η = 0.9, c = 2 mm',`${f(r.th.P1,3)} x ${f(r.Dpm,0)} / (2 x ${sw} x 0.9) + 2`,`${f(r.th.t1,1)} mm`],
+  ['Shut-off / surge pressure',`max(shut-off, air vessel max. head, TDH x (1 + ${p.surge}%))`,`max(${f(r.shut,1)}, ${r.AV.ok?f(r.AV.mx,1):'–'}, ${f(r.h.H*(1+p.surge/100),1)}) m`,`${f(r.th.Ptr,3)} MPa`],
+  ['Thickness for shut-off / surge','σ = 0.75 fy = 187.5 MPa',`${f(r.th.Ptr,3)} x ${f(r.Dpm,0)} / (2 x ${st} x 0.9) + 2`,`${f(r.th.t2,1)} mm`],
+  ['Handling thickness','t = (D + 508) / 400',`(${f(r.Dpm,0)} + 508) / 400`,`${f(r.th.th,1)} mm`],
+  ['Adopted plate','Max. of above, next standard plate','',`${r.th.t} mm`],
+  ['Full-vacuum check','t = D x (1.5 x 0.1 x (1 − 0.3²) / (2 E))^(1/3), E = 2.1e5 MPa',`${f(r.Dpm,0)} x 0.00688`,`${f(r.tvac,1)} mm ${r.th.t>=r.tvac?'OK':'→ ring stiffeners / air valves'}`],
+  ['Steel weight','π (D + t) t x 7.85 x L x rows',`π x ${f(D+r.th.t/1000,3)} x ${r.th.t/1000} x 7.85 x ${f(p.L,0)} x ${r.rows}`,`${f(r.wt,0)} t`]
+ ]});
+ S.push({t:'Surge (water hammer)',r:[
+  ['Wave speed','a = 1425 / √(1 + K D / (E t)), K = 2.07e9, E = 2.1e11 Pa',`1425 / √(1 + 2.07e9 x ${f(D,3)} / (2.1e11 x ${r.th.t/1000}))`,`${f(r.a,0)} m/s`],
+  ['Pump-trip surge, unprotected','ΔH = a V / g (Joukowsky)',`${f(r.a,0)} x ${f(r.h.v)} / 9.81`,`${f(r.dH,0)} m`],
+  ['Protection','Surge to be limited by air vessel / surge tank / zero-velocity valves; confirm by transient analysis','',`design allows +${p.surge}%`],
+  ['Air valves','At summits, grade changes and about every 500 m; size ≈ D / 8',`${f(p.L,0)} / 500 + 1; ${f(r.Dpm,0)} / 8`,`${r.nav} nos x ${r.avs} mm`],
+  ['Scour valves','At low points, about every 1 km','',`${r.nsc} nos`]
+ ]});
+ S.push({t:'Pump house and crane',r:[
+  ['Pump floor','Above max. water level / HFL with freeboard (≥ 3 m) or as given','',lv(r.pfl)],
+  ['Motor floor','Separate motor floor for motors ≥ 1 MW (pump floor + 3 m)','',lv(r.mfl)],
+  ['Pump spacing','max(2 Db + 0.6 wall, 3 + 1.2 √(MW)) for motor access',`max(${f(2*r.Db+0.6)}, ${f(3+1.2*Math.sqrt(r.mkW/1000))})`,`${f(r.bay,1)} m`],
+  ['Pump house length','bays x spacing + service bay + walls',`${r.nT} x ${f(r.bay,1)} + ${r.svc} + 1.2`,`${f(r.PHL,1)} m`],
+  ['Motor weight (estimate)','W = 0.081 P^0.71 t (typical vertical sets, 0.4–5.6 MW)',`0.081 x ${f(r.mkW,0)}^0.71`,`${f(r.mWt,1)} t`],
+  ['EOT crane','≥ 1.25 x heaviest lift, next standard',`1.25 x ${f(r.mWt,1)}`,`${r.eot} t`]
+ ]});
+ S.push({t:'Approach channel, forebay, trash rack and cistern',r:[
+  ['Approach channel','Trapezoidal, side slope 1.5:1, velocity ≤ 0.6 m/s, b = Q/(V d) − 1.5 d',`${f(r.Q,3)} / (0.6 x ${f(r.acd)}) − 1.5 x ${f(r.acd)}`,`b = ${f(r.acbw,1)} m, V = ${f(r.acv)} m/s`],
+  ['Forebay velocity','V = Q / (W d) ≤ 0.5 m/s',`${f(r.Q,3)} / (${f(r.fbW,2)} x ${f(r.fbD,2)})`,`${f(r.vfb)} m/s ${r.vfb<=0.5?'OK':'NOT OK'}`],
+  ['Trash rack','Gross area = Q / 0.75 m/s',`${f(r.Q,3)} / 0.75`,`${f(r.trA,1)} m²`],
+  ['Cistern outlet invert','Cistern WL − D − 0.3 (crown submerged)',`${f(p.dcl)} − ${f(D,3)} − 0.30`,lv(r.dcInv)],
+  ['Cistern size','Length ≥ 4D + 1, width = rows x (D + 1.5)','',`${f(r.dcLen,1)} x ${f(r.dcW,1)} m`]
+ ]});
+ S.push({t:'Run-out check at max. source level',r:[
+  ['Pump curve (estimate)','H = H0 − kp q², H0 = shut-off = 1.45 Hd',`H0 = ${f(r.H0,1)} m, kp = (${f(r.H0,1)} − ${f(r.Hd,1)}) / ${f(q,4)}²`,`kp = ${f(r.kp,2)}`],
+  ['System curve at max. WL','H = Hs min + Ks q², Ks = losses / q²',`Hs min = ${f(r.HstMin)} m, Ks = ${f(r.Hd-r.Hst,2)} / ${f(q,4)}²`,`Ks = ${f(r.Ks,2)}`],
+  ['Run-out flow','q = √((H0 − Hs min) / (kp + Ks))',`√((${f(r.H0,1)} − ${f(r.HstMin)}) / (${f(r.kp,2)} + ${f(r.Ks,2)}))`,`${f(r.qro,4)} cumec (${f(r.xro*100,0)}%)`],
+  ['Run-out head','H = H0 − kp q²','',`${f(r.Hro2,1)} m`],
+  ['Efficiency at run-out','η = ηbep (2x − x²), x = q / q duty',`x = ${f(r.xro,3)}`,`${f(r.etaro*100,1)} %`],
+  ['Run-out power','P = 9.81 q H / η',`9.81 x ${f(r.qro,4)} x ${f(r.Hro2,1)} / ${f(r.etaro,3)}`,`${f(r.Pro,1)} kW`],
+  ['NPSH at run-out','NPSHr x^(4/3); NPSHa + (max. WL − MDDL)',`${f(r.sel.NPSHr)} x ${f(r.xro,3)}^1.333; ${f(r.NPSHa)} + ${f(r.mwl-p.mddl)}`,`${f(r.NPSHro)} / ${f(r.NPSHaro)} m`],
+  ['Limit','Run-out ≤ 125% of duty flow and NPSH ratio ≥ 1.2; else VFD or flow control valve','',r.xro<=1.25&&r.NPSHaro/r.NPSHro>=1.2?'OK':'NOT OK']
+ ]});
+ const A=r.AV;
+ S.push({t:'Air vessel (preliminary surge protection)',r:A.ok?[
+  ['Method','Rigid water column with air vessel at pump house; pump trips and NRV closes; gas expands polytropically, n = 1.2','',''],
+  ['Equations','dV/dt = (g/L)(Hgas − Hs − Kf V|V|); dVgas/dt = A V; Hgas Vgas^1.2 = constant',`L = ${f(p.L,0)} m, A = ${f(ar(r.Dpm/1000),3)} m², Kf = ${f(A.Kf,3)}`,''],
+  ['Initial gas head (gauge)','Hs + Kf V0²',`${f(r.Hst)} + ${f(A.Kf,3)} x ${f(r.h.v)}²`,`${f(A.Hg0,1)} m`],
+  ['Minimum head criterion',`≥ ${p.avmin}% of static head (check against L-section summits)`,`${p.avmin}% x ${f(r.Hst)}`,`${f(A.crit,1)} m`],
+  ['Initial air volume','Smallest volume meeting the criterion (bisection)','per row',`${f(A.V0,1)} m³`],
+  ['Max. air volume during downsurge','From simulation','per row',`${f(A.Vmax,1)} m³`],
+  ['Vessel volume','Max. air volume x 1.25 (water seal reserve) x rows',`${f(A.Vmax,1)} x 1.25 x ${r.rows}`,`${f(A.tot,0)} m³`],
+  ['Number of vessels','≤ about 60 m³ each','',`${A.cnt} x ${f(A.each,0)} m³`],
+  ['Head range after trip','Min. / max. gauge head at pump house','',`${f(A.mn,1)} / ${f(A.mx,1)} m`],
+  ['Used in pipe thickness','Transient case = max(shut-off, vessel max. head, TDH + allowance)','',`${f(Math.max(r.shut,A.mx),1)} m`]
+ ]:[['Result','Air vessel cannot hold the head above the criterion','',`not feasible`]]});
+ return S;
+}
+function noteHTML(r){return noteData(r).map((x,i)=>`<h3>${i+1}. ${x.t}</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Basis / formula</th><th>Values</th><th>Result</th></tr></thead>${x.r.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('')}</table></div>`).join('')}
+function noteText(r){return `DESIGN CALCULATION NOTE — ${r.p.name}\n`+noteData(r).map((x,i)=>`\n${i+1}. ${x.t.toUpperCase()}\n`+x.r.map(a=>`- ${a[0]}: ${a[1]}${a[2]?' | '+a[2]:''} => ${a[3]}`).join('\n')).join('\n')+'\n\nPreliminary design; detailed design and approvals govern.'}
+
+function report(){
+ const r=R,p=r.p,s=r.sel;
+ return [`LIS DESIGN SHEET — ${p.name}`,`Discharge ${f(r.Q,3)} cumec; ${r.nW} working + ${r.nS} standby; ${f(r.q,3)} cumec per pump`,
+ `Levels: MDDL ${lv(p.mddl)}, max WL ${lv(r.mwl)}, cistern ${lv(p.dcl)}`,
+ `Static head ${f(r.Hst)} m; friction ${f(r.h.hf)} m; minor ${f(r.h.hm)} m; pump house ${f(r.hPH)} m; exit ${f(r.h.hx)} m; TDH ${f(r.Hd,1)} m`,
+ `Pump: VT ${s.st}-stage, ${f(s.N,0)} rpm, eff ${f(r.etaP*100,1)}%, input ${f(r.BKW,1)} kW, shut-off ~${f(r.shut,0)} m, column ${r.Dc} mm`,
+ `NPSHa ${f(r.NPSHa)} m, NPSHr ~${f(s.NPSHr)} m; submergence ${f(r.S)} m; sump bottom ${lv(r.sumpBot)}`,
+ `Motor: ${f(r.mkW,0)} kW ${r.mtype}, ${r.poles} poles, FLC ${f(r.FLC,0)} A, ${r.start}`,
+ `Supply: ${r.supply}; max demand ${f(r.cmd,0)} kVA; connected ${f(r.conn,0)} kVA; transformers ${r.ptr}; aux ${r.auxT} kVA`,
+ `Pump floor ${lv(r.pfl)}, motor floor ${lv(r.mfl)}; pump house ~${f(r.PHL,1)} x ${f(r.PHW,1)} m; EOT ${r.eot} t`,
+ `Pressure main: ${r.rows} x ${r.Dpm} mm MS, ${r.th.t} mm plate, ${f(p.L,0)} m, v ${f(r.h.v)} m/s, steel ${f(r.wt,0)} t`,
+ `Surge (no protection) ${f(r.dH,0)} m; air valves ~${r.nav} x ${r.avs} mm; scours ~${r.nsc}`,
+ `Energy ${f(r.eYr/1e6,2)} million kWh a year, ${cr(r.eYr*p.tariff)}`,
+ '','Notes:',...r.W.map(w=>'- '+w),'Preliminary design; detailed design and approvals govern.'].join('\n');
+}
+
+let STEP=0;
+const STEPS=[
+ {tag:'Input',h:'Enter the scheme data',p:'Pick a scheme at the top or type your own figures. Every other step is worked out from these.',n:[0,1],hl:'all',name:'Scheme data',key:r=>['Design duty',`${f(r.Q,3)} cumec, ${r.nW} + ${r.nS} pumps`]},
+ {tag:'Hydraulics',h:'How high do we lift?',p:'Static head is the rise from the lowest water level at the source to the water level in the delivery cistern.',n:[2],hl:'src cis',name:'Static head',key:r=>['Static head',`${f(r.Hst,2)} m`]},
+ {tag:'Pipeline',h:'Choose the pressure main size',p:'A bigger pipe costs more steel but wastes less energy. The standard size with the lowest life-cycle cost is adopted.',n:[3],hl:'pipe',name:'Pipe size',key:r=>['Pressure main',`${r.rows} x ${f(r.Dpm,0)} mm, ${f(r.h.v)} m/s`]},
+ {tag:'Hydraulics',h:'Add up the losses',p:'Friction in the main, bends and valves, pump house fittings and the exit all add to the head the pump must deliver.',n:[4],hl:'pipe house',name:'Total head',key:r=>['Total dynamic head',`${f(r.Hd,1)} m`]},
+ {tag:'Pump',h:'Select the pump',p:'Speed and stages are chosen so each impeller works in its efficient range and the pump never cavitates.',n:[5,6,14],hl:'motor',name:'Pump',key:r=>['Pump',`${r.sel.st}-stage VT, ${f(r.sel.N,0)} rpm, ${f(r.BKW,0)} kW`]},
+ {tag:'Civil',h:'Size the sump',p:'Enough water over the bell mouth stops vortices drawing air into the pump. The sump floor follows from it.',n:[7],hl:'sump',name:'Sump',key:r=>['Sump bottom',`${lv(r.sumpBot)} (submergence ${f(r.S)} m)`]},
+ {tag:'Electrical',h:'Select the motor',p:'The motor covers the pump at run-out with a margin, then rounds up to a standard rating.',n:[8],hl:'motor',name:'Motor',key:r=>['Motor',`${f(r.mkW,0)} kW ${r.mtype}`]},
+ {tag:'Electrical',h:'Bring in the power',p:'Maximum demand decides the supply voltage, the transformers and the switchgear.',n:[9],hl:'sub',name:'Power supply',key:r=>['Supply',`${r.supply}, ${f(r.cmd,0)} kVA`]},
+ {tag:'Pipeline',h:'Pipe thickness and surge',p:'The steel must hold the working pressure, the shut-off head and the pressure wave when pumps trip.',n:[10,11,15],hl:'pipe',name:'Thickness & surge',key:r=>['MS plate',`${r.th.t} mm; air vessel ${r.AV.ok?f(r.AV.tot,0)+' m³':'n/a'}`]},
+ {tag:'Civil',h:'Lay out the pump house',p:'Floors sit above flood level, spacing leaves room for each pump set, and the crane lifts the heaviest part.',n:[12],hl:'house',name:'Pump house',key:r=>['Pump house',`${f(r.PHL,1)} x ${f(r.PHW,1)} m, EOT ${r.eot} t`]},
+ {tag:'Civil',h:'Channel, forebay and cistern',p:'Water must reach the pumps slowly and evenly, and leave the cistern without turbulence.',n:[13],hl:'src cis',name:'Channel & cistern',key:r=>['Forebay velocity',`${f(r.vfb)} m/s; cistern ${f(r.dcLen,1)} x ${f(r.dcW,1)} m`]}
+];
+function renderStep(){
+ if(!R)return;const r=R,st=STEPS[STEP],nd=noteData(r);
+ $('stepNo').textContent=`STEP ${STEP+1} / ${STEPS.length}`;
+ $('stepTag').textContent=st.tag;$('stepTag').style.background=`var(--${({Input:'yel',Hydraulics:'blu',Pipeline:'red',Pump:'grn',Civil:'lil',Electrical:'yel'})[st.tag]})`;
+ $('stepH').textContent=st.h;$('stepP').textContent=st.p;
+ const k=st.key(r);$('keyL').textContent=k[0];$('keyV').textContent=k[1];
+ $('formWrap').hidden=STEP!==0;
+ $('calc').innerHTML=STEP===0?'':st.n.flatMap(i=>nd[i].r).map(a=>`<div class="row"><div class="h">${a[0]||'&nbsp;'}${a[3]?`<span>${a[3]}</span>`:''}</div><code>${a[1]}</code>${a[2]?`<small>${a[2]}</small>`:''}</div>`).join('');
+ $('back').disabled=STEP===0;
+ $('next').textContent=STEP<STEPS.length-1?`Next: ${STEPS[STEP+1].name} →`:'Full design sheet ↓';
+ $('stepper').innerHTML=STEPS.map((s,i)=>`${i?'<i></i>':''}<button type="button" data-i="${i}" class="${i===STEP?'on':i<STEP?'done':''}" aria-label="Step ${i+1}: ${s.name}">${i+1}</button>`).join('');
+ $('stepOf').textContent=`Step ${STEP+1} of ${STEPS.length}`;$('stepName').textContent=st.name;
+ const pr=PRESETS[cur];$('crumb').textContent=`Lift scheme design / ${st.name}`;
+ $('chips').innerHTML=`<span class="chip c1">${f(r.Q,2)} cumec</span><span class="chip c2">${f(r.Hd,1)} m head</span><span class="chip c3">${r.nW}+${r.nS} pumps</span>`;
+ draw();
+}
+function go(i){STEP=Math.max(0,Math.min(STEPS.length-1,i));renderStep()}
+$('back').addEventListener('click',()=>go(STEP-1));
+$('next').addEventListener('click',()=>{if(STEP<STEPS.length-1)go(STEP+1);else document.getElementById('out').scrollIntoView()});
+$('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(STEP+1);if(e.key==='ArrowLeft')go(STEP-1)});
+
+function draw(){
+ const svg=$('sch');if(!R)return;const r=R,p=r.p;
+ const W=svg.clientWidth||700,H=svg.clientHeight||460;
+ const hl=STEPS[STEP].hl,on=k=>hl!=='all'&&hl.split(' ').includes(k);
+ const c=0.866,s=Math.min(W/35,H/24.5),ox=W/2-8.2*s,oy=H/2-8.6*s;
+ const P=(x,y,z)=>[ox+(x-y)*c*s,oy+((x+y)*0.5-z)*s];
+ const INK='#23201c',ACC='#e8743b';
+ const pts=a=>a.map(q=>P(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
+ const poly=(a,fill,k,extra='')=>`<polygon points="${pts(a)}" fill="${fill}" stroke="${k&&on(k)?ACC:INK}" stroke-width="${k&&on(k)?2.6:1.5}" stroke-linejoin="round" ${extra}/>`;
+ const box=(x0,x1,y0,y1,z0,z1,cl,k,op='')=>poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],cl[2],k,op)+poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],cl[1],k,op)+poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],cl[0],k,op);
+ const CON=['#f1e9dc','#ddd0bb','#cbbca3'],WAT=['#a9d0f1','#79aee0','#6399cc'],EAR=['#e2cf9f','#cdb37f','#b99d68'],MOT=['#f6cf5a','#e3b53c','#cb9d28'],SB=['#e6e9ec','#bcc4cc','#a3adb6'],GRY=['#d7d2c8','#b8b1a4','#a29a8b'];
+ const dim=k=>hl==='all'||on(k)?'':'opacity=".45"';
+ const pill=(x,y,z,t,k,dx=0,dy=-18)=>{const[a,b]=P(x,y,z),fs=W<560?10:11.5,w=t.length*fs*0.62+16,X=Math.max(4,Math.min(W-w-4,a+dx-w/2)),Y=Math.max(4,b+dy-11),hot=k&&on(k)&&hl!=='all';return `<line x1="${a}" y1="${b}" x2="${X+w/2}" y2="${Y+11}" stroke="${INK}" stroke-width="1"/><rect x="${X}" y="${Y}" width="${w}" height="22" rx="11" fill="${hot?ACC:'#fffaf2'}" stroke="${INK}" stroke-width="1.6"/><text x="${X+w/2}" y="${Y+15}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${fs}" font-weight="700" fill="${hot?'#fff':INK}">${t}</text>`};
+ let g='';
+ // ground plates
+ g+=`<g ${dim('src')}>`+box(-0.4,6.4,-0.4,10.4,-0.5,0,CON,null)+box(0,6,0,10,0,1.2,WAT,'src');
+ for(let i=1;i<5;i++)g+=`<polyline points="${pts([[1,i*2,1.2],[2,i*2-.4,1.2],[3,i*2,1.2],[4,i*2-.4,1.2],[5,i*2,1.2]])}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/>`;
+ g+='</g>';
+ // substation
+ g+=`<g ${dim('sub')}>`+box(11,14.4,-0.2,2.6,0,0.4,CON,'sub')+box(11.4,12.6,0.4,1.8,0.4,2.0,SB,'sub')+box(13,14,0.4,1.8,0.4,2.0,SB,'sub');
+ const [pa,pb]=P(14.2,0.3,0.4),[qa,qb]=P(14.2,0.3,4.2);g+=`<line x1="${pa}" y1="${pb}" x2="${qa}" y2="${qb}" stroke="${INK}" stroke-width="2"/><line x1="${qa-12}" y1="${qb}" x2="${qa+12}" y2="${qb}" stroke="${INK}" stroke-width="2"/>`;
+ g+='</g>';
+ // sump + house
+ const nT=Math.min(r.nT,6);
+ g+=`<g ${dim('sump')}>`+box(6.3,10.2,2.8,7.2,-0.6,2.0,CON,'sump');
+ // cutaway window on front face y=7.2
+ g+=poly([[6.7,7.2,-0.3],[9.8,7.2,-0.3],[9.8,7.2,1.1],[6.7,7.2,1.1]],'#79aee0','sump');
+ g+=poly([[6.7,7.2,1.1],[9.8,7.2,1.1],[9.8,7.2,1.7],[6.7,7.2,1.7]],'#f8f3ea','sump');
+ for(let i=0;i<nT;i++){const x=6.9+(i+0.5)*(2.8/nT);const[a1,b1]=P(x,7.2,1.7),[a2,b2]=P(x,7.2,-0.05);g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${INK}" stroke-width="3"/><path d="M${a2-6} ${b2+4} L${a2-3} ${b2-2} L${a2+3} ${b2-2} L${a2+6} ${b2+4}Z" fill="${INK}"/>`}
+ g+='</g>';
+ g+=`<g ${dim('house')}>`;
+ g+=poly([[6.3,2.8,2],[6.3,7.2,2],[6.3,7.2,5.4],[6.3,2.8,5.4]],'#efe6d6','house','fill-opacity=".9"');
+ g+=poly([[6.3,2.8,2],[10.2,2.8,2],[10.2,2.8,5.4],[6.3,2.8,5.4]],'#e6dbc8','house','fill-opacity=".9"');
+ g+='</g>';
+ g+=`<g ${dim('motor')}>`;
+ for(let i=0;i<nT;i++){const y=3.2+(i+0.5)*(3.6/nT),d=Math.min(0.42,1.6/nT);g+=box(7.6,8.6,y-d,y+d,2,3.1,i<r.nW?MOT:GRY,'motor')}
+ g+='</g>';
+ g+=`<g ${dim('house')}>`;
+ [[10.2,7.2],[6.3,7.2],[10.2,2.8]].forEach(([x,y])=>{const[a1,b1]=P(x,y,2),[a2,b2]=P(x,y,5.4);g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${on('house')?ACC:INK}" stroke-width="2.2"/>`});
+ g+=box(6.1,10.4,2.6,7.4,5.4,5.75,CON,'house','fill-opacity=".92"');
+ g+='</g>';
+ // ramp + plateau + cistern
+ g+=`<g ${dim('cis')}>`;
+ g+=poly([[14,3.4,0],[24,3.4,8],[24,6.6,8],[14,6.6,0]],EAR[0],null)+poly([[14,6.6,0],[24,6.6,0],[24,6.6,8]],EAR[1],null);
+ g+=box(24,30,2.2,7.8,0,8,EAR,null)+box(25.4,28.8,3.4,6.6,8,9.6,CON,'cis')+poly([[25.7,3.7,9.45],[28.5,3.7,9.45],[28.5,6.3,9.45],[25.7,6.3,9.45]],'#a9d0f1','cis');
+ g+='</g>';
+ // pipe
+ const path=pts([[10.2,5,2.7],[12,5,2.7],[14,5,0.45],[24,5,8.45],[25.6,5,9.1]]).split(' ').map((q,i)=>(i?'L':'M')+q).join(' ');
+ const ph=on('pipe')&&hl!=='all';
+ g+=`<g ${dim('pipe')}><path d="${path}" fill="none" stroke="${ph?ACC:INK}" stroke-width="${Math.max(7,s*0.55)}" stroke-linejoin="round" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#79aee0" stroke-width="${Math.max(4,s*0.55-4)}" stroke-linejoin="round" stroke-linecap="round"/><path class="flow" d="${path}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 12" stroke-linecap="round"/>`;
+ for(let i=1;i<=3;i++){const x=14+i*2.5,z=(x-14)*0.8+0.45;const[a,b]=P(x,5,z);g+=`<circle cx="${a}" cy="${b-s*0.35}" r="${Math.max(3,s*0.18)}" fill="#fffaf2" stroke="${INK}" stroke-width="1.4"/>`}
+ g+='</g>';
+ // labels
+ g+=pill(0.4,9,1.2,`MDDL ${lv(p.mddl)}`,'src',-30,40);
+ g+=pill(12.7,1.1,2.0,`${r.supply.split(' ')[0]} ${r.supply.split(' ')[1]} · ${f(r.cmd,0)} kVA`,'sub',0,-30);
+ g+=pill(7.6,3.4,3.1,`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`,'motor',-110,-40);
+ g+=pill(8.2,5,5.75,`Pump floor ${lv(r.pfl)}`,'house',10,-48);
+ g+=pill(8,7.2,-0.3,`Sump ${lv(r.sumpBot)}`,'sump',-70,30);
+ g+=pill(19,5,4.45,`${r.rows} x ${f(r.Dpm,0)} mm x ${r.th.t} mm`,'pipe',30,40);
+ g+=pill(27,5,9.6,`DC ${lv(p.dcl)}`,'cis',0,-30);
+ g+=pill(18,9,0,`TDH ${f(r.Hd,1)} m`,null,20,0);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+}
+
+function markA(){document.querySelectorAll('#appr button').forEach(b=>b.classList.toggle('on',b.dataset.a===APPR))}
+$('appr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;APPR=b.dataset.a;try{localStorage.setItem('lisAppr',APPR)}catch(x){};markA();run()});
+function run(){markA();const p=read();render(calc(p));try{localStorage.setItem('lisCalc4',JSON.stringify({cur,p}))}catch(e){}}
+form.addEventListener('input',e=>{if(e.target.id==='ay'||e.target.id==='duty'){hint();return}run()});
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(b.dataset.k)});
+function qa(){const a=parseFloat($('ay').value)||0,d=parseFloat($('duty').value)||1,h=parseFloat($('hrs').value)||24;return a/d*0.028317*24/h}
+function hint(){$('qhint').textContent=`= ${f(qa(),3)} cumec for ${$('hrs').value||24} h pumping a day`}
+$('useq').addEventListener('click',()=>{$('Qtot').value=qa().toFixed(3);run()});
+$('copy').addEventListener('click',e=>{e.preventDefault();const t=report();const el=$('copy');navigator.clipboard.writeText(t).then(()=>{el.textContent='Copied';setTimeout(()=>el.textContent='Copy report',1500)}).catch(()=>{el.textContent='Copy blocked'})});
+$('copynote').addEventListener('click',e=>{const b=e.currentTarget;navigator.clipboard.writeText(noteText(R)).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy calculation note',1500)}).catch(()=>{b.textContent='Copy blocked'})});
+const ro=new ResizeObserver(draw);ro.observe($('sch'));
+let saved=null;try{saved=JSON.parse(localStorage.getItem('lisCalc4')||'null')}catch(e){}
+if(saved&&saved.p&&PRESETS[saved.cur]){cur=saved.cur;ids.forEach(i=>{if(saved.p[i]!==undefined)$(i).value=saved.p[i]});mark();run()}else load('nw');
+hint();
+}
+</script>
+</body>
+</html>
