@@ -207,7 +207,7 @@ tr.sel td{background:var(--yel)}
 <div class="sheet" id="out">
 <h2>Full design sheet</h2>
 <p>Every table and the complete calculation note for the current inputs.</p>
-<nav class="nav scroll"><a href="#s-hyd">Head</a><a href="#s-pump">Pump</a><a href="#s-elec">Motor & power</a><a href="#s-civ">Sump & pump house</a><a href="#s-pm">Pressure main</a><a href="#s-valve">Valves</a><a href="#s-dc">Channel & cistern</a><a href="#s-note">Calculation note</a><a href="#s-basis">Design basis</a></nav>
+<nav class="nav scroll"><a href="#s-hyd">Head</a><a href="#s-pump">Pump</a><a href="#s-elec">Motor & power</a><a href="#s-swg">HT & LT panels</a><a href="#s-civ">Sump & pump house</a><a href="#s-pm">Pressure main</a><a href="#s-valve">Valves</a><a href="#s-dc">Channel & cistern</a><a href="#s-note">Calculation note</a><a href="#s-basis">Design basis</a></nav>
 <section id="s-hyd"><h2>Head and hydraulics</h2><p>Total dynamic head is built up from the static lift at the minimum drawdown level, pressure main friction (Hazen-Williams), route minor losses, pump house losses and exit loss.</p><div class="scroll"><table class="stack" id="t-hyd"></table></div></section>
 
 <section id="s-pump"><h2>Pump selection</h2><p>Every standard speed is tried. Stages are chosen to keep the specific speed per stage in the mixed-flow bowl range, and a speed is accepted only if NPSH available is at least 1.2 times, and 1 m more than, NPSH required.</p>
@@ -216,6 +216,8 @@ tr.sel td{background:var(--yel)}
 
 <section id="s-elec"><h2>Motor, power supply and electrical</h2><p>Motor rating covers pump input at run-out (+5%) with a 15% margin, then the next standard rating. Supply voltage follows the scheme's maximum demand.</p>
 <div class="two"><div class="scroll"><table class="stack" id="t-mot"></table></div><div class="scroll"><table class="stack" id="t-sup"></table></div></div></section>
+
+<section id="s-swg"><h2>HT and LT panels</h2><p>Panel-wise schedule of the 11 kV switchboard and the 415 V LT panel, from the motor ratings, maximum demand and the auxiliaries this scheme needs.</p><h3 style="font-size:17px;margin:6px 0">HT panels</h3><div class="scroll"><table class="stack" id="t-ht"></table></div><h3 style="font-size:17px;margin:16px 0 6px">LT panels and auxiliaries</h3><div class="scroll"><table class="stack" id="t-lt"></table></div></section>
 
 <section id="s-civ"><h2>Sump and pump house</h2><p>Sump geometry follows ANSI/HI 9.8 (bell velocity 1.7 m/s, submergence S = D(1 + 2.3 Fd), floor clearance 0.4 D, bay width 2 D). Pump house plan sizes are indicative for layout only.</p><div class="scroll"><table class="stack" id="t-civ"></table></div></section>
 
@@ -392,6 +394,34 @@ function calc(p){
    ['Air valves on main',`about ${Math.ceil(p.L/500)+1} x ${up([80,100,150,200,250,300],Dpm/8)} mm`,'double-orifice, at summits and every 500 m'],
    ['Scour valves on main',`about ${Math.max(1,Math.ceil(p.L/1000))} x ${up([100,150,200,250,300,400],Dpm/6)} mm sluice`,'at low points']];
   return{Hmax,PN,big,mid,t2,tz,tF,tS,rows:rows_}})();
+ // switchgear: HT and LT panels
+ const SW=(()=>{const FL=cmd>10000?31.5:25,nInc=LT?(cmd<=1500?1:2):2,HTP=[],LTP=[],ACB=[400,630,800,1000,1250,1600,2000,2500,3200,4000],MCCB=[63,100,160,250,400,630];
+  if(cmd>1500)HTP.push(['Switchyard breakers',nInc,cmd<=10000?'33 kV outdoor VCB':'132 kV SF6 breaker','one per power transformer, with CTs, PTs, LAs and isolators']);
+  if(!LT){HTP.push(['Incomer (VCB)',nInc,`${vcbI} A, ${FL} kA, 11 kV`,cmd<=1500?'from the utility 11 kV feeder':'from each power transformer']);
+   if(nInc>1)HTP.push(['Bus coupler (VCB)',1,`${vcbI} A, ${FL} kA`,'joins the two bus sections']);
+   HTP.push(['Bus PT and metering',nInc,'11 kV / 110 V PT','voltage, energy and TOD metering, under-voltage trip']);
+   HTP.push(['Motor feeder (VCB)',nT,`${vcbM} A, ${FL} kA`,`numerical motor protection relay${mkW>=1500?' with differential (87M)':''}`]);
+   HTP.push([syn?'Starter and excitation panel':'Starter panel',nT,start,syn?'FCMA starter and brushless excitation control, one per motor':'one per motor']);
+   if(kvar)HTP.push(['Capacitor feeder (VCB)',1,`${nW*kvar} kVAR bank, 11 kV`,'power factor to 0.97, switched in steps']);
+   HTP.push(['Auxiliary transformer feeder (VCB)',1,`630 A, for ${auxT} kVA`,'feeds the LT panel']);
+   HTP.push(['Spare feeder (VCB)',1,`${vcbM} A`,'future pump or feeder'])}
+  else HTP.push(['11 kV RMU / incomer',1,`630 A, ${FL} kA`,'feeds the distribution transformers']);
+  const ltI=(LT?conn/2:auxT)*1000/(Math.sqrt(3)*415);
+  LTP.push(['Main LT panel incomer (ACB)',LT?2:1,`${up(ACB,ltI)} A, 50 kA, 415 V`,LT?'one from each distribution transformer, with bus coupler':'from the auxiliary transformer']);
+  if(LT){LTP.push(['Pump motor feeders',nT,`MCCB ${up(MCCB,FLC*1.25)} A + ${start}`,'one per pump motor']);if(kvar)LTP.push(['APFC panel',1,`${nW*kvar} kVAR`,'automatic power factor correction'])}
+  LTP.push(['EOT crane feeder',1,`MCCB ${up(MCCB,eot*1.6+20)} A`,`${eot} t crane`]);
+  LTP.push(['Drainage / dewatering pumps',1,'2 starters (1 + 1)','pump house floor and pit drainage']);
+  if(!SUB&&!HSC)LTP.push(['Cooling and lubrication MCC',1,'starters for 2 x pumps',`bearing cooling water${MVP?'':' and pre-lubrication'}`]);
+  LTP.push(['Valve MCC',1,`${nT*2+rows} actuators`,VL.big?'EOPD actuators and HOPD hydraulic power packs':'motorised valves']);
+  if(AV.ok)LTP.push(['Air compressor feeder',1,'2 starters (1 + 1)','keeps the air volume in the air vessels']);
+  if(HSC&&Zc>p.mddl)LTP.push(['Vacuum priming pumps',1,'2 starters (1 + 1)','priming the suction pipes']);
+  LTP.push(['Lighting and power DB',1,'MCB distribution board','pump house, yard and road lighting, sockets']);
+  LTP.push(['Ventilation fans',1,'MCC','pump house exhaust fans']);
+  const nHT=HTP.reduce((a,x)=>a+x[1],0),bAh=up([40,60,80,100,150,200,300],20+8*nHT);
+  LTP.push(['Battery charger and DCDB',1,`110 V DC, ${bAh} Ah Ni-Cd`,'closing and tripping supply for breakers']);
+  LTP.push(['PLC / SCADA panel',1,'UPS-backed','start interlocks, levels, flows, alarms']);
+  LTP.push(['Spare MCCB feeders',2,'MCCB','future loads']);
+  return{FL,nInc,HTP,LTP,nHT,nLT:LTP.reduce((a,x)=>a+x[1],0),bAh,ltI}})();
  const tvac=Dpm*Math.cbrt(0.15*(1-0.09)/(2*2.1e5));
  const wt=PI*(D+th.t/1000)*(th.t/1000)*7.85*p.L*rows;
  const avs=up([80,100,150,200,250,300],Dpm/8),nav=Math.ceil(p.L/500)+1,nsc=Math.max(1,Math.ceil(p.L/1000));
@@ -408,7 +438,7 @@ function calc(p){
  if(nS===0)W.push('✓ No standby pump: all pumps run together. Enter 1 in Standby pumps if a spare set is wanted.');
  if(cmd>9000&&cmd<=10000)W.push(`Maximum demand ${f(cmd,0)} kVA is close to the 10,000 kVA limit for 33 kV supply; connected load is ${f(conn,0)} kVA.`);
  W.push(AV.ok?`✓ Surge protection: air vessel of ${f(AV.tot,0)} m³ total (${AV.cnt} x ${f(AV.each,0)} m³) keeps the head at the pump house between ${f(AV.mn,1)} m and ${f(AV.mx,1)} m (unprotected surge ${f(dH,0)} m). Confirm with a transient analysis on the actual L-section.`:`Unprotected pump-trip surge is ${f(dH,0)} m and an air vessel alone cannot hold the head above ${f(AV.crit,1)} m. Use one-way surge tanks at high points or lower the minimum-head criterion, and get a transient analysis done.`);
- return{VL,PT,HSC,SUB,MVP,hsM,ptn,Ds,vs,hsl,Zc,VAR,AV,qro,xro,Hro2,etaro,Pro,Pmax,H0,kp,Ks,NPSHro,NPSHaro,OPT,RO,MG,p,nW,nS,nT,Q,q,rows,Hst,HstMin,mwl,Dc,vc,hPH,Db,Fd,S:Sp,Shi:S,Cl,sumpBot,Pa,Pv,NPSHa,etaP,eco,best,Dpm,h,hMin,Hd,opts,sel,BKW,mreq,mkW,syn,LT,V,etaM,pf,mtype,Pin,FLC,poles,shut,Qmax,Hro,start,kvar,mWt,pWt,eot,aux,auxT,cmdKW,cmd,conn,supply,ptr,Iinc,vcbI,vcbM,mcab,pfl,mfl,susp,bay,svc,PHL,PHW,fbW,fbD,vfb,trA,trW,acb,acd,acbw,acv,th,a,dH,tvac,wt,avs,nav,nsc,kwAll,eYr,dcInv,dcW,dcLen,dcBed,dcTop,W,pvf}
+ return{SW,VL,PT,HSC,SUB,MVP,hsM,ptn,Ds,vs,hsl,Zc,VAR,AV,qro,xro,Hro2,etaro,Pro,Pmax,H0,kp,Ks,NPSHro,NPSHaro,OPT,RO,MG,p,nW,nS,nT,Q,q,rows,Hst,HstMin,mwl,Dc,vc,hPH,Db,Fd,S:Sp,Shi:S,Cl,sumpBot,Pa,Pv,NPSHa,etaP,eco,best,Dpm,h,hMin,Hd,opts,sel,BKW,mreq,mkW,syn,LT,V,etaM,pf,mtype,Pin,FLC,poles,shut,Qmax,Hro,start,kvar,mWt,pWt,eot,aux,auxT,cmdKW,cmd,conn,supply,ptr,Iinc,vcbI,vcbM,mcab,pfl,mfl,susp,bay,svc,PHL,PHW,fbW,fbD,vfb,trA,trW,acb,acd,acbw,acv,th,a,dH,tvac,wt,avs,nav,nsc,kwAll,eYr,dcInv,dcW,dcLen,dcBed,dcTop,W,pvf}
 }
 
 const tr=a=>a.map(([k,v,n])=>`<tr><td>${k}</td><td>${v}</td><td>${n||''}</td></tr>`).join('');
@@ -479,7 +509,7 @@ function render(r){
   ['Auxiliary transformer',`${r.auxT} kVA, 11/0.433 kV`,''],
   ['HT incomer breaker',`${r.vcbI} A VCB`,`load current ${f(r.Iinc,0)} A`],
   ['Motor feeder breakers',`${r.nT} x ${r.vcbM} A VCB`,''],
-  ['HT switchboard',`${r.nT+4} panels`,'incomer, PT, motor feeders, aux, capacitor/spare'],
+  ['HT switchboard',`${r.SW.nHT} panels`,'see HT and LT panels below'],
   ['Energy a year',f(r.eYr/1e6,2)+' million kWh',`${p.hrs} h x ${p.days} days`],
   ['Energy cost a year',cr(r.eYr*p.tariff),`at Rs ${p.tariff}/kWh`]
  ]);
@@ -523,6 +553,7 @@ function render(r){
   ['Anchor blocks','at every bend','thrust on L-section'],
   ['Surge protection','air vessel / surge tank / zero-velocity valve','by transient study']
  ]);
+ {const hd='<thead><tr><th>Panel</th><th>Qty</th><th>Rating</th><th>Purpose</th></tr></thead>',rw=a=>a.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('');$('t-ht').innerHTML=hd+rw(r.SW.HTP);$('t-lt').innerHTML=hd+rw(r.SW.LTP)}
  $('t-valve').innerHTML='<thead><tr><th>Item</th><th>Size and rating</th><th>Type and duty</th></tr></thead>'+tr(r.VL.rows)+(r.VL.big?tr([['HOPD closing time',`fast to ~80% in ${f(r.VL.tF,0)} s, last 20% in ${r.VL.tS} s`,`set from flow reversal ${f(r.VL.tz,0)} s and 2L/a = ${f(r.VL.t2,1)} s; confirm by transient study`]]):'');
  $('t-dc').innerHTML=th3+tr([
   ['Approach channel bed',lv(r.acb),p.acb>0?'given':'MDDL − 3 m (not below sump)'],
@@ -742,6 +773,15 @@ function noteData(r){
   ...(r.VL.big?[['HOPD closing','Fast stage ≈ 0.8 x time to flow reversal; slow stage ≥ 2 x 2L/a',`0.8 x ${f(r.VL.tz,0)} s; 2 x ${f(r.VL.t2,1)} s`,`${f(r.VL.tF,0)} s + ${r.VL.tS} s`]]:[]),
   ['Codes','Butterfly IS 13095, sluice IS 14846, check valves IS 5312 / API 594','','']
  ]});
+ S.push({t:'HT and LT panels',r:[
+  ['Fault level','25 kA up to 10 MVA, 31.5 kA above (confirm with utility fault study)',`maximum demand ${f(r.cmd,0)} kVA`,`${r.SW.FL} kA`],
+  ['Incomer rating','I = kVA / (√3 x kV), next standard VCB',`${f(r.conn,0)} / (1.732 x ${r.LT?0.415:11})`,`${r.vcbI} A`],
+  ['Motor feeder rating','≥ motor FLC, next standard VCB',`${f(r.FLC,0)} A`,`${r.vcbM} A`],
+  ['HT switchboard',r.LT?'RMU feeding distribution transformers':'incomers + bus coupler + PT + motor feeders + capacitor + aux + spare','',`${r.SW.nHT} panels`],
+  ['LT incomer (ACB)',r.LT?'I = connected kVA / 2 / (√3 x 0.415)':'I = aux transformer kVA / (√3 x 0.415)',`${f(r.SW.ltI,0)} A`,r.SW.LTP[0][2]],
+  ['Battery','110 V Ni-Cd, 20 Ah + 8 Ah per HT panel, next size',`20 + 8 x ${r.SW.nHT}`,`${r.SW.bAh} Ah`],
+  ['Codes','IEC 62271-200 / IS 13118 (HT switchgear), IEC 61439 / IS 8623 (LT panels), CEA Safety Regulations 2023','','']
+ ]});
  return S;
 }
 function noteHTML(r){return noteData(r).map((x,i)=>`<h3>${i+1}. ${x.t}</h3><div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Basis / formula</th><th>Values</th><th>Result</th></tr></thead>${x.r.map(a=>`<tr><td>${a[0]}</td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td></tr>`).join('')}</table></div>`).join('')}
@@ -773,7 +813,7 @@ const STEPS=[
  {ic:'pump',h:'Select the pump',name:'Pump',p:'Speed and stages keep each impeller in its efficient range without cavitation. The run-out check covers a full river.',n:[5,6,14],hl:'motor',cam:'house',key:r=>['Pump',`${r.ptn} · ${f(r.sel.N,0)} rpm · ${f(r.BKW,0)} kW`]},
  {ic:'sump',h:'Size the sump',name:'Sump',p:'Enough water over the bell mouth stops vortices drawing air into the pump. The sump floor follows from it.',n:[7],hl:'sump',cam:'sump',key:r=>['Sump bottom',`${lv(r.sumpBot)} · submergence ${f(r.S)} m`]},
  {ic:'motor',h:'Select the motor',name:'Motor',p:'The motor covers the larger of duty and run-out power with a margin, rounded up to a standard rating.',n:[8],hl:'motor',cam:'house',key:r=>['Motor',`${f(r.mkW,0)} kW · ${r.mtype}`]},
- {ic:'power',h:'Bring in the power',name:'Power',p:'Maximum demand decides the supply voltage, the transformers and the switchgear.',n:[9],hl:'sub',cam:'sub',key:r=>['Supply',`${r.supply} · ${f(r.cmd,0)} kVA`]},
+ {ic:'power',h:'Bring in the power',name:'Power',p:'Maximum demand decides the supply voltage and transformers. The HT switchboard and LT panel follow from the motors and auxiliaries.',n:[9,17],hl:'sub',cam:'sub',key:r=>['Supply',`${r.supply} · ${f(r.cmd,0)} kVA`]},
  {ic:'surge',h:'Thickness and surge',name:'Surge',p:'The steel must hold the working pressure, the shut-off head and the pressure wave when the pumps trip. Air vessels keep that wave in check.',n:[10,11,15],hl:'pipe vessel',cam:'vessel',key:r=>['Plate · air vessel',`${r.th.t} mm · ${r.AV.ok?f(r.AV.tot,0)+' m³':'n/a'}`]},
  {ic:'valve',h:'Valves',name:'Valves',p:'Each pump needs a non-return valve and an isolation valve; large pumps use HOPD and EOPD butterfly valves. The pressure class covers shut-off and surge.',n:[16],hl:'valve',cam:'valve',key:r=>['Delivery valves',`${r.VL.big?'HOPD + EOPD':r.VL.mid?'NRV + motorised valve':'NRV + sluice valve'} · ${r.Dc} mm · PN ${r.VL.PN}`]},
  {ic:'house',h:'Lay out the pump house',name:'House',p:'Floors sit above flood level, spacing leaves room for each pump set, and the crane lifts the heaviest part.',n:[12],hl:'house',cam:'house',key:r=>['Pump house',`${f(r.PHL,1)} x ${f(r.PHW,1)} m · EOT ${r.eot} t`]},
@@ -924,14 +964,14 @@ function build3D(r){
  [13.5,21.5].forEach(x=>{add(grp.sub,BX(2.8,2.8,2.1),MAT(0x8e9aaa,{metalness:.3}),x,1.7,zs);for(let k=-2;k<=2;k++){add(grp.sub,BX(.12,2.2,.9),MAT(0x7d8898),x+k*.55,1.6,zs+1.5);add(grp.sub,BX(.12,2.2,.9),MAT(0x7d8898),x+k*.55,1.6,zs-1.5)}[-.8,0,.8].forEach(d=>add(grp.sub,CY(.12,.18,1.1),MAT(0xa04a2e),x+d,3.6,zs))});
  [11,25].forEach(x=>add(grp.sub,CY(.22,.22,10),MAT(0x6b7686),x,5,zs+4));add(grp.sub,BX(14.4,.4,.4),MAT(0x6b7686),18,9.8,zs+4);
  const lm=new THREE.LineBasicMaterial({color:0x34405a});[-1,0,1].forEach(d=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(18+d*3,9.8,zs+4),new THREE.Vector3(5+d,9.3,cw+.4)]);grp.sub.add(new THREE.Line(g,lm))});
- add(grp.sub,BX(5,3.2,4),MAT(0xece4d0),28,1.6,zs-2);
+ add(grp.sub,BX(7,3.4,4.4),MAT(0xece4d0),28.5,1.7,zs-2.2);for(let k=0;k<6;k++)add(grp.sub,BX(.9,2.2,.7),MAT(k<2?0x9aa6b3:0x6f86a6),25.8+k*1.05,1.1,zs-4.6)
  // cistern + canal
  const dx=72,yb=Hh;add(grp.cis,BX(9,.5,10),MAT(CON),dx,yb+.25,0);
  [[dx-4.5,0,.5,10],[dx+4.5,0,.5,10]].forEach(q=>add(grp.cis,BX(q[2],3.4,q[3]),MAT(CON),q[0],yb+1.7,q[1]));[-1,1].forEach(sg=>add(grp.cis,BX(9,3.4,.5),MAT(CON),dx,yb+1.7,sg*5));
  add(grp.cis,BX(8.4,.1,9.4),MAT(0x3f8fd6,{transparent:true,opacity:.85,roughness:.15}),dx,yb+2.7,0,false);
  add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,2.2);add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,-2.2);add(grp.cis,BX(16,.1,4),MAT(0x3f8fd6,{transparent:true,opacity:.85}),84.5,yb+1.2,0,false);
  // labels
- const L=$('labels');const LB=[['src',[-44,Y(p.mddl)+1,16],`River MDDL ${lv(p.mddl)}`],['sump',[-6,-10,cw-1],`Sump ${lv(r.sumpBot)}`],['house',[2.5,10.6,-cw+1],`Pump floor ${lv(r.pfl)}`],['motor',[r.HSC?1.5:1.5,r.SUB?1.6:r.HSC?2.4:4.4,z0s[0]],`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`],['pipe',[45,hill(45)+2.6,0],`${r.rows} x ${f(r.Dpm,0)} mm · ${r.th.t} mm`],['sub',[17.5,4.6,cw+13],`${r.supply.split(' (')[0]} · ${f(r.cmd,0)} kVA`],['cis',[72,Hh+4.4,0],`DC ${lv(p.dcl)}`]];
+ const L=$('labels');const LB=[['src',[-44,Y(p.mddl)+1,16],`River MDDL ${lv(p.mddl)}`],['sump',[-6,-10,cw-1],`Sump ${lv(r.sumpBot)}`],['house',[2.5,10.6,-cw+1],`Pump floor ${lv(r.pfl)}`],['motor',[r.HSC?1.5:1.5,r.SUB?1.6:r.HSC?2.4:4.4,z0s[0]],`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`],['pipe',[45,hill(45)+2.6,0],`${r.rows} x ${f(r.Dpm,0)} mm · ${r.th.t} mm`],['sub',[28.5,4.4,cw+10.8],`HT ${r.SW.nHT} + LT ${r.SW.nLT} panels`],['sub',[17.5,4.6,cw+13],`${r.supply.split(' (')[0]} · ${f(r.cmd,0)} kVA`],['cis',[72,Hh+4.4,0],`DC ${lv(p.dcl)}`]];
  LB.push(['valve',[6.6,2.2,z0s[z0s.length-1]],`${r.VL.big?'HOPD + EOPD':'NRV + valve'} ${r.Dc} mm`]);
  if(r.AV.ok)LB.push(['vessel',[12,8.5,-cw-5],`Air vessel ${f(r.AV.tot,0)} m³`]);
  L.innerHTML=LB.map(q=>`<span data-k="${q[0]}">${q[2]}</span>`).join('');
