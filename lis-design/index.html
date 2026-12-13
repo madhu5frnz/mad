@@ -4,25 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LIS Design Lab</title>
-<meta name="claude:search" content="An interactive lift irrigation scheme design lab. A 3D isometric drawing of the source, sump, pump house, substation, pressure main and delivery cistern sits beside a step-by-step panel that walks through head, pipe size, pump, sump, motor, power supply, pipe thickness and cistern, each with its formula and worked values. Styled like a hand-drawn interactive primer on warm paper, with presets for real schemes and a full design sheet below.">
+<meta name="claude:search" content="A 3D lift irrigation scheme design workbench. A rotatable three-dimensional model of the river intake, sump, pump house, substation, air vessels, pressure main and delivery cistern sits beside a step panel that sizes head, pipe, pump, sump, motor, power supply, surge protection and cistern with worked formulas, then a run-it step simulates pumps starting, changing river level and a pump trip. Styled like a hobby electronics build-and-simulate kit, on cream with navy, green and yellow.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#efe8dc,#16140f);--card:light-dark(#f8f3ea,#211e18);--ink:light-dark(#23201c,#efe7da);--mut:light-dark(#6e665b,#a59b8c);--line:light-dark(#d8cdbb,#3a342b);--pane:light-dark(#f1e9dc,#2a261f);--grn:light-dark(#cfe6b5,#3b5130);--yel:light-dark(#f6dfa5,#5a4a1f);--lil:light-dark(#ddd5f5,#40385c);--red:light-dark(#f3c9c0,#5c302a);--blu:light-dark(#cfe3f6,#23405a);--acc:#e8743b;--sh:light-dark(#23201c,#000)}
+:root{color-scheme:light dark;--bg:light-dark(#f5f2e7,#0f1626);--card:light-dark(#fffdf6,#172238);--ink:light-dark(#13213f,#e8ecf4);--mut:light-dark(#5f6a80,#9aa6bd);--line:light-dark(#e3dccb,#2a3854);--pane:light-dark(#f0ebdc,#1d2a44);--navy:#13213f;--grn:light-dark(#cdeedd,#1f4a3b);--g:#1f9d73;--yel:light-dark(#fbe7a6,#5a4a17);--y:#f6c445;--lil:light-dark(#e4def7,#3a3560);--red:light-dark(#f7d3cb,#5c2a24);--blu:light-dark(#d5e8f7,#1e3c5a);--acc:#e8743b;--sh:light-dark(#13213f,#000)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.6 "JetBrains Mono",ui-monospace,monospace;overflow-x:clip}
-h1,h2,h3{line-height:1.15;margin:0;font-weight:800;letter-spacing:-.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.05;margin:0;font-weight:700}
 pre,.scroll{overflow-x:auto}html{scroll-padding-top:20px}
-table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{text-align:left;padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:top}th{font-weight:700;color:var(--mut);font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;color:var(--mut);font-size:12.5px}
 td:nth-child(2){font-weight:700;white-space:nowrap}
-button{font:inherit;font-weight:700;font-size:14px;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--sh);transition:transform .12s,box-shadow .12s}
-button:hover{transform:translate(-1px,-1px);box-shadow:3px 3px 0 var(--sh)}
-button:active{transform:translate(1px,1px);box-shadow:0 0 0 var(--sh)}
-button:disabled{opacity:.45;cursor:default;transform:none;box-shadow:none}
-button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.card{background:var(--card);border:1.5px solid var(--line);border-radius:18px}
-.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;font-size:12.5px;font-weight:700;white-space:nowrap}
+button{font:600 14px/1 Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:background .15s,border-color .15s}
+button:hover{border-color:var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600;white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:12.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
 </style>
@@ -31,116 +30,156 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 <body>
 
 <style>
-.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px;max-width:1360px;margin:auto}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo svg{width:38px;height:38px}
-.logo mark{background:var(--grn);color:inherit;padding:0 3px;border-radius:3px}
-.pre{display:flex;gap:6px;flex-wrap:wrap}
-.pre button{min-height:40px;font-size:13px}
-.pre button.on{background:var(--grn)}
-.seg{display:flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:2px 2px 0 var(--sh)}.seg button{border:0;border-radius:0;box-shadow:none;min-height:40px;font-size:13px}.seg button+button{border-left:2px solid var(--ink)}.seg button.on{background:var(--lil)}
-#copy{background:var(--yel)}
-.tools{display:flex;gap:4px;flex-wrap:wrap}.tools a{color:var(--ink);font-size:12.5px;font-weight:700;text-decoration:none;padding:6px 10px;border-radius:8px}.tools a:hover{background:var(--pane)}
+.bar{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--card)}
+.logo{display:flex;align-items:center;gap:10px;font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;color:var(--ink);text-decoration:none}
+.logo b{color:var(--g)}
+.logo svg{width:40px;height:40px}
+.tools{display:flex;gap:2px;flex-wrap:wrap}.tools a{color:var(--mut);font-size:13px;font-weight:600;text-decoration:none;padding:6px 10px;border-radius:8px}.tools a:hover{background:var(--pane);color:var(--ink)}
+.right{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lbl{font:600 13px "Barlow Condensed",sans-serif;color:var(--mut)}
+.seg{display:flex;padding:3px;gap:2px;border-radius:12px;background:var(--pane)}
+.seg button{border:0;min-height:38px;font-size:13.5px;background:transparent;border-radius:9px}
+.seg button.on{background:var(--navy);color:#fff}
+.pre{display:flex}#presets button{min-height:42px;font-size:13.5px}
+#copy{background:var(--y);border-color:var(--y);color:#13213f}
 </style>
 <header class="bar">
- <div class="logo"><svg viewBox="0 0 38 38" aria-hidden="true"><rect x="1" y="1" width="36" height="36" rx="9" fill="#f6dfa5" stroke="#23201c" stroke-width="2"/><path d="M9 28h20M12 28V17h5v11" stroke="#23201c" stroke-width="2.2" fill="#9cc8ee"/><path d="M17 19c6 0 6-8 12-8" stroke="#23201c" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M17 19c6 0 6-8 12-8" stroke="#6fa8dc" stroke-width="1.6" fill="none" stroke-linecap="round"/><rect x="11" y="12" width="7" height="5" rx="1" fill="#f6cf5a" stroke="#23201c" stroke-width="1.6"/></svg>LIS Design <mark>Lab</mark></div>
+ <a class="logo" href="#top" id="top"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#13213f"/><path d="M8 30h24" stroke="#f6c445" stroke-width="2.4" stroke-linecap="round"/><rect x="11" y="17" width="8" height="13" rx="1.5" fill="#f6c445"/><path d="M19 22c7 0 6-10 13-10" stroke="#5fd0a6" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M28 7c2 1.5 3 3.5 3 6" stroke="#5fd0a6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>LIS<b>DESIGN</b>LAB</a>
  <nav class="tools"><a href="https://madhu5frnz.github.io/mad/">Canal crossings</a><a href="https://madhu5frnz.github.io/mad/lis/">LIS monitoring</a><a href="https://madhu5frnz.github.io/mad/transformer/">Transformer estimate</a></nav>
- <div class="pre"><div class="seg" id="appr" role="group" aria-label="Design approach"><button type="button" data-a="opt">Optimised</button><button type="button" data-a="con">Conservative</button></div><span id="presets" class="pre"></span></div>
- <button type="button" id="copy">Copy report</button>
+ <div class="right"><span class="lbl">Design</span><div class="seg" id="appr" role="group" aria-label="Design approach"><button type="button" data-a="opt">Optimised</button><button type="button" data-a="con">Conservative</button></div><span id="presets" class="pre"></span><button type="button" id="copy">Copy report</button></div>
 </header>
 
 <style>
-.lab{max-width:1360px;margin:auto;padding:0 16px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
-@media(max-width:980px){.lab{grid-template-columns:minmax(0,1fr)}}
-.stage{padding:20px 20px 14px}
-.crumb{color:var(--mut);font-size:13px}
-.head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:4px 0 4px}
-#title{font-size:clamp(20px,2.4vw,28px)}
-.chips{display:flex;gap:6px;flex-wrap:wrap}
-.c1{background:var(--yel)}.c2{background:var(--grn)}.c3{background:var(--lil)}
-.sub{color:var(--mut);margin:0 0 14px;font-size:13.5px}
-.view{border:1.5px solid var(--line);border-radius:16px;padding:10px;background:var(--pane);background-image:linear-gradient(30deg,transparent 48.5%,color-mix(in srgb,var(--line) 55%,transparent) 50%,transparent 51.5%),linear-gradient(150deg,transparent 48.5%,color-mix(in srgb,var(--line) 55%,transparent) 50%,transparent 51.5%);background-size:34px 20px;position:relative}
-.kf{display:flex;gap:8px;flex-wrap:wrap}
-.kf div{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;flex:1 1 140px}
-.kf div.y{border-color:var(--ink);box-shadow:2px 2px 0 var(--sh);background:var(--yel)}
-.kf small{display:block;font-size:11px;color:var(--mut);font-weight:700}
-.kf div.y small{color:inherit;opacity:.75}
-.kf b{display:block;font-size:15.5px;line-height:1.25}
-.kf i{font-style:normal;font-size:11.5px;opacity:.75}
-#sch{width:100%;height:clamp(320px,52vw,500px);display:block}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);padding:0 4px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;border:1.5px solid var(--ink)}
-.l1::before{background:#6fa8dc}.l2::before{background:#f6cf5a}.l3::before{background:var(--acc)}
-.flow{animation:flow 1.1s linear infinite}@keyframes flow{to{stroke-dashoffset:-36}}
-.steps{margin-top:12px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px}
-.steps .t{display:flex;justify-content:space-between;font-size:12.5px;font-weight:700;margin-bottom:8px}
-#stepper{display:flex;align-items:flex-start;gap:0;overflow-x:auto;padding:4px 2px 2px}
-#stepper button{flex:none;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;font-size:13px;box-shadow:none;border-width:1.5px}
-#stepper button.on{background:var(--grn);border-width:2px;box-shadow:2px 2px 0 var(--sh)}
-#stepper button.done{background:var(--pane)}
-#stepper i{flex:1 0 14px;height:1.5px;background:var(--line);margin-top:17px}
-#stepName{font-size:12.5px;font-weight:700;margin-top:6px}
-aside{display:grid;gap:16px}
-@media(min-width:981px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:14px;padding:14px;max-width:1600px;margin:auto;align-items:start}
+@media(max-width:1000px){.lab{grid-template-columns:minmax(0,1fr)}}
+.bench{position:relative;height:min(74vh,760px);min-height:440px;border-radius:18px;overflow:hidden;background:radial-gradient(120% 90% at 50% 20%,light-dark(#fbf8ee,#1a2745),light-dark(#e9e2cf,#0d1424));border:1px solid var(--line)}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.ov{position:absolute;pointer-events:none}
+.ov *{pointer-events:auto}
+.wb{top:14px;left:16px;display:flex;gap:10px;align-items:center}
+.wb svg{width:30px;height:30px}
+.wb h2{font-size:20px;letter-spacing:.06em}
+.wb small{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.status{top:14px;right:16px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:999px;font-weight:700;font-size:13px}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px color-mix(in srgb,var(--g) 25%,transparent)}
+.status.trip i{background:var(--acc)}.status.idle i{background:#9aa6bd}
+.kf{top:62px;left:16px;display:grid;gap:6px;width:min(220px,40%)}
+.kf div{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 10px;backdrop-filter:blur(6px)}
+.kf div.y{border-left:4px solid var(--y)}
+.kf small{display:block;font:600 12px "Barlow Condensed",sans-serif;color:var(--mut);letter-spacing:.04em}
+.kf b{display:block;font:700 18px/1.15 "Barlow Condensed",sans-serif}
+.kf i{font-style:normal;font-size:12px;color:var(--mut)}
+@media(max-width:640px){.kf{display:none}}
+.zoom{right:16px;top:60px;display:grid;gap:6px}
+.zoom button{width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;font-size:18px;background:var(--card)}
+.views{right:16px;top:160px;display:grid;gap:6px}
+.views button{min-height:34px;font-size:12.5px;padding:0 10px;background:var(--card)}
+.mini{right:14px;bottom:14px;width:min(380px,46%);background:color-mix(in srgb,var(--card) 94%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px 8px 4px;backdrop-filter:blur(6px)}
+.mini .t{display:flex;justify-content:space-between;font:600 12.5px "Barlow Condensed",sans-serif;color:var(--mut)}
+#sch{width:100%;height:170px;display:block;--pane:transparent}
+@media(max-width:640px){.mini{display:none}}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.labels span{position:absolute;transform:translate(-50%,-100%);background:var(--card);border:1.5px solid var(--navy);color:var(--ink);border-radius:999px;padding:2px 9px;font:600 12.5px Barlow,sans-serif;white-space:nowrap;box-shadow:0 2px 0 rgb(19 33 63/.25)}
+.labels span.hot{background:var(--acc);border-color:var(--acc);color:#fff}
+.labels span::after{content:"";position:absolute;left:50%;top:100%;width:1.5px;height:10px;background:var(--navy)}
+.nogl[hidden]{display:none}.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--mut)}
+.steps{display:flex;align-items:stretch;gap:6px;margin-top:12px;overflow-x:auto;padding-bottom:4px}
+.steps button{flex:1 0 86px;min-height:64px;display:grid;justify-items:center;align-content:center;gap:2px;padding:6px 4px;border-radius:12px;background:var(--card)}
+.steps button svg{width:22px;height:22px;color:var(--mut)}
+.steps button span{font:600 12px "Barlow Condensed",sans-serif;color:var(--mut)}
+.steps button b{font:700 14px "Barlow Condensed",sans-serif}
+.steps button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.steps button.on svg,.steps button.on span{color:var(--y)}
+.steps button.done svg{color:var(--g)}
+aside{display:grid;gap:14px}
+@media(min-width:1001px){aside{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow-y:auto;border-radius:16px}}
 .panel{padding:18px}
-.ptop{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:700;margin-bottom:10px}
-.tag{border:1.5px solid var(--ink);border-radius:8px;padding:1px 8px;font-size:11.5px}
-.panel h2{font-size:20px;margin-bottom:8px}
-.panel>p{margin:0 0 12px;color:var(--mut)}
-.key{display:flex;gap:10px;background:var(--lil);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.key svg{flex:none;width:26px;height:26px}
-.key small{display:block;font-size:11px;font-weight:700;opacity:.75}
-.key b{font-size:16px;line-height:1.3}
+.phead{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.num{width:46px;height:46px;flex:none;border-radius:12px;background:var(--navy);color:var(--y);display:grid;place-items:center;font:800 22px "Barlow Condensed",sans-serif}
+.phead small{display:block;color:var(--mut);font-weight:600;font-size:13px}
+#stepH{font-size:28px}
+#stepP{margin:0 0 12px;color:var(--mut)}
+.key{display:flex;gap:10px;background:var(--grn);border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.key svg{flex:none;width:24px;height:24px;color:var(--g)}
+.key small{display:block;font:600 12.5px "Barlow Condensed",sans-serif;color:var(--mut)}
+.key b{font:700 19px/1.2 "Barlow Condensed",sans-serif}
 .rows{display:grid;gap:8px;margin-bottom:14px}
-.row{border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px}
-.row .h{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13px}
-.row .h span{white-space:nowrap;background:var(--grn);border-radius:6px;padding:0 6px}
-.row code{font:inherit;font-size:12px;color:var(--mut)}
-.row small{font-size:12px;overflow-wrap:anywhere}
+.row{border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid;gap:2px;background:color-mix(in srgb,var(--pane) 40%,transparent)}
+.row .h{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:14px}
+.row .h span{white-space:nowrap;background:var(--yel);border-radius:6px;padding:0 7px}
+.row code{font:500 12.5px ui-monospace,Menlo,monospace;color:var(--mut)}
+.row small{font-size:12.5px;overflow-wrap:anywhere}
 .navb{display:grid;grid-template-columns:auto 1fr;gap:10px}
-#next{background:var(--grn)}
-.kbd{font-size:11.5px;color:var(--mut);margin-top:8px;text-align:center}
-fieldset{border:0;margin:0 0 12px;padding:0 0 10px;border-bottom:1.5px dashed var(--line)}
-legend{font-weight:800;font-size:13px;margin-bottom:6px;background:var(--yel);padding:0 6px;border-radius:5px}
-label{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:12.5px;padding:2px 0;color:var(--mut)}
-label span b{color:var(--ink);font-weight:700;font-size:11px}
-input{font:inherit;font-size:16px;font-weight:700;width:100%;min-height:40px;padding:2px 8px;border:1.5px solid var(--ink);border-radius:8px;background:var(--card);color:var(--ink);text-align:right}
-input:focus{outline:none;box-shadow:2px 2px 0 var(--acc)}
-input[type=text]{text-align:left;font-size:15px}
+#next{background:var(--g);border-color:var(--g);color:#fff}
+.kbd{font-size:12px;color:var(--mut);margin-top:8px;text-align:center}
+fieldset{border:0;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+legend{font:700 16px "Barlow Condensed",sans-serif;margin-bottom:6px;color:var(--g)}
+label{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:8px;align-items:center;font-size:13.5px;padding:2px 0;color:var(--mut)}
+label span b{color:var(--ink);font-weight:600;font-size:12px}
+input{font:600 16px Barlow,sans-serif;width:100%;min-height:40px;padding:2px 8px;border:1.5px solid var(--line);border-radius:9px;background:var(--bg);color:var(--ink);text-align:right}
+input:focus{outline:none;border-color:var(--g)}
+input[type=text]{text-align:left}
+input[type=range]{min-height:30px;padding:0;accent-color:var(--g);border:0;background:none}
 label.wide{grid-template-columns:minmax(0,1fr)}
-.help{background:var(--pane);border-radius:10px;padding:10px;margin-top:8px;font-size:12.5px}
-.help button{min-height:38px;font-size:13px;margin-top:6px;width:100%;background:var(--yel)}
-.note{font-size:11.5px;color:var(--mut);margin:4px 0 12px}
+.help{background:var(--pane);border-radius:10px;padding:10px;margin-top:8px;font-size:13px}
+.help button{min-height:38px;font-size:13.5px;margin-top:6px;width:100%;background:var(--yel)}
+.note{font-size:12px;color:var(--mut);margin:4px 0 12px}
 .warnc{padding:16px 18px}
-.warnc h3{font-size:14px;margin-bottom:8px}
+.warnc h3{font-size:18px;margin-bottom:8px}
 .warn{list-style:none;padding:0;margin:0;display:grid;gap:6px}
-.warn li{font-size:12.5px;padding:6px 10px 6px 30px;border-radius:8px;background:var(--red);position:relative}
-.warn li::before{content:"!";position:absolute;left:9px;top:6px;font-weight:800}.warn li.g{background:var(--grn)}.warn li.g::before{content:"✓"}
+.warn li{font-size:13.5px;padding:7px 10px 7px 32px;border-radius:9px;background:var(--red);position:relative}
+.warn li::before{content:"!";position:absolute;left:11px;top:7px;font-weight:800}
+.warn li.g{background:var(--grn)}.warn li.g::before{content:"✓"}
+#run h3{font-size:17px;margin:12px 0 6px}
+.pumps{display:flex;gap:6px;flex-wrap:wrap}
+.pumps button{min-height:40px;font-size:13px}
+.pumps button.on{background:var(--g);border-color:var(--g);color:#fff}
+.live{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.live div{background:var(--pane);border-radius:9px;padding:6px 9px}
+.live small{display:block;font:600 12px "Barlow Condensed",sans-serif;color:var(--mut)}
+.live b{font:700 17px "Barlow Condensed",sans-serif}
+.live .bad b{color:var(--acc)}
+#trip{background:var(--acc);border-color:var(--acc);color:#fff;width:100%;margin-top:10px}
+#tchart{width:100%;height:150px;display:block;margin-top:8px;background:var(--pane);border-radius:10px}
+.mon{font:12px/1.5 ui-monospace,Menlo,monospace;background:#13213f;color:#cfe8dc;border-radius:10px;padding:8px 10px;height:120px;overflow-y:auto;margin-top:8px}
+.mon div{white-space:pre-wrap}
 </style>
 <main class="lab">
- <div class="stage card">
-  <div class="crumb" id="crumb">Lift irrigation scheme / Design</div>
-  <div class="head"><h1 id="title"></h1><div class="chips" id="chips"></div></div>
-  <p class="sub">Step through the design. Each step lights up the part of the scheme it sizes.</p>
-  <div class="view">
-   <div class="kf" id="kf"></div>
-   <svg id="sch" role="img" aria-label="Isometric drawing of source, sump, pump house, substation, pressure main and delivery cistern"></svg>
-   <div class="legend"><span class="l1">water</span><span class="l2">pump sets</span><span class="l3">this step</span></div>
-  </div>
-  <div class="steps"><div class="t"><span>Design steps</span><span id="stepOf"></span></div><div id="stepper"></div><div id="stepName"></div></div>
+ <div>
+  <section class="bench" aria-label="3D workbench" style="padding:0;margin:0">
+   <canvas id="gl"></canvas>
+   <div class="labels" id="labels"></div>
+   <div class="ov wb"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#13213f"/><path d="M7 20h16M9 20v-7h5v7M14 15c5 0 4-6 9-6" stroke="#f6c445" stroke-width="2" fill="none" stroke-linecap="round"/></svg><div><h2>WORKBENCH</h2><small id="crumb"></small></div></div>
+   <div class="ov status idle" id="status"><i></i><span id="statusT">Design view</span></div>
+   <div class="ov kf" id="kf"></div>
+   <div class="ov zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button></div>
+   <div class="ov views"><button type="button" data-v="all">Overview</button><button type="button" data-v="house">Pump house</button><button type="button" data-v="top">Top</button></div>
+   <div class="ov mini"><div class="t"><span>Level section</span><span id="title"></span></div><svg id="sch" role="img" aria-label="Level section of source, sump, pump house, pressure main and cistern"></svg></div>
+   <div class="nogl" id="nogl" hidden><p>The 3D bench needs WebGL. Try another browser or turn on hardware acceleration. The design steps and sheet still work.</p></div>
+  </section>
+  <nav class="steps" id="stepper" aria-label="Design steps"></nav>
  </div>
  <aside>
   <div class="panel card">
-   <div class="ptop"><span id="stepNo"></span><span class="tag" id="stepTag"></span></div>
-   <h2 id="stepH"></h2>
+   <div class="phead"><div class="num" id="stepNum">1</div><div><small id="stepNo"></small><h2 id="stepH"></h2></div></div>
    <p id="stepP"></p>
-   <div class="key"><svg viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M13 6v4M13 16v4M6 13h4M16 13h4M8.5 8.5l2.5 2.5M15 15l2.5 2.5M17.5 8.5L15 11M11 15l-2.5 2.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><div><small id="keyL"></small><b id="keyV"></b></div></div>
+   <div class="key"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3L17 9" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><small id="keyL"></small><b id="keyV"></b></div></div>
    <div id="formWrap"><form id="f" onsubmit="return false"></form><p class="note">The values shown are samples. Overwrite them with your scheme's data.</p></div>
+   <div id="run" hidden>
+    <h3>Pumps</h3><div class="pumps" id="pumps"></div>
+    <h3>River level</h3>
+    <label class="wide"><input type="range" id="lvl" min="0" max="1000" value="0" aria-label="River level"></label>
+    <div class="note" id="lvlT"></div>
+    <div class="live" id="live"></div>
+    <button type="button" id="trip">Trip all pumps (power failure)</button>
+    <svg id="tchart" role="img" aria-label="Head at pump house after pump trip"></svg>
+    <h3>Monitor</h3><div class="mon" id="mon" role="log"></div>
+   </div>
    <div class="rows" id="calc"></div>
    <div class="navb"><button type="button" id="back">← Back</button><button type="button" id="next">Next →</button></div>
-   <div class="kbd">← → to step</div>
+   <div class="kbd">← → step · drag to rotate · scroll to zoom</div>
   </div>
-  <div class="warnc card"><h3>Checks to watch</h3><ul class="warn" id="warn"></ul></div>
+  <div class="warnc card"><h3>Checks</h3><ul class="warn" id="warn"></ul></div>
  </aside>
 </main>
 
@@ -205,6 +244,8 @@ tr.sel td{background:var(--yel)}
 </ul></section>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -681,105 +722,212 @@ function report(){
 }
 
 let STEP=0;
+const IC={data:'M5 6h14M5 12h14M5 18h9',head:'M12 20V5M7 10l5-5 5 5',pipe:'M3 16h5c5 0 4-9 9-9h4',loss:'M3 7c4 0 4 10 9 10s5-10 9-10',pump:'M9 3h6v6H9zM12 9v12M8 21h8',sump:'M4 5v14h16V5M4 12c3 2 5-2 8 0s5-2 8 0',motor:'M6 8h12v10H6zM9 8V5h6v3M10 13h4',power:'M13 2L6 13h5l-1 9 7-11h-5z',surge:'M2 12h4l3-7 4 14 3-7h6',house:'M4 20V10l8-6 8 6v10M10 20v-5h4v5',cis:'M3 9h18v9H3zM3 13c3 1.5 6-1.5 9 0s6-1.5 9 0',run:'M8 5v14l11-7z'};
 const STEPS=[
- {tag:'Input',h:'Enter the scheme data',p:'Pick a scheme at the top or type your own figures. Every other step is worked out from these.',n:[0,1],hl:'all',name:'Scheme data',key:r=>['Design duty',`${f(r.Q,3)} cumec, ${r.nW} + ${r.nS} pumps`]},
- {tag:'Hydraulics',h:'How high do we lift?',p:'Static head is the rise from the lowest water level at the source to the water level in the delivery cistern.',n:[2],hl:'src cis',name:'Static head',key:r=>['Static head',`${f(r.Hst,2)} m`]},
- {tag:'Pipeline',h:'Choose the pressure main size',p:'A bigger pipe costs more steel but wastes less energy. The standard size with the lowest life-cycle cost is adopted.',n:[3],hl:'pipe',name:'Pipe size',key:r=>['Pressure main',`${r.rows} x ${f(r.Dpm,0)} mm, ${f(r.h.v)} m/s`]},
- {tag:'Hydraulics',h:'Add up the losses',p:'Friction in the main, bends and valves, pump house fittings and the exit all add to the head the pump must deliver.',n:[4],hl:'pipe house',name:'Total head',key:r=>['Total dynamic head',`${f(r.Hd,1)} m`]},
- {tag:'Pump',h:'Select the pump',p:'Speed and stages are chosen so each impeller works in its efficient range and the pump never cavitates.',n:[5,6,14],hl:'motor',name:'Pump',key:r=>['Pump',`${r.sel.st}-stage VT, ${f(r.sel.N,0)} rpm, ${f(r.BKW,0)} kW`]},
- {tag:'Civil',h:'Size the sump',p:'Enough water over the bell mouth stops vortices drawing air into the pump. The sump floor follows from it.',n:[7],hl:'sump',name:'Sump',key:r=>['Sump bottom',`${lv(r.sumpBot)} (submergence ${f(r.S)} m)`]},
- {tag:'Electrical',h:'Select the motor',p:'The motor covers the pump at run-out with a margin, then rounds up to a standard rating.',n:[8],hl:'motor',name:'Motor',key:r=>['Motor',`${f(r.mkW,0)} kW ${r.mtype}`]},
- {tag:'Electrical',h:'Bring in the power',p:'Maximum demand decides the supply voltage, the transformers and the switchgear.',n:[9],hl:'sub',name:'Power supply',key:r=>['Supply',`${r.supply}, ${f(r.cmd,0)} kVA`]},
- {tag:'Pipeline',h:'Pipe thickness and surge',p:'The steel must hold the working pressure, the shut-off head and the pressure wave when pumps trip.',n:[10,11,15],hl:'pipe',name:'Thickness & surge',key:r=>['MS plate',`${r.th.t} mm; air vessel ${r.AV.ok?f(r.AV.tot,0)+' m³':'n/a'}`]},
- {tag:'Civil',h:'Lay out the pump house',p:'Floors sit above flood level, spacing leaves room for each pump set, and the crane lifts the heaviest part.',n:[12],hl:'house',name:'Pump house',key:r=>['Pump house',`${f(r.PHL,1)} x ${f(r.PHW,1)} m, EOT ${r.eot} t`]},
- {tag:'Civil',h:'Channel, forebay and cistern',p:'Water must reach the pumps slowly and evenly, and leave the cistern without turbulence.',n:[13],hl:'src cis',name:'Channel & cistern',key:r=>['Forebay velocity',`${f(r.vfb)} m/s; cistern ${f(r.dcLen,1)} x ${f(r.dcW,1)} m`]}
+ {ic:'data',h:'Scheme data',name:'Data',p:'Pick the design approach at the top and type the scheme figures. Every later step is worked out from these.',n:[0,1],hl:'all',cam:'all',key:r=>['Design duty',`${f(r.Q,3)} cumec · ${r.nW} + ${r.nS} pumps`]},
+ {ic:'head',h:'How high do we lift?',name:'Head',p:'Static head is the rise from the lowest river level to the water level in the delivery cistern.',n:[2],hl:'src cis',cam:'head',key:r=>['Static head',`${f(r.Hst,2)} m`]},
+ {ic:'pipe',h:'Pressure main size',name:'Pipe',p:'A bigger pipe costs more steel but wastes less energy. The standard size with the lowest life-cycle cost is adopted.',n:[3],hl:'pipe',cam:'pipe',key:r=>['Pressure main',`${r.rows} x ${f(r.Dpm,0)} mm · ${f(r.h.v)} m/s`]},
+ {ic:'loss',h:'Add up the losses',name:'Losses',p:'Friction in the main, bends and valves, pump house fittings and the exit all add to the head the pump must deliver.',n:[4],hl:'pipe house',cam:'pipe',key:r=>['Total dynamic head',`${f(r.Hd,1)} m`]},
+ {ic:'pump',h:'Select the pump',name:'Pump',p:'Speed and stages keep each impeller in its efficient range without cavitation. The run-out check covers a full river.',n:[5,6,14],hl:'motor',cam:'house',key:r=>['Pump',`${r.sel.st}-stage VT · ${f(r.sel.N,0)} rpm · ${f(r.BKW,0)} kW`]},
+ {ic:'sump',h:'Size the sump',name:'Sump',p:'Enough water over the bell mouth stops vortices drawing air into the pump. The sump floor follows from it.',n:[7],hl:'sump',cam:'sump',key:r=>['Sump bottom',`${lv(r.sumpBot)} · submergence ${f(r.S)} m`]},
+ {ic:'motor',h:'Select the motor',name:'Motor',p:'The motor covers the larger of duty and run-out power with a margin, rounded up to a standard rating.',n:[8],hl:'motor',cam:'house',key:r=>['Motor',`${f(r.mkW,0)} kW · ${r.mtype}`]},
+ {ic:'power',h:'Bring in the power',name:'Power',p:'Maximum demand decides the supply voltage, the transformers and the switchgear.',n:[9],hl:'sub',cam:'sub',key:r=>['Supply',`${r.supply} · ${f(r.cmd,0)} kVA`]},
+ {ic:'surge',h:'Thickness and surge',name:'Surge',p:'The steel must hold the working pressure, the shut-off head and the pressure wave when the pumps trip. Air vessels keep that wave in check.',n:[10,11,15],hl:'pipe vessel',cam:'vessel',key:r=>['Plate · air vessel',`${r.th.t} mm · ${r.AV.ok?f(r.AV.tot,0)+' m³':'n/a'}`]},
+ {ic:'house',h:'Lay out the pump house',name:'House',p:'Floors sit above flood level, spacing leaves room for each pump set, and the crane lifts the heaviest part.',n:[12],hl:'house',cam:'house',key:r=>['Pump house',`${f(r.PHL,1)} x ${f(r.PHW,1)} m · EOT ${r.eot} t`]},
+ {ic:'cis',h:'Channel, forebay, cistern',name:'Cistern',p:'Water must reach the pumps slowly and evenly, and leave the cistern without turbulence.',n:[13],hl:'src cis sump',cam:'cis',key:r=>['Forebay velocity',`${f(r.vfb)} m/s · cistern ${f(r.dcLen,1)} x ${f(r.dcW,1)} m`]},
+ {ic:'run',h:'Run it',name:'Run it',p:'Start and stop pumps, move the river level and watch the operating point move. Then trip the power to see the surge with the air vessels in place.',n:[],hl:'none',cam:'all',run:true,key:r=>['Operating point','see readings below']}
 ];
+const RUN={on:null,lvl:0,trip:null,last:''};
 function renderStep(){
  if(!R)return;const r=R,st=STEPS[STEP],nd=noteData(r);
- $('stepNo').textContent=`STEP ${STEP+1} / ${STEPS.length}`;
- $('stepTag').textContent=st.tag;$('stepTag').style.background=`var(--${({Input:'yel',Hydraulics:'blu',Pipeline:'red',Pump:'grn',Civil:'lil',Electrical:'yel'})[st.tag]})`;
+ $('stepNum').textContent=String(STEP+1).padStart(2,'0');
+ $('stepNo').textContent=`${st.run?'Simulate':'Design'} · Step ${STEP+1} of ${STEPS.length}`;
  $('stepH').textContent=st.h;$('stepP').textContent=st.p;
  const k=st.key(r);$('keyL').textContent=k[0];$('keyV').textContent=k[1];
- $('formWrap').hidden=STEP!==0;
- $('calc').innerHTML=STEP===0?'':st.n.flatMap(i=>nd[i].r).map(a=>`<div class="row"><div class="h">${a[0]||'&nbsp;'}${a[3]?`<span>${a[3]}</span>`:''}</div><code>${a[1]}</code>${a[2]?`<small>${a[2]}</small>`:''}</div>`).join('');
+ $('formWrap').hidden=STEP!==0;$('run').hidden=!st.run;
+ $('calc').innerHTML=st.n.flatMap(i=>nd[i]?nd[i].r:[]).map(a=>`<div class="row"><div class="h">${a[0]||'&nbsp;'}${a[3]?`<span>${a[3]}</span>`:''}</div><code>${a[1]}</code>${a[2]?`<small>${a[2]}</small>`:''}</div>`).join('');
  $('back').disabled=STEP===0;
  $('next').textContent=STEP<STEPS.length-1?`Next: ${STEPS[STEP+1].name} →`:'Full design sheet ↓';
- $('stepper').innerHTML=STEPS.map((s,i)=>`${i?'<i></i>':''}<button type="button" data-i="${i}" class="${i===STEP?'on':i<STEP?'done':''}" aria-label="Step ${i+1}: ${s.name}">${i+1}</button>`).join('');
- $('stepOf').textContent=`Step ${STEP+1} of ${STEPS.length}`;$('stepName').textContent=st.name;
- const pr=PRESETS[cur];$('crumb').textContent=`Lift scheme design / ${st.name}`;
- $('chips').innerHTML=`<span class="chip c1">${f(r.Q,2)} cumec</span><span class="chip c2">${f(r.Hd,1)} m head</span><span class="chip c3">${r.nW}+${r.nS} pumps</span>`;
- draw();
+ $('stepper').innerHTML=STEPS.map((s,i)=>`<button type="button" data-i="${i}" class="${i===STEP?'on':i<STEP?'done':''}" aria-label="Step ${i+1}: ${s.name}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[s.ic]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${String(i+1).padStart(2,'0')}</span><b>${s.name}</b></button>`).join('');
+ $('crumb').textContent=`Step ${STEP+1} · ${st.h}`;
+ drawOld();build3D(r);applyHL();
+ if(st.run)runSetup();else setStatus('idle','Design view');
 }
-function go(i){STEP=Math.max(0,Math.min(STEPS.length-1,i));renderStep()}
+function go(i){STEP=Math.max(0,Math.min(STEPS.length-1,i));if(G3.trip)G3.trip=null;renderStep();flyTo(STEPS[STEP].cam);const b=$('stepper').querySelector('.on');if(b)b.scrollIntoView({block:'nearest',inline:'nearest'})}
 $('back').addEventListener('click',()=>go(STEP-1));
 $('next').addEventListener('click',()=>{if(STEP<STEPS.length-1)go(STEP+1);else document.getElementById('out').scrollIntoView()});
 $('stepper').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)});
 document.addEventListener('keydown',e=>{if(e.target.matches('input'))return;if(e.key==='ArrowRight')go(STEP+1);if(e.key==='ArrowLeft')go(STEP-1)});
+function setStatus(c,t){const s=$('status');s.className='ov status '+c;$('statusT').textContent=t}
 
-function draw(){
- const svg=$('sch');if(!R)return;const r=R,p=r.p;
- const W=svg.clientWidth||700,H=svg.clientHeight||460;
- const hl=STEPS[STEP].hl,on=k=>hl!=='all'&&hl.split(' ').includes(k);
- const c=0.866,s=Math.min(W/35,H/24.5),ox=W/2-8.2*s,oy=H/2-8.6*s;
- const P=(x,y,z)=>[ox+(x-y)*c*s,oy+((x+y)*0.5-z)*s];
- const INK='#23201c',ACC='#e8743b';
- const pts=a=>a.map(q=>P(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
- const poly=(a,fill,k,extra='')=>`<polygon points="${pts(a)}" fill="${fill}" stroke="${k&&on(k)?ACC:INK}" stroke-width="${k&&on(k)?2.6:1.5}" stroke-linejoin="round" ${extra}/>`;
- const box=(x0,x1,y0,y1,z0,z1,cl,k,op='')=>poly([[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],cl[2],k,op)+poly([[x0,y1,z0],[x1,y1,z0],[x1,y1,z1],[x0,y1,z1]],cl[1],k,op)+poly([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],cl[0],k,op);
- const CON=['#f1e9dc','#ddd0bb','#cbbca3'],WAT=['#a9d0f1','#79aee0','#6399cc'],EAR=['#e2cf9f','#cdb37f','#b99d68'],MOT=['#f6cf5a','#e3b53c','#cb9d28'],SB=['#e6e9ec','#bcc4cc','#a3adb6'],GRY=['#d7d2c8','#b8b1a4','#a29a8b'];
- const dim=k=>hl==='all'||on(k)?'':'opacity=".45"';
- const pill=(x,y,z,t,k,dx=0,dy=-18)=>{const[a,b]=P(x,y,z),fs=W<560?10:11.5,w=t.length*fs*0.62+16,X=Math.max(4,Math.min(W-w-4,a+dx-w/2)),Y=Math.max(4,b+dy-11),hot=k&&on(k)&&hl!=='all';return `<line x1="${a}" y1="${b}" x2="${X+w/2}" y2="${Y+11}" stroke="${INK}" stroke-width="1"/><rect x="${X}" y="${Y}" width="${w}" height="22" rx="11" fill="${hot?ACC:'#fffaf2'}" stroke="${INK}" stroke-width="1.6"/><text x="${X+w/2}" y="${Y+15}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${fs}" font-weight="700" fill="${hot?'#fff':INK}">${t}</text>`};
- let g='';
- // ground plates
- g+=`<g ${dim('src')}>`+box(-0.4,6.4,-0.4,10.4,-0.5,0,CON,null)+box(0,6,0,10,0,1.2,WAT,'src');
- for(let i=1;i<5;i++)g+=`<polyline points="${pts([[1,i*2,1.2],[2,i*2-.4,1.2],[3,i*2,1.2],[4,i*2-.4,1.2],[5,i*2,1.2]])}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".8"/>`;
- g+='</g>';
+/* ---------- 3D workbench ---------- */
+const G3={ok:false};
+const draw=()=>drawOld();
+function init3D(){
+ if(typeof THREE==='undefined'||!THREE.OrbitControls){$('nogl').hidden=false;return}
+ const cv=$('gl');let ren;
+ try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});if(!ren.getContext())throw 0}catch(e){$('nogl').hidden=false;return}
+ ren.setPixelRatio(Math.min(2,window.devicePixelRatio||1));ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ if(THREE.sRGBEncoding)ren.outputEncoding=THREE.sRGBEncoding;
+ const sc=new THREE.Scene();sc.fog=new THREE.Fog(0xf1ead6,220,420);
+ const cam=new THREE.PerspectiveCamera(38,1,0.5,1500);cam.position.set(-22,46,72);
+ const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.target.set(18,2,0);ctl.maxPolarAngle=Math.PI*0.495;ctl.minDistance=8;ctl.maxDistance=300;
+ ctl.addEventListener('start',()=>{G3.camTo=null});
+ sc.add(new THREE.HemisphereLight(0xfff6e0,0x7a6a4c,0.8));
+ const sun=new THREE.DirectionalLight(0xffffff,0.9);sun.position.set(-50,90,60);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-100,right:120,top:80,bottom:-80,far:320});sun.shadow.bias=-0.0005;sc.add(sun);
+ const c=document.createElement('canvas');c.width=128;c.height=16;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,128,0);gr.addColorStop(0,'#2f7fd0');gr.addColorStop(.5,'#5fb0f0');gr.addColorStop(1,'#2f7fd0');x.fillStyle=gr;x.fillRect(0,0,128,16);x.fillStyle='rgba(255,255,255,.85)';x.fillRect(56,0,14,16);
+ const tex=new THREE.CanvasTexture(c);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(60,1);
+ Object.assign(G3,{ok:true,ren,sc,cam,ctl,tex,clock:new THREE.Clock(),flow:0,camTo:null,trip:null});
+ const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};
+ new ResizeObserver(fit).observe(cv);fit();
+ const loop=()=>{requestAnimationFrame(loop);const dt=Math.min(.05,G3.clock.getDelta());tick(dt);ctl.update();ren.render(sc,cam);placeLabels()};loop();
+ $('zin').addEventListener('click',()=>zoom(.78));$('zout').addEventListener('click',()=>zoom(1.28));
+ document.querySelector('.views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)flyTo(b.dataset.v)});
+}
+function zoom(k){if(!G3.ok)return;const{cam,ctl}=G3;const d=cam.position.clone().sub(ctl.target).multiplyScalar(k);flyTo(null,ctl.target.clone().add(d),ctl.target.clone())}
+const MAT=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.82,metalness:.04},o));
+function add(g,geo,mat,x,y,z,cast=true){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;g.add(m);return m}
+const BX=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+const CY=(r1,r2,h,s=28)=>new THREE.CylinderGeometry(r1,r2,h,s);
+function pipeBetween(g,a,b,r,mat){const v=new THREE.Vector3().subVectors(b,a),L=v.length(),m=new THREE.Mesh(CY(r,r,L,18),mat);m.position.copy(a).addScaledVector(v,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),v.normalize());m.castShadow=true;g.add(m);return m}
+function build3D(r){
+ if(!G3.ok)return;const{sc}=G3,p=r.p;
+ if(G3.root){sc.remove(G3.root);G3.root.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material&&o.material.dispose)o.material.dispose()})}
+ const root=new THREE.Group();G3.root=root;sc.add(root);
+ const grp={};['ground','src','sump','house','motor','pipe','vessel','sub','cis'].forEach(k=>{grp[k]=new THREE.Group();root.add(grp[k])});G3.groups=grp;
+ const nT=Math.min(r.nT,8),W=Math.max(11,nT*4.8),cw=W/2+0.6,Hh=Math.max(10,Math.min(24,(p.dcl-r.pfl)*0.22+8));
+ const span=Math.max(1,r.pfl-r.sumpBot),Y=l=>Math.max(-10.2,Math.min(-0.5,(l-r.pfl)*10/span));
+ const hill=x=>x<25?0:x<65?(x-25)/40*Hh:Hh;
+ Object.assign(G3,{Y,cw,Hh,hill});
+ const SAND=0xe6d8b2,EARTH=0xb7976a,CON=0xd8d2c4,CON2=0xc7bfae,NAVY=0x24365c,YEL=0xf6c445,STEEL=0x7489a8;
+ // ground with pit
+ const s=new THREE.Shape();s.moveTo(-75,-60);s.lineTo(125,-60);s.lineTo(125,60);s.lineTo(-75,60);s.closePath();
+ const h=new THREE.Path();[[-64,-28],[-20,-28],[-20,-cw],[7.6,-cw],[7.6,cw],[-20,cw],[-20,28],[-64,28]].forEach((q,i)=>i?h.lineTo(q[0],q[1]):h.moveTo(q[0],q[1]));h.closePath();s.holes.push(h);
+ const gg=new THREE.ExtrudeGeometry(s,{depth:13,bevelEnabled:false,curveSegments:2});gg.rotateX(Math.PI/2);
+ const gm=add(grp.ground,gg,[MAT(SAND),MAT(EARTH)],0,0,0,false);gm.receiveShadow=true;
+ add(grp.src,BX(44,.6,56),MAT(0x8f7653),-42,-12.7,0,false);
+ add(grp.src,BX(10,.6,2*cw),MAT(0x9b8763),-15,-10.8,0,false);
+ // sump lining
+ const cm=()=>MAT(CON);
+ add(grp.sump,BX(17.6,.6,2*cw),cm(),-1.2,-10.8,0,false);
+ [-1,1].forEach(sg=>add(grp.sump,BX(27.6,11,.6),cm(),-6.2,-5.5,sg*(cw-.3)));
+ add(grp.sump,BX(.6,11,2*cw),cm(),7.3,-5.5,0);
+ add(grp.sump,BX(.5,2.2,2*cw),MAT(0x5f6b7d,{metalness:.4}),-9.5,Y(p.mddl)+1.4,0); // trash rack
+ for(let i=1;i<nT;i++){const z=-cw+i*(2*cw/nT);add(grp.sump,BX(9,10.5,.4),cm(),2.5,-5.5,z)}
+ // water
+ const ws=new THREE.Shape();[[-64,-28],[-20,-28],[-20,-cw+.6],[7,-cw+.6],[7,cw-.6],[-20,cw-.6],[-20,28],[-64,28]].forEach((q,i)=>i?ws.lineTo(q[0],q[1]):ws.moveTo(q[0],q[1]));ws.closePath();
+ const wg=new THREE.ShapeGeometry(ws);wg.rotateX(-Math.PI/2);
+ const water=add(grp.src,wg,MAT(0x3f8fd6,{transparent:true,opacity:.86,roughness:.15,metalness:.2}),0,Y(p.mddl),0,false);G3.water=water;
+ // pump house
+ add(grp.house,BX(10.6,.6,2*cw+.6),MAT(0xece6d6),2.5,-.3,0);
+ const colM=()=>MAT(CON2);
+ [-2.6,7.6].forEach(x=>[-1,1].forEach(sg=>add(grp.house,BX(.7,9.6,.7),colM(),x,4.8,sg*(cw+.1))));
+ for(let i=1;i<nT;i++){const z=-cw+i*(2*cw/nT);add(grp.house,BX(.6,9.6,.6),colM(),-2.6,4.8,z)}
+ add(grp.house,BX(10.6,9.6,.35),MAT(0xe9e1cf),2.5,4.8,-(cw+.35));
+ add(grp.house,BX(11.8,.5,2*cw+2),MAT(0xbfd6e6,{transparent:true,opacity:.28}),2.5,9.85,0,false);
+ [-2.2,7.2].forEach(x=>add(grp.house,BX(.4,.4,2*cw),MAT(0x55606f),x,8,0));
+ add(grp.house,BX(9.4,.8,1),MAT(YEL),2.5,8.5,cw*.35);add(grp.house,BX(1.4,1,1.6),MAT(0x3b475e),2.5,7.8,cw*.35);
+ if(r.mfl>r.pfl)add(grp.house,BX(10.6,.4,2*cw+.6),MAT(0xece6d6,{transparent:true,opacity:.55}),2.5,3,0,false);
+ // pumps & motors
+ const z0s=[],bay=2*cw/nT,mr=Math.min(1.45,bay*.27),colY=Y(r.sumpBot+r.Cl);
+ for(let i=0;i<nT;i++){const z=-cw+(i+.5)*bay;z0s.push(z);const work=i<r.nW;
+  add(grp.motor,BX(1.9,1,1.9),MAT(NAVY),1.5,.5,z);
+  add(grp.motor,CY(mr,mr,2.6),MAT(work?YEL:0xc2cad6,{roughness:.5,metalness:.15}),1.5,2.3,z);
+  add(grp.motor,CY(mr*.75,mr*.75,.35),MAT(0x2a3142),1.5,3.75,z);
+  for(let k=0;k<6;k++){const a=k/6*Math.PI*2;add(grp.motor,BX(.12,2.2,.35),MAT(work?0xe0ac2a:0xaab3c0),1.5+Math.cos(a)*mr,2.3,z+Math.sin(a)*mr).rotation.y=-a}
+  const cl=-0.6-colY;add(grp.motor,CY(.38,.38,cl),MAT(0x3c4a66,{metalness:.4}),1.5,(-0.6+colY)/2,z);
+  add(grp.motor,CY(.45,.95,.8),MAT(0x2c3850,{metalness:.4}),1.5,colY-.3,z);
+  pipeBetween(grp.motor,new THREE.Vector3(2.4,.6,z),new THREE.Vector3(9.8,.6,z),.32,MAT(STEEL,{metalness:.35,roughness:.5}));
+  add(grp.motor,CY(.55,.55,.3),MAT(0xc0392b),5.5,.6,z).rotation.z=Math.PI/2;
+  add(grp.motor,CY(.5,.5,.3),MAT(NAVY),7.5,.6,z).rotation.z=Math.PI/2}
+ pipeBetween(grp.pipe,new THREE.Vector3(9.8,.6,-cw),new THREE.Vector3(9.8,.6,cw),.6,MAT(STEEL,{metalness:.35,roughness:.5}));
+ // pressure main
+ const pts=[new THREE.Vector3(9.8,.6,0),new THREE.Vector3(14,.6,0),new THREE.Vector3(20,.8,0)];for(let x=26;x<=66;x+=5)pts.push(new THREE.Vector3(x,hill(x)+1,0));pts.push(new THREE.Vector3(69.5,Hh+1.7,0));
+ const curve=new THREE.CatmullRomCurve3(pts,false,'centripetal');const R0=Math.max(.45,Math.min(1.25,r.Dpm/1000*.55+.2));
+ add(grp.pipe,new THREE.TubeGeometry(curve,220,R0,18),MAT(0x9fb3cc,{transparent:true,opacity:.32,roughness:.3,metalness:.3}),0,0,0,false);
+ add(grp.pipe,new THREE.TubeGeometry(curve,220,R0*.72,14),new THREE.MeshBasicMaterial({map:G3.tex}),0,0,0,true);
+ for(let x=16;x<66;x+=6){const y=hill(x);add(grp.pipe,BX(.8,Math.max(.3,curve.getPoint(Math.min(1,(x-9.8)/58)).y-y),2*R0),MAT(CON2),x,y+.2,0)}
+ [32,44,56].forEach(x=>{const y=hill(x)+1+R0;add(grp.pipe,CY(.25,.25,1),MAT(0xc0392b),x,y+.4,0);add(grp.pipe,CY(.45,.45,.25),MAT(0xc0392b),x,y+1,0)});
+ if(r.rows>1){add(grp.pipe,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(v=>v.clone().add(new THREE.Vector3(0,0,R0*2.8))),false,'centripetal'),220,R0,14),MAT(0x9fb3cc,{transparent:true,opacity:.32}),0,0,0,false)}
+ // hill
+ const hs=new THREE.Shape();hs.moveTo(22,0);hs.lineTo(25,0);hs.lineTo(65,Hh);hs.lineTo(92,Hh);hs.lineTo(92,0);hs.closePath();
+ const hg=new THREE.ExtrudeGeometry(hs,{depth:28,bevelEnabled:false});hg.translate(0,0,-14);add(grp.ground,hg,[MAT(0xd9c793),MAT(0xc4a877)],0,0,0,false);
+ // air vessels
+ if(r.AV.ok){const n=Math.min(r.AV.cnt,6),vr=Math.max(.9,Math.min(1.6,Math.cbrt(r.AV.each)/3)),vh=Math.max(4,Math.min(8,r.AV.each/(Math.PI*vr*vr))),zz=-cw-5;
+  for(let j=0;j<n;j++){const x=12+j*(2*vr+1.4);add(grp.vessel,CY(vr,vr,vh),MAT(0xe7edf3,{metalness:.25,roughness:.45}),x,vh/2+.6,zz);add(grp.vessel,new THREE.SphereGeometry(vr,24,12,0,Math.PI*2,0,Math.PI/2),MAT(0xe7edf3,{metalness:.25,roughness:.45}),x,vh+.6,zz);add(grp.vessel,CY(vr*1.01,vr*1.01,.5),MAT(0x1f9d73),x,vh*.7,zz)}
+  const xe=12+(n-1)*(2*vr+1.4);pipeBetween(grp.vessel,new THREE.Vector3(9.8,.5,zz),new THREE.Vector3(xe,.5,zz),.3,MAT(STEEL));pipeBetween(grp.vessel,new THREE.Vector3(9.8,.5,-cw),new THREE.Vector3(9.8,.5,zz),.3,MAT(STEEL))}
  // substation
- g+=`<g ${dim('sub')}>`+box(11,14.4,-0.2,2.6,0,0.4,CON,'sub')+box(11.4,12.6,0.4,1.8,0.4,2.0,SB,'sub')+box(13,14,0.4,1.8,0.4,2.0,SB,'sub');
- const [pa,pb]=P(14.2,0.3,0.4),[qa,qb]=P(14.2,0.3,4.2);g+=`<line x1="${pa}" y1="${pb}" x2="${qa}" y2="${qb}" stroke="${INK}" stroke-width="2"/><line x1="${qa-12}" y1="${qb}" x2="${qa+12}" y2="${qb}" stroke="${INK}" stroke-width="2"/>`;
- g+='</g>';
- // sump + house
- const nT=Math.min(r.nT,6);
- g+=`<g ${dim('sump')}>`+box(6.3,10.2,2.8,7.2,-0.6,2.0,CON,'sump');
- // cutaway window on front face y=7.2
- g+=poly([[6.7,7.2,-0.3],[9.8,7.2,-0.3],[9.8,7.2,1.1],[6.7,7.2,1.1]],'#79aee0','sump');
- g+=poly([[6.7,7.2,1.1],[9.8,7.2,1.1],[9.8,7.2,1.7],[6.7,7.2,1.7]],'#f8f3ea','sump');
- for(let i=0;i<nT;i++){const x=6.9+(i+0.5)*(2.8/nT);const[a1,b1]=P(x,7.2,1.7),[a2,b2]=P(x,7.2,-0.05);g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${INK}" stroke-width="3"/><path d="M${a2-6} ${b2+4} L${a2-3} ${b2-2} L${a2+3} ${b2-2} L${a2+6} ${b2+4}Z" fill="${INK}"/>`}
- g+='</g>';
- g+=`<g ${dim('house')}>`;
- g+=poly([[6.3,2.8,2],[6.3,7.2,2],[6.3,7.2,5.4],[6.3,2.8,5.4]],'#efe6d6','house','fill-opacity=".9"');
- g+=poly([[6.3,2.8,2],[10.2,2.8,2],[10.2,2.8,5.4],[6.3,2.8,5.4]],'#e6dbc8','house','fill-opacity=".9"');
- g+='</g>';
- g+=`<g ${dim('motor')}>`;
- for(let i=0;i<nT;i++){const y=3.2+(i+0.5)*(3.6/nT),d=Math.min(0.42,1.6/nT);g+=box(7.6,8.6,y-d,y+d,2,3.1,i<r.nW?MOT:GRY,'motor')}
- g+='</g>';
- g+=`<g ${dim('house')}>`;
- [[10.2,7.2],[6.3,7.2],[10.2,2.8]].forEach(([x,y])=>{const[a1,b1]=P(x,y,2),[a2,b2]=P(x,y,5.4);g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="${on('house')?ACC:INK}" stroke-width="2.2"/>`});
- g+=box(6.1,10.4,2.6,7.4,5.4,5.75,CON,'house','fill-opacity=".92"');
- g+='</g>';
- // ramp + plateau + cistern
- g+=`<g ${dim('cis')}>`;
- g+=poly([[14,3.4,0],[24,3.4,8],[24,6.6,8],[14,6.6,0]],EAR[0],null)+poly([[14,6.6,0],[24,6.6,0],[24,6.6,8]],EAR[1],null);
- g+=box(24,30,2.2,7.8,0,8,EAR,null)+box(25.4,28.8,3.4,6.6,8,9.6,CON,'cis')+poly([[25.7,3.7,9.45],[28.5,3.7,9.45],[28.5,6.3,9.45],[25.7,6.3,9.45]],'#a9d0f1','cis');
- g+='</g>';
- // pipe
- const path=pts([[10.2,5,2.7],[12,5,2.7],[14,5,0.45],[24,5,8.45],[25.6,5,9.1]]).split(' ').map((q,i)=>(i?'L':'M')+q).join(' ');
- const ph=on('pipe')&&hl!=='all';
- g+=`<g ${dim('pipe')}><path d="${path}" fill="none" stroke="${ph?ACC:INK}" stroke-width="${Math.max(7,s*0.55)}" stroke-linejoin="round" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#79aee0" stroke-width="${Math.max(4,s*0.55-4)}" stroke-linejoin="round" stroke-linecap="round"/><path class="flow" d="${path}" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 12" stroke-linecap="round"/>`;
- for(let i=1;i<=3;i++){const x=14+i*2.5,z=(x-14)*0.8+0.45;const[a,b]=P(x,5,z);g+=`<circle cx="${a}" cy="${b-s*0.35}" r="${Math.max(3,s*0.18)}" fill="#fffaf2" stroke="${INK}" stroke-width="1.4"/>`}
- g+='</g>';
+ const zs=cw+13;add(grp.sub,BX(16,.3,11),MAT(0xb9b4a8),18,.15,zs,false);
+ [13.5,21.5].forEach(x=>{add(grp.sub,BX(2.8,2.8,2.1),MAT(0x8e9aaa,{metalness:.3}),x,1.7,zs);for(let k=-2;k<=2;k++){add(grp.sub,BX(.12,2.2,.9),MAT(0x7d8898),x+k*.55,1.6,zs+1.5);add(grp.sub,BX(.12,2.2,.9),MAT(0x7d8898),x+k*.55,1.6,zs-1.5)}[-.8,0,.8].forEach(d=>add(grp.sub,CY(.12,.18,1.1),MAT(0xa04a2e),x+d,3.6,zs))});
+ [11,25].forEach(x=>add(grp.sub,CY(.22,.22,10),MAT(0x6b7686),x,5,zs+4));add(grp.sub,BX(14.4,.4,.4),MAT(0x6b7686),18,9.8,zs+4);
+ const lm=new THREE.LineBasicMaterial({color:0x34405a});[-1,0,1].forEach(d=>{const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(18+d*3,9.8,zs+4),new THREE.Vector3(5+d,9.3,cw+.4)]);grp.sub.add(new THREE.Line(g,lm))});
+ add(grp.sub,BX(5,3.2,4),MAT(0xece4d0),28,1.6,zs-2);
+ // cistern + canal
+ const dx=72,yb=Hh;add(grp.cis,BX(9,.5,10),MAT(CON),dx,yb+.25,0);
+ [[dx-4.5,0,.5,10],[dx+4.5,0,.5,10]].forEach(q=>add(grp.cis,BX(q[2],3.4,q[3]),MAT(CON),q[0],yb+1.7,q[1]));[-1,1].forEach(sg=>add(grp.cis,BX(9,3.4,.5),MAT(CON),dx,yb+1.7,sg*5));
+ add(grp.cis,BX(8.4,.1,9.4),MAT(0x3f8fd6,{transparent:true,opacity:.85,roughness:.15}),dx,yb+2.7,0,false);
+ add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,2.2);add(grp.cis,BX(16,1.6,.4),MAT(CON),84.5,yb+.8,-2.2);add(grp.cis,BX(16,.1,4),MAT(0x3f8fd6,{transparent:true,opacity:.85}),84.5,yb+1.2,0,false);
  // labels
- g+=pill(0.4,9,1.2,`MDDL ${lv(p.mddl)}`,'src',-30,40);
- g+=pill(12.7,1.1,2.0,`${r.supply.split(' ')[0]} ${r.supply.split(' ')[1]} · ${f(r.cmd,0)} kVA`,'sub',0,-30);
- g+=pill(7.6,3.4,3.1,`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`,'motor',-110,-40);
- g+=pill(8.2,5,5.75,`Pump floor ${lv(r.pfl)}`,'house',10,-48);
- g+=pill(8,7.2,-0.3,`Sump ${lv(r.sumpBot)}`,'sump',-70,30);
- g+=pill(19,5,4.45,`${r.rows} x ${f(r.Dpm,0)} mm x ${r.th.t} mm`,'pipe',30,40);
- g+=pill(27,5,9.6,`DC ${lv(p.dcl)}`,'cis',0,-30);
- g+=pill(18,9,0,`TDH ${f(r.Hd,1)} m`,null,20,0);
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+ const L=$('labels');const LB=[['src',[-44,Y(p.mddl)+1,16],`River MDDL ${lv(p.mddl)}`],['sump',[-6,-10,cw-1],`Sump ${lv(r.sumpBot)}`],['house',[2.5,10.6,-cw+1],`Pump floor ${lv(r.pfl)}`],['motor',[1.5,4.4,z0s[0]],`${r.nW}+${r.nS} x ${f(r.mkW,0)} kW`],['pipe',[45,hill(45)+2.6,0],`${r.rows} x ${f(r.Dpm,0)} mm · ${r.th.t} mm`],['sub',[17.5,4.6,cw+13],`${r.supply.split(' (')[0]} · ${f(r.cmd,0)} kVA`],['cis',[72,Hh+4.4,0],`DC ${lv(p.dcl)}`]];
+ if(r.AV.ok)LB.push(['vessel',[12,8.5,-cw-5],`Air vessel ${f(r.AV.tot,0)} m³`]);
+ L.innerHTML=LB.map(q=>`<span data-k="${q[0]}">${q[2]}</span>`).join('');
+ G3.labels=LB.map((q,i)=>({k:q[0],v:new THREE.Vector3(...q[1]),el:L.children[i]}));
+ G3.base=r;setWater(STEP===STEPS.length-1?RUN.lvl:0);G3.flow=STEPS[STEP].run?flowNow():1;
+}
+function setWater(fr){if(!G3.ok||!G3.water)return;const r=G3.base;G3.water.position.y=G3.Y(r.p.mddl+fr*(r.mwl-r.p.mddl))}
+function applyHL(){if(!G3.ok)return;const hl=STEPS[STEP].hl;
+ Object.entries(G3.groups).forEach(([k,g])=>{const on=hl!=='all'&&hl!=='none'&&hl.split(' ').includes(k);g.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissive){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(!m.emissive)return;m.emissive.setHex(on?0xe8743b:0);m.emissiveIntensity=on?.55:0})}})});
+ (G3.labels||[]).forEach(l=>l.el.classList.toggle('hot',hl!=='all'&&hl!=='none'&&hl.split(' ').includes(l.k)))}
+function placeLabels(){if(!G3.ok||!G3.labels)return;const{cam}=G3,cv=$('gl'),w=cv.clientWidth,h=cv.clientHeight,v=new THREE.Vector3();
+ G3.labels.forEach(l=>{v.copy(l.v).project(cam);const vis=v.z<1&&Math.abs(v.x)<1.05&&Math.abs(v.y)<1.05;l.el.style.display=vis?'':'none';if(vis){l.el.style.left=((v.x+1)/2*w)+'px';l.el.style.top=((1-v.y)/2*h-10)+'px'}})}
+function camPreset(k){const cw=G3.cw||6,Hh=G3.Hh||18;return({all:[[-22,46,72],[22,2,0]],head:[[28,48,100],[22,2,0]],pipe:[[44,40,66],[44,8,0]],house:[[22,15,30],[2,1,0]],sump:[[-28,9,30],[-6,-6,0]],sub:[[36,22,cw+44],[18,2,cw+12]],vessel:[[34,18,-cw-32],[14,2,-cw-4]],cis:[[104,Hh+26,44],[74,Hh,0]],top:[[20,170,.1],[20,0,0]]})[k]}
+function flyTo(k,pos,tgt){if(!G3.ok)return;if(k){const c=camPreset(k);if(!c)return;pos=new THREE.Vector3(...c[0]);tgt=new THREE.Vector3(...c[1])}
+ const rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;G3.camTo={p0:G3.cam.position.clone(),t0:G3.ctl.target.clone(),p1:pos,t1:tgt,k:rm?1:0}}
+function tick(dt){
+ if(G3.camTo){const c=G3.camTo;c.k=Math.min(1,c.k+dt/1.1);const e=c.k<.5?4*c.k**3:1-((-2*c.k+2)**3)/2;G3.cam.position.lerpVectors(c.p0,c.p1,e);G3.ctl.target.lerpVectors(c.t0,c.t1,e);if(c.k>=1)G3.camTo=null}
+ if(G3.trip){const T=G3.trip;T.tt+=dt;const ts=T.tt*T.scale;let i=T.i;while(i<T.t.length-1&&T.t[i+1]<=ts)i++;T.i=i;G3.flow=T.v[i]/T.v[0];tripFrame(T,i);if(i>=T.t.length-1){G3.trip=null;tripDone(T)}}
+ G3.tex.offset.x-=G3.flow*dt*1.6;
 }
 
+/* ---------- Run it ---------- */
+function runSetup(){const r=R;if(!RUN.on||RUN.on.length!==r.nT)RUN.on=Array.from({length:r.nT},(_,i)=>i<r.nW);
+ $('pumps').innerHTML=RUN.on.map((o,i)=>`<button type="button" data-p="${i}" class="${o?'on':''}">${o?'■':'▶'} Pump ${i+1}${i>=r.nW?' (standby)':''}</button>`).join('');
+ $('lvl').value=Math.round(RUN.lvl*1000);if(!$('mon').children.length)log(`Scheme ready · ${r.nW}+${r.nS} x ${f(r.mkW,0)} kW · ${f(r.Q,3)} cumec design`);runUpdate()}
+function opPoint(){const r=R,m=RUN.on?RUN.on.filter(Boolean).length:0,lev=r.p.mddl+RUN.lvl*(r.mwl-r.p.mddl),Hs=r.p.dcl-lev,Kl=Math.max(r.Hd-r.Hst,.01);
+ if(!m||r.H0<=Hs)return{m,lev,Hs,Qt:0,H:Hs,qp:0,x:0,P:0,eta:0,load:0,np:0};
+ const Qt=Math.sqrt((r.H0-Hs)/(r.kp/(m*m)+Kl/(r.Q*r.Q))),H=Hs+Kl*(Qt/r.Q)**2,qp=Qt/m,x=qp/r.q,eta=r.etaP*Math.max(.5,2*x-x*x),P=g*qp*H/eta,np=(r.NPSHa+(lev-r.p.mddl))/(r.sel.NPSHr*Math.pow(Math.max(x,.01),4/3));
+ return{m,lev,Hs,Qt,H,qp,x,P,eta,load:P/r.mkW,np}}
+function flowNow(){const o=opPoint();return R?o.Qt/R.Q:0}
+function runUpdate(){const r=R,o=opPoint();setWater(RUN.lvl);if(!G3.trip)G3.flow=o.Qt/r.Q;
+ $('lvlT').textContent=`River at ${lv(o.lev)} (MDDL ${lv(r.p.mddl)} to max. ${lv(r.mwl)}) · static head ${f(o.Hs,1)} m`;
+ const it=[['Total flow',`${f(o.Qt,3)} cumec`,`${f(o.Qt/r.Q*100,0)}% of design`,false],['Pump head',`${f(o.H,1)} m`,`duty ${f(r.Hd,1)} m`,false],['Flow per pump',`${f(o.qp,3)} cumec`,`${f(o.x*100,0)}% of duty`,o.x>1.25],['Power per pump',`${f(o.P,0)} kW`,`${f(o.load*100,0)}% of motor`,o.load>1],['NPSH margin',o.m?`${f(o.np,2)} x`:'–','needs ≥ 1.2',o.m&&o.np<1.2],['Main velocity',`${f(o.Qt/r.rows/ar(r.Dpm/1000),2)} m/s`,`${r.rows} x ${f(r.Dpm,0)} mm`,false]];
+ $('live').innerHTML=it.map(a=>`<div class="${a[3]?'bad':''}"><small>${a[0]}</small><b>${a[1]}</b><small>${a[2]}</small></div>`).join('');
+ if(!G3.trip)setStatus(o.m?'':'idle',o.m?`Running · ${o.m} pump${o.m>1?'s':''} · ${f(o.Qt,2)} cumec`:'Idle')}
+$('pumps').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||G3.trip)return;const i=+b.dataset.p;RUN.on[i]=!RUN.on[i];runSetup();const o=opPoint();log(`Pump ${i+1} ${RUN.on[i]?'started':'stopped'} · ${o.m} running · ${f(o.Qt,3)} cumec at ${f(o.H,1)} m${o.m?` · ${f(o.P,0)} kW each`:''}`);if(o.m&&o.load>1)log(`WARNING motor overload ${f(o.load*100,0)}%`);if(o.m&&o.x>1.25)log(`WARNING pump at ${f(o.x*100,0)}% of duty flow (run-out)`)});
+$('lvl').addEventListener('input',e=>{RUN.lvl=e.target.value/1000;runUpdate()});
+$('lvl').addEventListener('change',()=>{const o=opPoint();log(`River level ${lv(o.lev)} · ${f(o.Qt,3)} cumec · ${f(o.P,0)} kW per pump`)});
+function log(t){const d=new Date(),el=document.createElement('div');el.textContent=`[${d.toTimeString().slice(0,8)}] ${t}`;const m=$('mon');m.appendChild(el);m.scrollTop=m.scrollHeight}
+function simHist(){const r=R,A=r.AV;if(!A.ok)return null;const D=r.Dpm/1000,Ar=ar(D),v0=r.h.v,Ha=10.33,Hg0=Ha+A.Hg0,nn=1.2,C=Hg0*Math.pow(A.V0,nn);
+ let v=v0,Vg=A.V0,t=0,k=0,cross=0,neg=false;const T=[0],V=[v0],H=[A.Hg0];let lt=0;
+ while(t<6000&&k<500000){k++;const Hg=C/Math.pow(Vg,nn),hg=Hg-Ha,w=Math.sqrt(g*Ar*nn*Hg/(r.p.L*Vg)),dt=Math.min(.5,.05/w);v+=g/r.p.L*(hg-r.Hst-A.Kf*v*Math.abs(v))*dt;Vg=Math.max(A.V0*.01,Vg+Ar*v*dt);t+=dt;
+  if(t-lt>=Math.max(.2,dt)){T.push(t);V.push(v);H.push(hg);lt=t}if(v<0)neg=true;if(neg&&v>=0){cross++;neg=false;if(cross>=2)break}}
+ return{t:T,v:V,h:H}}
+$('trip').addEventListener('click',()=>{if(G3.trip||!R)return;const o=opPoint();if(!o.m){log('No pump running. Start pumps first.');return}
+ const S=simHist();if(!S){log(`No air vessel possible: unprotected surge ${f(R.dH,0)} m`);return}
+ const tEnd=S.t[S.t.length-1];G3.trip={...S,i:0,tt:0,scale:tEnd/9,mnI:S.h.indexOf(Math.min(...S.h)),mxI:S.h.indexOf(Math.max(...S.h)),said:{}};if(!G3.ok){tripDone(G3.trip);G3.trip=null}
+ setStatus('trip','Power failure · pumps tripped');log('POWER FAILURE · all pumps tripped · NRVs closing · air vessels discharging');drawTrip(S,0)});
+function tripFrame(T,i){drawTrip(T,i);if(i>=T.mnI&&!T.said.mn){T.said.mn=1;log(`Lowest head ${f(T.h[T.mnI],1)} m at ${f(T.t[T.mnI],0)} s (criterion ${f(R.AV.crit,1)} m)`)}
+ if(T.v[i]<0&&!T.said.rev){T.said.rev=1;log(`Flow reverses at ${f(T.t[i],0)} s · water returns to the vessels`)}
+ if(i>=T.mxI&&!T.said.mx){T.said.mx=1;log(`Highest head ${f(T.h[T.mxI],1)} m at ${f(T.t[T.mxI],0)} s (pipe designed for ${f(R.th.Ptr/0.00981,0)} m)`)}}
+function tripDone(T){drawTrip(T,T.t.length-1);RUN.on=RUN.on.map(()=>false);G3.flow=0;$('pumps').innerHTML=RUN.on.map((o,i)=>`<button type="button" data-p="${i}">▶ Pump ${i+1}${i>=R.nW?' (standby)':''}</button>`).join('');log(`Surge settled · head stayed between ${f(Math.min(...T.h),1)} and ${f(Math.max(...T.h),1)} m · unprotected would be ±${f(R.dH,0)} m`);setStatus('idle','Tripped · restart pumps');runUpdate();setStatus('trip','Tripped · restart pumps')}
+function drawTrip(S,i){const svg=$('tchart'),w=svg.clientWidth||340,h=svg.clientHeight||150,pl=34,pr=8,pt=10,pb=20,tE=S.t[S.t.length-1],hm=Math.max(...S.h,R.Hst)*1.08,hn=Math.min(0,...S.h);
+ const X=t=>pl+(t/tE)*(w-pl-pr),Yh=v=>pt+(hm-v)/(hm-hn)*(h-pt-pb);
+ const path=S.h.slice(0,i+1).map((v,k)=>(k?'L':'M')+X(S.t[k]).toFixed(1)+' '+Yh(v).toFixed(1)).join(' ');
+ const ln=(v,c,t)=>`<line x1="${pl}" x2="${w-pr}" y1="${Yh(v)}" y2="${Yh(v)}" stroke="${c}" stroke-dasharray="4 4"/><text x="${w-pr}" y="${Yh(v)-3}" text-anchor="end" font-size="10.5" fill="${c}">${t}</text>`;
+ svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ svg.innerHTML=`${ln(R.Hst,'#5f6a80','static '+f(R.Hst,0)+' m')}${ln(R.AV.crit,'#e8743b','min. '+f(R.AV.crit,0)+' m')}<line x1="${pl}" x2="${pl}" y1="${pt}" y2="${h-pb}" stroke="currentColor" opacity=".3"/><text x="4" y="${pt+8}" font-size="10.5" fill="currentColor" opacity=".7">${f(hm,0)} m</text><text x="${pl}" y="${h-5}" font-size="10.5" fill="currentColor" opacity=".7">0 s</text><text x="${w-pr}" y="${h-5}" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".7">${f(tE,0)} s</text><path d="${path}" fill="none" stroke="#1f9d73" stroke-width="2.4"/>${i?`<circle cx="${X(S.t[i])}" cy="${Yh(S.h[i])}" r="4" fill="#1f9d73"/>`:''}`}
+init3D();
 function markA(){document.querySelectorAll('#appr button').forEach(b=>b.classList.toggle('on',b.dataset.a===APPR))}
 $('appr').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;APPR=b.dataset.a;try{localStorage.setItem('lisAppr',APPR)}catch(x){};markA();run()});
 function run(){markA();const p=read();render(calc(p));try{localStorage.setItem('lisCalc4',JSON.stringify({cur,p}))}catch(e){}}
